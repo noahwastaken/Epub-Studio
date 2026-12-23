@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EPUB Studio v22 — Offline EPUB Editor</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EPUB Studio</title>
 <style>
 :root{--bg:#0c1119;--panel:#141c28;--panel2:#182231;--edge:#2a3747;--fg:#e9f0f7;--muted:#a2b0bf;--accent:#80ddc5;--accent2:#bad7ff;--danger:#ff9999;--shadow:0 14px 50px #0003}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}.app{height:100vh;display:flex;flex-direction:column;min-height:550px}header{height:66px;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:14px;flex-shrink:0;background:#111923}.brand{display:flex;gap:13px;align-items:center;min-width:0}.brand-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#214139;color:var(--accent);font-weight:800;font-size:20px}.brand strong{display:block;font-size:18px;letter-spacing:-.55px;line-height:1.1}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid #35465b;background:#233145;color:#e9f0f7;padding:9px 13px;border-radius:9px;font-weight:600;white-space:nowrap}.btn:hover{background:#2d4157}.btn.primary{background:var(--accent);border-color:var(--accent);color:#10271f}.btn.primary:hover{background:#a4f5dc}.btn.ghost{background:transparent}.btn.danger{color:#ffd5d5;border-color:#704348;background:#42282e}.main{display:grid;grid-template-columns:280px minmax(0,1fr) 340px;flex:1;min-height:0}.sidebar{background:#101923;border-right:1px solid var(--edge);min-width:0;display:flex;flex-direction:column}.side-top{padding:18px 14px 10px}.label{font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-size:10px;margin-bottom:9px}.search,.field,input[type=number],input[type=text],select{width:100%;background:#111923;color:var(--fg);border:1px solid #334155;border-radius:8px;padding:10px 11px;outline:none}.search:focus,.field:focus,input:focus{border-color:var(--accent)}.count{font-size:11px;color:var(--muted);margin:9px 2px 4px}.files{overflow:auto;flex:1;padding:0 7px 16px}.file{border:0;background:none;color:#bfd0e0;width:100%;text-align:left;padding:9px 10px;border-radius:7px;display:flex;align-items:flex-start;gap:8px;font-size:12px}.file:hover{background:#213044}.file.active{background:#1f403a;color:#c1ffea}.file .path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file .dot{font-size:14px;color:#769dba}.file .dirty{color:#ffc979}.loadmore{width:100%;background:none;border:1px solid var(--edge);color:var(--accent2);padding:9px;border-radius:8px}.center{min-width:0;display:flex;flex-direction:column}.tabbar{display:flex;align-items:center;gap:7px;padding:12px 17px;border-bottom:1px solid var(--edge);min-height:58px}.filetitle{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.pill{font-size:10px;color:var(--accent);border:1px solid #316254;border-radius:99px;padding:2px 7px}.editorwrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 18px}.editorwrap textarea{display:block;flex:1;resize:none;width:100%;background:#0b1520;color:#e4edf7;border:1px solid #2e3d4f;border-radius:10px;padding:19px;font:12.6px/1.62 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;outline:none;white-space:pre;overflow:auto}.editorwrap textarea:focus{border-color:#478c7b}.editorwrap textarea:disabled{color:#798998}.empty{display:grid;place-items:center;text-align:center;padding:20px;flex:1}.empty .illustration{font-size:54px;margin-bottom:12px}.empty h2{font-size:23px;margin:0 0 8px}.empty p{color:var(--muted);max-width:400px;margin:0 0 22px}.status{height:34px;border-top:1px solid var(--edge);padding:8px 18px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;flex-shrink:0}.right{background:#111923;border-left:1px solid var(--edge);overflow:auto;padding:20px 16px 30px}.right h2{font-size:16px;letter-spacing:-.3px;margin:0 0 8px}.right p{font-size:12px;color:var(--muted);margin:0 0 15px}.tool{border:1px solid var(--edge);border-radius:11px;margin:0 0 12px;overflow:hidden;background:#172231}.tool summary{padding:13px;cursor:pointer;font-size:12px;font-weight:800;list-style:none;display:flex;justify-content:space-between}.tool summary:after{content:'+';color:var(--accent)}.tool[open] summary:after{content:'−'}.tool .inside{padding:0 13px 14px}.tool .inside p{margin:2px 0 10px}.tool .inside label{display:block;color:#b4c5d5;font-size:11px;margin:9px 0 5px}.tool .inside button{width:100%;margin-top:11px}.tool input[type=checkbox]{accent-color:#75dec0}.two{display:flex;gap:8px}.two>*{flex:1;min-width:0}.log{margin-top:10px;border:1px solid var(--edge);border-radius:11px;background:#121d2a;padding:12px;max-height:160px;overflow:auto;color:#b5c9d9;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}.alert{position:fixed;right:20px;bottom:18px;max-width:min(540px,90vw);background:#254b41;color:#d8fff2;border:1px solid #437a68;border-radius:10px;padding:12px 16px;z-index:999;box-shadow:var(--shadow);display:none}.alert.error{background:#51292b;border-color:#ab5b61;color:#ffe5e5}.progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform-origin:left;transform:scaleX(0)}.muted{color:var(--muted)}.shortcut{color:#7892a8;font-size:11px}dialog{background:#162230;color:var(--fg);border:1px solid #485a6e;border-radius:14px;box-shadow:0 25px 100px #000a;padding:22px;width:min(620px,92vw)}dialog::backdrop{background:#020509b5}dialog h2{margin:0 0 7px}dialog p{color:var(--muted);font-size:12px}.results{max-height:40vh;overflow:auto;border:1px solid var(--edge);border-radius:8px;padding:8px;margin-top:12px}.result{display:block;background:none;color:#c5dce7;text-align:left;border:none;width:100%;padding:8px;border-radius:6px;font-size:12px;overflow-wrap:anywhere}.result:hover{background:#25374c}.drop{border:2px dashed #477364;background:#14312754;padding:26px;border-radius:14px;cursor:pointer}.drop.drag{border-color:#9ef3d2;background:#285543}.hidden{display:none!important}@media(max-width:1100px){.main{grid-template-columns:225px minmax(0,1fr)}.right{position:fixed;right:0;top:66px;bottom:0;width:340px;z-index:20;box-shadow:var(--shadow);transform:translateX(100%);transition:transform .15s}.right.open{transform:translateX(0)}}@media(max-width:650px){header{padding:0 11px}.brand small{display:none}.brand strong{font-size:14px}.actions{gap:4px}.actions .btn{padding:7px;font-size:11px}.main{grid-template-columns:120px minmax(0,1fr)}.sidebar .file{font-size:10px;padding:6px 4px}.side-top{padding:12px 5px}.editorwrap{padding:8px}.editorwrap textarea{font-size:11px;padding:10px}.tabbar{padding:7px}.filetitle{font-size:11px}}
 
-/* v2: accessible Tools drawer and readable editor */
+/* Version 2: accessible Tools drawer and readable editor */
 .editorwrap textarea { white-space:pre-wrap; overflow-wrap:anywhere; word-wrap:break-word; overflow-x:hidden; }
 .readable-switch{display:flex;align-items:center;gap:5px;font-size:11px;color:#b7cfe2;white-space:nowrap;cursor:pointer;flex-shrink:0}
 .readable-switch input{accent-color:var(--accent)}
@@ -18,7 +18,7 @@
 @media(max-width:1100px){.main{grid-template-columns:225px minmax(0,1fr)!important}}
 @media(max-width:650px){.main{grid-template-columns:120px minmax(0,1fr)!important}.readable-switch{font-size:10px}.tabbar{gap:3px;flex-wrap:wrap}header{gap:6px}.actions{flex-wrap:wrap;justify-content:flex-end}}
 
-/* v3 — independent scrolling, clearer panes, resizable navigation */
+/* EPUB Studio v3 — independent scrolling, clearer panes, resizable navigation */
 :root{--side-width:290px;--editor-font:14px;--header-height:68px;--bg:#0b121c;--panel:#121d2b;--edge:#304254;--muted:#adc0d1;--fg:#eef5fc}
 html,body{width:100%;height:100%;overflow:hidden}
 body{background:var(--bg)}
@@ -73,7 +73,7 @@ header{height:var(--header-height);min-height:var(--header-height);padding:0 20p
 @media(max-width:650px){:root{--side-width:150px;--header-height:83px}header{padding:4px 10px;flex-wrap:wrap;gap:2px}.brand{min-width:130px}.brand strong{font-size:13px}.actions .btn{font-size:11px}.main{grid-template-columns:var(--side-width) minmax(0,1fr)!important}.file{font-size:10.5px}.file .dot{font-size:12px}.editor-toolbar{gap:4px}.editor-toolbar-group{gap:3px}.mini-btn{padding:4px 6px}.editor-toolbar input[type=number]{width:65px}.status{font-size:10px}.side-top{padding:9px 6px}.files{padding:4px}}
 
 /* v5 — independent scrollbar / resize divider and zero-dependency highlighting */
-:root{--splitter-width:15px;--syntax-text:#dce9f5;--syntax-tag:#7bbcff;--syntax-attr:#b6da87;--syntax-str:#f7c58f;--syntax-comment:#7e93a8;--syntax-entity:#ddabef;--syntax-punct:#9fc4e7}
+:root{--splitter-width:9px;--syntax-text:#dce9f5;--syntax-tag:#7bbcff;--syntax-attr:#b6da87;--syntax-str:#f7c58f;--syntax-comment:#7e93a8;--syntax-entity:#ddabef;--syntax-punct:#9fc4e7}
 .main{grid-template-columns:var(--side-width) var(--splitter-width) minmax(0,1fr)!important}
 .app.sidebar-hidden .main{grid-template-columns:0 0 minmax(0,1fr)!important}
 .column-divider{position:relative;min-width:0;cursor:col-resize;background:#142234;border-left:1px solid #294154;border-right:1px solid #294154;z-index:8;touch-action:none;user-select:none;align-self:stretch}
@@ -108,7 +108,8 @@ header{height:var(--header-height);min-height:var(--header-height);padding:0 20p
 @media(max-width:850px){.main{grid-template-columns:var(--side-width) var(--splitter-width) minmax(0,1fr)!important}.app.sidebar-hidden .main{grid-template-columns:0 0 minmax(0,1fr)!important}}
 @media(max-width:650px){.main{grid-template-columns:var(--side-width) var(--splitter-width) minmax(0,1fr)!important}.app.sidebar-hidden .main{grid-template-columns:0 0 minmax(0,1fr)!important}.code-surface #editor,.code-surface .highlight-layer{padding:14px!important}}
 
-/* v6: themes and larger continuously scrolling file navigation */
+
+/* EPUB Studio v6: themes and larger continuously scrolling file navigation */
 :root{--t-header:#111923;--t-sidebar:#0f1b29;--t-side-top:#122033;--t-editor:#0d1621;--t-toolbar:#122131;--t-code:#0b1724;--t-button:#233145;--t-button-hover:#2d4157;--t-input:#111923;--t-active:#214d46;--t-hover:#1e3246;--t-divider:#142234;--t-border:#304254;--t-label:#d6e6f1;--t-codefg:#dce9f5;--t-alert:#254b41}
 :root[data-theme="dark"]{--bg:#0e0f12;--panel:#191b20;--panel2:#22252b;--edge:#383b42;--fg:#f2f2f3;--muted:#b6b6bd;--accent:#a1d5af;--accent2:#d8c4ff;--t-header:#191a1e;--t-sidebar:#17191e;--t-side-top:#1f2228;--t-editor:#121318;--t-toolbar:#202329;--t-code:#15171d;--t-button:#2b2f39;--t-button-hover:#3a3f4a;--t-input:#23262e;--t-active:#304a3a;--t-hover:#282d36;--t-divider:#242730;--t-border:#40434c;--t-label:#e1e2e7;--syntax-text:#ececf3;--syntax-tag:#95b7fa;--syntax-attr:#c0d795;--syntax-str:#edbf88;--syntax-comment:#9299a7;--syntax-entity:#ceadfa;--syntax-punct:#9cbae8}
 :root[data-theme="light"]{--bg:#f3f5f8;--panel:#ffffff;--panel2:#f7f9fc;--edge:#d4dce7;--fg:#202c3b;--muted:#627488;--accent:#146f65;--accent2:#1d5c9f;--t-header:#ffffff;--t-sidebar:#f6f8fc;--t-side-top:#edf2f8;--t-editor:#f5f7fa;--t-toolbar:#f1f5f9;--t-code:#ffffff;--t-button:#f1f5fa;--t-button-hover:#e1eafa;--t-input:#ffffff;--t-active:#d8efe9;--t-hover:#e7edf6;--t-divider:#e6edf3;--t-border:#c9d5e1;--t-label:#35475a;--t-codefg:#202c3b;--syntax-text:#202c3b;--syntax-tag:#005ab7;--syntax-attr:#287135;--syntax-str:#b45309;--syntax-comment:#717e8e;--syntax-entity:#7943a7;--syntax-punct:#46728f}
@@ -130,7 +131,7 @@ header{background:var(--t-header)!important}.sidebar{background:var(--t-sidebar)
 .file-category .file{padding:7px 6px;font-size:12px;align-items:center}
 .file-category .file .path{white-space:nowrap}
 .editor-preview-layout{flex:1 1 0;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 0 0;overflow:hidden}
-.editor-preview-layout.preview-open{grid-template-columns:minmax(240px,1fr) 9px minmax(240px,var(--preview-width))}
+.editor-preview-layout.preview-open{grid-template-columns:minmax(240px,1fr) var(--splitter-width) minmax(240px,var(--preview-width))}
 .editor-preview-layout .editorwrap{min-width:0;min-height:0}
 .preview-divider{display:none;cursor:col-resize;background:var(--edge);position:relative;touch-action:none;z-index:4}
 .preview-divider::before{content:'';width:3px;height:56px;position:absolute;top:calc(50% - 28px);left:3px;border-radius:3px;background:var(--accent);opacity:.7}
@@ -151,8 +152,9 @@ header{background:var(--t-header)!important}.sidebar{background:var(--t-sidebar)
 .code-surface #lineNumbers>div{overflow:hidden;box-sizing:border-box}
 .code-surface #editor,.code-surface .highlight-layer{left:var(--gutter-width)!important;right:0!important;width:calc(100% - var(--gutter-width))!important;border-radius:0 10px 10px 0!important}
 .code-surface #editor{caret-color:var(--fg)!important}
-@media(max-width:1080px){.editor-preview-layout.preview-open{grid-template-columns:minmax(225px,1fr) 8px minmax(225px,40%)}.editor-toolbar{flex-wrap:wrap}}
+@media(max-width:1080px){.editor-preview-layout.preview-open{grid-template-columns:minmax(225px,1fr) var(--splitter-width) minmax(225px,40%)}.editor-toolbar{flex-wrap:wrap}}
 @media(max-width:780px){.editor-preview-layout.preview-open{grid-template-columns:minmax(0,1fr) 0 0}.editor-preview-layout.preview-open .preview-pane{position:absolute;z-index:20;right:0;top:0;bottom:0;width:min(90%,490px);box-shadow:-12px 0 25px #0007}.preview-open .preview-divider{display:none}.editor-preview-layout{position:relative}}
+
 
 .replace-scope{display:flex;align-items:center;gap:7px;margin:12px 0 7px;font-weight:650;cursor:pointer}
 .replace-scope span{font-size:11px;color:var(--muted);font-weight:400}
@@ -177,6 +179,7 @@ header{background:var(--t-header)!important}.sidebar{background:var(--t-sidebar)
 .code-surface:focus-within .highlight-layer {visibility:hidden!important}
 .code-surface:focus-within #editor::placeholder {color:#a9b9ca!important}
 
+
 /* v17: Native textarea is made visible BEFORE the browser positions a caret
    or creates a selection. Applies in both Readable and Original source modes. */
 .code-surface.editing-active #editor,
@@ -195,7 +198,7 @@ header{background:var(--t-header)!important}.sidebar{background:var(--t-sidebar)
   -webkit-text-fill-color:#fff!important;
 }
 
-/* v19: clearly labeled global EPUB undo/redo buttons */
+/* EPUB Studio v19: clearly labeled global EPUB undo/redo buttons */
 .history-btn{min-width:74px;font-weight:700!important}
 .history-btn:not(:disabled):hover{border-color:var(--accent)!important}
 .history-btn:disabled{opacity:.4}
@@ -577,16 +580,33 @@ span.CodeMirror-selectedtext { background: none; }
 #codeSurface.cm-colors-off [class*=cm-]{color:inherit!important;font-style:normal!important}
 
 
-/* v21: Count visible/wrapped rows in the gutter, not just source newlines.
-   The source stays compact: adjacent </p><p> never acquire whitespace. */
-.cm-host .CodeMirror-linenumber{visibility:hidden!important}
-.cm-host .epub-visual-line-numbers{position:absolute;left:1px;top:0;bottom:0;width:33px;overflow:hidden;pointer-events:none;z-index:5;color:var(--muted);font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--panel2);border-right:1px solid var(--edge)}
-.cm-host .epub-visual-line-numbers .epub-visual-number{position:absolute;right:6px;left:0;text-align:right;white-space:nowrap;font-weight:400;user-select:none}
+/* v24: native source gutter and stable full-book scrolling. */
+#fileList{scrollbar-width:auto;overflow-y:scroll!important;padding-right:5px!important}
+#fileList::-webkit-scrollbar,#codeSurface .CodeMirror-vscrollbar::-webkit-scrollbar{width:20px}
+#codeSurface .CodeMirror-hscrollbar::-webkit-scrollbar{height:18px}
+#fileList::-webkit-scrollbar-track,#codeSurface .CodeMirror-vscrollbar::-webkit-scrollbar-track,#codeSurface .CodeMirror-hscrollbar::-webkit-scrollbar-track{background:var(--t-input)}
+#fileList::-webkit-scrollbar-thumb,#codeSurface .CodeMirror-vscrollbar::-webkit-scrollbar-thumb,#codeSurface .CodeMirror-hscrollbar::-webkit-scrollbar-thumb{background:var(--muted);border:3px solid var(--t-input);border-radius:9px}
+#fileList::-webkit-scrollbar-thumb:hover,#codeSurface .CodeMirror-vscrollbar::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+#fileTypeFilter{width:100%}
+
+/* Both pane dividers share the same neutral, theme-aware resize styling. */
+.column-divider,.preview-divider{background:var(--t-border)!important;border:0!important}
+.column-divider::before,.preview-divider::before{width:2px;height:34px;top:calc(50% - 17px);bottom:auto;left:calc(50% - 1px);background:var(--muted)!important;border-radius:2px;opacity:.55}
+.column-divider:hover,.column-divider.dragging,.column-divider:focus-visible,.preview-divider:hover,.preview-divider:active,.preview-divider:focus-visible{background:var(--t-button-hover)!important}
+.column-divider:hover::before,.column-divider.dragging::before,.column-divider:focus-visible::before,.preview-divider:hover::before,.preview-divider:active::before,.preview-divider:focus-visible::before{background:var(--fg)!important;opacity:.9}
+
+/* Wrapped rows use their own measured, viewport-clipped numbering. Native
+   CodeMirror source numbers remain untouched whenever Wrap is off. */
+#codeSurface .CodeMirror.epub-wrapped-rows .CodeMirror-linenumbers{min-width:calc(6ch + 12px)}
+#codeSurface .CodeMirror.epub-wrapped-rows .CodeMirror-linenumber{visibility:hidden!important}
+#codeSurface .epub-wrapped-gutter{position:absolute;top:0;bottom:0;left:0;overflow:hidden;pointer-events:none;z-index:6;color:var(--muted);font-variant-numeric:tabular-nums;user-select:none}
+#codeSurface .epub-wrapped-gutter[hidden]{display:none!important}
+#codeSurface .epub-wrapped-gutter span{position:absolute;left:0;right:7px;text-align:right;white-space:nowrap;font:inherit}
 </style>
 </head><body><div class="app">
-<header><div class="brand"><div class="brand-mark">✦</div><div><strong>EPUB Studio</strong><small>Offline browser editor · No installation required</small></div></div><div class="actions"><label class="theme-picker" title="Choose appearance"><span>Theme</span><select id="themeSelect" aria-label="Color theme"><option value="blue">Ocean blue</option><option value="dark">Dark</option><option value="light">Light</option></select></label><button class="btn ghost" id="sidebarToggle" title="Show or hide file list" aria-label="Toggle file list">☰ Files</button><button class="btn" id="newBtn">＋ Add files</button><button class="btn ghost" id="toolsToggle" title="Toggle tools">Tools ⚙</button><button class="btn" id="openBtn">Open EPUB</button><button class="btn primary" id="saveBtn" disabled>↓ Save EPUB</button></div></header>
-<div class="main"><aside class="sidebar"><div class="side-top"><div class="label">Book files</div><input class="search" id="fileSearch" placeholder="Search filenames…" autocomplete="off"><div class="side-filters"><select id="fileTypeFilter" class="hidden" aria-label="Filter files by type"><option value="all" selected>All files</option><option value="chapters">Chapters</option><option value="toc">TOC &amp; package</option><option value="images">Images</option><option value="styles">Stylesheets</option></select><div class="side-caption">Browse by category below</div><div class="file-order"><label for="fileSort">Order</label><select id="fileSort" aria-label="File order"><option value="asc">First → Last</option><option value="desc">Last → First</option></select></div><div class="file-jumps"><button type="button" id="filesTop" title="Scroll to beginning of file list">↑ Top</button><button type="button" id="filesBottom" title="Jump to last file">↓ Bottom</button></div></div><div class="count" id="fileCount">No book loaded</div></div><div class="files" id="fileList" tabindex="0" aria-label="EPUB file list"></div></aside><div class="column-divider" id="sidebarResize" title="Drag to resize sidebar · Left / Right arrows to adjust" role="separator" aria-label="Resize file sidebar" aria-orientation="vertical" tabindex="0"></div>
-<main class="center"><div class="tabbar"><div class="filetitle" id="currentPath">No file selected</div><span class="pill hidden" id="modifiedPill">Modified</span><label class="readable-switch" title="Readable view adds visual line breaks without changing the EPUB. Uncheck to show compact XHTML with adjacent </p><p> tags (view-only). Changes are saved only when you edit."><input id="readableToggle" type="checkbox" checked> Readable view (display only)</label><button class="btn ghost" id="renameBtn" disabled title="Rename file">Rename</button><button class="btn ghost" id="deleteBtn" disabled title="Delete file">Delete</button></div><div class="editor-toolbar" id="editorToolbar"><div class="editor-toolbar-group"><button class="mini-btn" id="prevFile" title="Previous chapter (Alt + ↑)" aria-label="Previous chapter">‹ Prev</button><button class="mini-btn" id="nextFile" title="Next chapter (Alt + ↓)" aria-label="Next chapter">Next ›</button><span class="toolbar-separator"></span><label class="jump-label" for="chapterJump">Go to chapter</label><input type="number" id="chapterJump" placeholder="e.g. 846" min="1" aria-label="Go to chapter number"><button class="mini-btn" id="jumpBtn">Go</button></div><div class="editor-toolbar-group"><button class="mini-btn history-btn" id="undoBtn" title="Undo most recent edit or Book Tool (Ctrl+Z)" aria-label="Undo" disabled>↶ Undo</button><button class="mini-btn history-btn" id="redoBtn" title="Redo most recently undone edit (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" disabled>↷ Redo</button><span class="toolbar-separator"></span><button class="mini-btn preview-toggle" id="previewToggle" aria-pressed="false" title="Show or hide live chapter preview">◧ Preview</button><label class="readable-switch" title="Show colored XHTML, XML, CSS and JS when not typing; native text appears while editing for accurate selections"><input id="syntaxToggle" type="checkbox" checked> Colors</label><label class="readable-switch" title="Wrap long lines in the editor"><input id="wrapToggle" type="checkbox" checked> Wrap</label><span class="toolbar-separator"></span><span class="toolbar-small">Text</span><button class="mini-btn sq" id="fontMinus" title="Smaller editor text">A−</button><span class="font-num" id="fontSizeLabel">14px</span><button class="mini-btn sq" id="fontPlus" title="Larger editor text">A+</button></div></div><div class="editor-preview-layout" id="editorPreviewLayout"><div class="editorwrap" id="editWrap"><div class="empty" id="emptyState"><div><div class="illustration">📖</div><h2>Make your EPUB your own</h2><p>Open an EPUB to edit chapter XHTML, repair tables of contents, rename files, or clean repeated text. Your book stays on your device.</p><button class="btn primary" id="emptyOpen">Open an EPUB file</button><p class="shortcut" style="margin-top:15px">Works in Edge, Chrome, Firefox and other modern browsers</p></div></div><div class="code-surface hidden" id="codeSurface"><div class="line-gutter" id="lineGutter" aria-hidden="true"><div id="lineNumbers"></div></div><pre id="highlightLayer" class="highlight-layer" aria-hidden="true"><code id="highlightCode"></code></pre><textarea spellcheck="false" wrap="soft" id="editor" class="hidden" aria-label="EPUB file source editor"></textarea></div><div class="progress" id="progress"></div></div><div class="preview-divider" id="previewResize" title="Drag to resize preview" role="separator" aria-label="Resize preview panel" tabindex="0"></div><section class="preview-pane" id="previewPane" aria-label="Chapter preview"><div class="preview-header"><div><strong>Chapter Preview</strong><small>Rendered reading view</small></div><div class="preview-actions"><button class="mini-btn" id="previewRefresh" title="Refresh preview">↻</button><button class="mini-btn" id="previewClose" title="Hide preview">✕</button></div></div><div id="previewEmpty" class="preview-empty">Select an XHTML or HTML chapter to see its reading preview.</div><iframe id="chapterPreview" class="chapter-preview hidden" title="Sandboxed chapter preview" sandbox="" referrerpolicy="no-referrer"></iframe><div class="preview-foot">Local preview · scripts blocked</div></section></div><div class="status"><span id="status">Ready · Offline</span><span id="statRight">Alt+↑/↓ Chapters · Ctrl+S Export</span></div></main>
+<header><div class="brand"><div class="brand-mark">✦</div><strong>EPUB Studio</strong></div><div class="actions"><label class="theme-picker" title="Choose appearance"><span>Theme</span><select id="themeSelect" aria-label="Color theme"><option value="blue">Ocean blue</option><option value="dark">Dark</option><option value="light">Light</option></select></label><button class="btn ghost" id="sidebarToggle" title="Show or hide file list" aria-label="Toggle file list">☰ Files</button><button class="btn" id="newBtn">＋ Add files</button><button class="btn ghost" id="toolsToggle" title="Toggle tools">Tools ⚙</button><button class="btn" id="openBtn">Open EPUB</button><button class="btn primary" id="saveBtn" disabled>↓ Save EPUB</button></div></header>
+<div class="main"><aside class="sidebar"><div class="side-top"><div class="label">Book files</div><input class="search" id="fileSearch" placeholder="Search filenames…" autocomplete="off"><div class="side-filters"><select id="fileTypeFilter" aria-label="Filter files by type"><option value="all" selected>All files</option><option value="chapters">Chapters</option><option value="toc">TOC &amp; package</option><option value="images">Images</option><option value="styles">Stylesheets</option></select><div class="file-order"><label for="fileSort">Order</label><select id="fileSort" aria-label="File order"><option value="asc">First → Last</option><option value="desc">Last → First</option></select></div><div class="file-jumps"><button type="button" id="filesTop" title="Scroll to beginning of file list">↑ Top</button><button type="button" id="filesBottom" title="Jump to last file">↓ Bottom</button></div></div><div class="count" id="fileCount">No book loaded</div></div><div class="files" id="fileList" tabindex="0" aria-label="EPUB file list"></div></aside><div class="column-divider" id="sidebarResize" title="Drag to resize sidebar · Left / Right arrows to adjust" role="separator" aria-label="Resize file sidebar" aria-orientation="vertical" tabindex="0"></div>
+<main class="center"><div class="tabbar"><div class="filetitle" id="currentPath">No file selected</div><span class="pill hidden" id="modifiedPill">Modified</span><button class="btn ghost" id="renameBtn" disabled title="Rename file">Rename</button><button class="btn ghost" id="deleteBtn" disabled title="Delete file">Delete</button></div><div class="editor-toolbar" id="editorToolbar"><div class="editor-toolbar-group"><button class="mini-btn" id="prevFile" title="Previous chapter (Alt + ↑)" aria-label="Previous chapter">‹ Prev</button><button class="mini-btn" id="nextFile" title="Next chapter (Alt + ↓)" aria-label="Next chapter">Next ›</button><span class="toolbar-separator"></span><label class="jump-label" for="chapterJump">Go to chapter</label><input type="number" id="chapterJump" placeholder="e.g. 846" min="1" aria-label="Go to chapter number"><button class="mini-btn" id="jumpBtn">Go</button></div><div class="editor-toolbar-group"><button class="mini-btn history-btn" id="undoBtn" title="Undo most recent edit or Book Tool (Ctrl+Z)" aria-label="Undo" disabled>↶ Undo</button><button class="mini-btn history-btn" id="redoBtn" title="Redo most recently undone edit (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" disabled>↷ Redo</button><span class="toolbar-separator"></span><button class="mini-btn preview-toggle" id="previewToggle" aria-pressed="false" title="Show or hide live chapter preview">◧ Preview</button><label class="readable-switch" title="Show syntax highlighting for XHTML, XML, CSS and JS"><input id="syntaxToggle" type="checkbox" checked> Colors</label><label class="readable-switch" title="Wrap long lines and number each visible editor row without changing the source"><input id="wrapToggle" type="checkbox"> Wrap</label><span class="toolbar-separator"></span><span class="toolbar-small">Text</span><button class="mini-btn sq" id="fontMinus" title="Smaller editor text">A−</button><span class="font-num" id="fontSizeLabel">14px</span><button class="mini-btn sq" id="fontPlus" title="Larger editor text">A+</button></div></div><div class="editor-preview-layout" id="editorPreviewLayout"><div class="editorwrap" id="editWrap"><div class="empty" id="emptyState"><div><div class="illustration">📖</div><h2>Make your EPUB your own</h2><p>Open an EPUB to edit chapter XHTML, repair tables of contents, rename files, or clean repeated text. Your book stays on your device.</p><button class="btn primary" id="emptyOpen">Open an EPUB file</button><p class="shortcut" style="margin-top:15px">Works in Edge, Chrome, Firefox and other modern browsers</p></div></div><div class="code-surface hidden" id="codeSurface"><textarea spellcheck="false" wrap="soft" id="editor" class="hidden" aria-label="EPUB file source editor"></textarea></div><div class="progress" id="progress"></div></div><div class="preview-divider" id="previewResize" title="Drag to resize preview" role="separator" aria-label="Resize preview panel" tabindex="0"></div><section class="preview-pane" id="previewPane" aria-label="Chapter preview"><div class="preview-header"><div><strong>Chapter Preview</strong><small>Rendered reading view</small></div><div class="preview-actions"><button class="mini-btn" id="previewRefresh" title="Refresh preview">↻</button><button class="mini-btn" id="previewClose" title="Hide preview">✕</button></div></div><div id="previewEmpty" class="preview-empty">Select an XHTML or HTML chapter to see its reading preview.</div><iframe id="chapterPreview" class="chapter-preview hidden" title="Sandboxed chapter preview" sandbox="" referrerpolicy="no-referrer"></iframe><div class="preview-foot">Local preview · scripts blocked</div></section></div><div class="status"><span id="status">Ready · Offline</span><span id="statRight">Alt+↑/↓ Chapters · Ctrl+S Export</span></div></main>
 <div id="toolsBackdrop" class="tools-backdrop hidden"></div><aside class="right" id="right"><div class="tools-heading"><h2>Book tools</h2><button id="closeTools" class="btn ghost" aria-label="Close tools panel">✕ Close</button></div><p>Apply precise batch edits to chapter files. Changes are stored in the browser until you export a new EPUB.</p>
 <details class="tool"><summary>Restore ALL chapter titles from NCX</summary><div class="inside"><p>Set every chapter's <code>&lt;title&gt;</code> and <code>&lt;h1&gt;</code> to the exact matching <code>toc.ncx</code> label, even when the heading is not “Notifications”.</p><button class="btn" id="restoreTitles">Restore all chapter headings</button></div></details>
 <details class="tool"><summary>Remove NovelPing promotions</summary><div class="inside"><p>Remove complete promotional spans and sentences, including disguised NovelPing spellings. Also clean stray .com fragments left by older versions. Surrounding narrative text is retained.</p><button class="btn" id="cleanPromo">Clean all chapters</button></div></details>
@@ -12639,7 +12659,7 @@ CodeMirror.defineMIME("application/typescript", { name: "javascript", typescript
 const $ = id => document.getElementById(id);
 const TEXT_EXT = /\.(xhtml|html|htm|xml|ncx|opf|css|txt|svg|js|json|md)$/i;
 const CHAPTER = /\/(\d+)_.*\.xhtml?$/i;
-const state={files:new Map(),original:new Map(),name:'',current:null,dirty:new Set(),busy:false,show:320,loaded:false};
+const state={files:new Map(),original:new Map(),name:'',current:null,dirty:new Set(),busy:false,loaded:false};
 const decode=new TextDecoder('utf-8');const encode=new TextEncoder();
 const escapeXML=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 const unescapeXML=s=>{const doc=new DOMParser().parseFromString('<r>'+s+'</r>','application/xml');return doc.querySelector('parsererror')?s:(doc.documentElement.textContent||'');};
@@ -12666,8 +12686,7 @@ function recordHistory(before,label){
  for(const path of keys){
   const oldF=before.files.get(path),newF=state.files.get(path);
   if(oldF===newF)continue;
-  // Reading a chapter lazily converts its ZIP entry to text without editing it.
-  // That is not an undoable modification by itself.
+  // Unmodified files retain their original objects and are not undoable edits.
   if(oldF&&newF&&!before.dirty.has(path)&&!state.dirty.has(path))continue;
   changes.set(path,{oldF,newF});
  }
@@ -12724,42 +12743,69 @@ async function historyStep(direction){
  finally{historyState.applying=false;historyButtons()}
 }
 function isText(path){return TEXT_EXT.test(path)}
-function paths(){return [...state.files.keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}))}
+const filenameCollator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+function paths(){return [...state.files.keys()].sort(filenameCollator.compare)}
 function displayed(){const q=$('fileSearch').value.trim().toLowerCase();return paths().filter(p=>!q||p.toLowerCase().includes(q))}
-function renderList(){} // Implemented below as continuously loading file list.
+function renderList(){} // Implemented below as a grouped file tree.
+let resetTreeForBook=()=>{};
+let updateFileBadge=()=>{};
 async function getData(path){const f=state.files.get(path);if(!f)throw Error('Missing file '+path);return f.type==='text'?f.value: f.type==='binary'?f.value: await f.value.async('uint8array')}
-async function getText(path){const f=state.files.get(path);if(!f)throw Error('Missing file '+path);if(f.type==='text')return f.value;const b=await getData(path);const value=decode.decode(b);state.files.set(path,{type:'text',value});return value}
-function setText(path,text){state.files.set(path,{type:'text',value:text});state.dirty.add(path);if(state.current===path&&$('editor').value!==text)$('editor').value=text}
-function readableSource(source){
-  // View-only layout. Do not change the EPUB unless the user edits the source.
-  // A source line like </p><p> is valid XHTML; render it on separate lines
-  // instead of relying on word wrapping or a fixed XML-header convention.
-  let out=String(source);
-  out=out.replace(/(<\?xml\b[^>]*\?>)[ \t]*(?=<!DOCTYPE|<html\b)/gi,'$1\n');
-  out=out.replace(/(<!DOCTYPE[^>]*>)[ \t]*(?=<html\b)/gi,'$1\n');
-  out=out.replace(/(<html\b[^>]*>)[ \t]*(?=<head\b)/gi,'$1\n');
-  out=out.replace(/(<head\b[^>]*>)[ \t]*(?=<(?:title|meta|link)\b)/gi,'$1\n');
-  out=out.replace(/(<\/head>)[ \t]*(?=<body\b)/gi,'$1\n');
-  out=out.replace(/(<body\b[^>]*>)[ \t]*(?=<)/gi,'$1\n');
-  // The critical case: close each paragraph at the end of its own source line.
-  out=out.replace(/(<\/p\s*>)[ \t\r\n]*(?=<p(?:\s|>))/gi,'$1\n');
-  out=out.replace(/(<\/h[1-6]\s*>)[ \t]*(?=<(?:p|h[1-6])(?:\s|>))/gi,'$1\n');
-  out=out.replace(/(<\/(?:title|h[1-6]|div|section|blockquote|ul|ol|li|table|tr|td|head|body)\s*>)[ \t]*(?=<(?:p|h[1-6]|div|section|blockquote|ul|ol|li|table|tr|td|meta|link|title|body|\/body|\/html)(?:\s|>))/gi,'$1\n');
-  out=out.replace(/(<(?:link|meta|hr|img)\b[^>]*\/?>)[ \t]*(?=<)/gi,'$1\n');
-  return out;
+const decodedFiles=new WeakMap();
+async function getText(path){
+ const f=state.files.get(path);if(!f)throw Error('Missing file '+path);
+ if(f.type==='text')return f.value;
+ let read=decodedFiles.get(f);
+ if(!read){
+  read=Promise.resolve(f.type==='binary'?f.value:f.value.async('uint8array')).then(bytes=>decode.decode(bytes));
+  decodedFiles.set(f,read);
+  read.catch(()=>decodedFiles.delete(f));
+ }
+ return read;
 }
-// Compact mode is a view of the XHTML with adjacent paragraph boundaries joined.
-// This never modifies the book data unless the user actually edits the chapter.
-function compactSource(source){
- return String(source).replace(/(<\/p\s*>)[ \t\r\n]*(?=<p(?:\s|>))/gi,'$1');
-}
+function setText(path,text){state.files.set(path,{type:'text',value:text});state.dirty.add(path);updateFileBadge(path);if(state.current===path&&$('editor').value!==text)$('editor').value=text}
+// Display the actual stored source; wrapping is a CodeMirror-only option.
 function refreshEditorText(path,text){
- const chapter=/\.(?:xhtml|html)$/i.test(path);
- const display=!chapter?text:($('readableToggle').checked?readableSource(text):compactSource(text));
- $('editor').value=display;
+ $('editor').value=text;
 }
-function selectFile(path){if(state.current!==path)commitTypedEdit();state.current=path;renderList();$('currentPath').textContent=path;$('renameBtn').disabled=false;$('deleteBtn').disabled=false;$('modifiedPill').classList.toggle('hidden',!state.dirty.has(path));if(!isText(path)){$('editor').classList.add('hidden');$('emptyState').classList.remove('hidden');$('emptyState').querySelector('h2').textContent='Binary file';$('emptyState').querySelector('p').textContent='This image, font, or other binary asset is preserved but cannot be edited as text.';return}$('emptyState').classList.add('hidden');$('editor').classList.remove('hidden');$('editor').disabled=true;$('editor').value='Loading…';getText(path).then(t=>{if(state.current===path){refreshEditorText(path,t);$('editor').disabled=false}}).catch(e=>toast(e.message,true))}
-async function openBook(file){if(!file)return;if(state.loaded&&state.dirty.size&&!confirm('Discard unsaved changes and open another EPUB?'))return;busy(true,'Opening EPUB…');try{const zip=await JSZip.loadAsync(file);state.files.clear();state.original.clear();for(const [path,f] of Object.entries(zip.files)){if(!f.dir){state.files.set(path,{type:'zip',value:f});state.original.set(path,true)}}state.name=file.name;state.current=null;state.loaded=true;state.dirty.clear();resetHistory();state.show=320;listRendered=0;$('fileSearch').value='';$('emptyState').classList.remove('hidden');$('editor').classList.add('hidden');$('currentPath').textContent=file.name;$('renameBtn').disabled=true;$('deleteBtn').disabled=true;renderList();const chapter=paths().find(p=>CHAPTER.test(p));if(chapter)selectFile(chapter);log(`Loaded ${file.name}: ${state.files.size} files`);toast('EPUB opened. All editing happens on your computer.')}catch(e){toast('Could not open EPUB: '+e.message,true);log('Error opening EPUB: '+e.message)}finally{busy(false)}}
+const scrollCache=new Map();
+let selectionGeneration=0;
+function selectFile(path){
+ if(!state.files.has(path))return;
+ const ed=$('editor');
+ if(state.current!==path)commitTypedEdit();
+ if(state.current&&isText(state.current)&&!ed.disabled&&!ed.classList.contains('hidden')){
+  scrollCache.set(state.current,{top:ed.scrollTop,left:ed.scrollLeft,start:ed.selectionStart,end:ed.selectionEnd});
+ }
+ const generation=++selectionGeneration;
+ const remembered=scrollCache.get(path)||{top:0,left:0,start:0,end:0};
+ state.current=path;renderList();
+ $('currentPath').textContent=path;
+ $('renameBtn').disabled=false;$('deleteBtn').disabled=false;
+ $('modifiedPill').classList.toggle('hidden',!state.dirty.has(path));
+ if(!isText(path)){
+  ed.classList.add('hidden');ed.disabled=true;
+  $('emptyState').classList.remove('hidden');
+  $('emptyState').querySelector('h2').textContent='Binary file';
+  $('emptyState').querySelector('p').textContent='This image, font, or other binary asset is preserved but cannot be edited as text.';
+  return;
+ }
+ $('emptyState').classList.add('hidden');ed.classList.remove('hidden');
+ ed.disabled=true;ed.value='Loading…';
+ getText(path).then(text=>{
+  if(generation!==selectionGeneration||state.current!==path)return;
+  refreshEditorText(path,text);
+  requestAnimationFrame(()=>{
+   if(generation!==selectionGeneration||state.current!==path)return;
+   window.epubStudioCodeEditor?.refresh();
+   ed.setSelectionRange(Math.min(remembered.start,text.length),Math.min(remembered.end,text.length));
+   ed.scrollTop=remembered.top;ed.scrollLeft=remembered.left;
+   ed.disabled=false;
+  });
+ }).catch(error=>{
+  if(generation===selectionGeneration){ed.value='';toast(error.message,true)}
+ });
+}
+async function openBook(file){if(!file||state.busy)return;if(state.loaded&&state.dirty.size&&!confirm('Discard unsaved changes and open another EPUB?'))return;busy(true,'Opening EPUB…');try{const zip=await JSZip.loadAsync(file);selectionGeneration++;scrollCache.clear();resetTreeForBook();state.files.clear();state.original.clear();for(const [path,f] of Object.entries(zip.files)){if(!f.dir){state.files.set(path,{type:'zip',value:f});state.original.set(path,true)}}state.name=file.name;state.current=null;state.loaded=true;state.dirty.clear();resetHistory();$('fileSearch').value='';$('fileTypeFilter').value='all';$('fileList').scrollTop=0;$('emptyState').classList.remove('hidden');$('editor').classList.add('hidden');$('currentPath').textContent=file.name;$('renameBtn').disabled=true;$('deleteBtn').disabled=true;renderList();const ordered=paths();const chapter=ordered.find(p=>CHAPTER.test(p))||ordered.find(p=>/\.(?:xhtml|html|htm)$/i.test(p))||ordered.find(isText);if(chapter)selectFile(chapter);log(`Loaded ${file.name}: ${state.files.size} files`);toast('EPUB opened. All editing happens on your computer.')}catch(e){toast('Could not open EPUB: '+e.message,true);log('Error opening EPUB: '+e.message)}finally{busy(false)}}
 function ncxPath(){return paths().find(p=>base(p).toLowerCase()==='toc.ncx')}
 function opfPath(){return paths().find(p=>p.toLowerCase().endsWith('.opf'))}
 function parseXML(s){const doc=new DOMParser().parseFromString(s,'application/xml');const err=doc.getElementsByTagName('parsererror')[0];if(err)throw Error((err.textContent||'XML parser error').slice(0,250));return doc}
@@ -12913,7 +12959,7 @@ async function appendMissingToc(){
   toast(`Added ${x.candidates.length} chapters to toc.ncx and updated the package.`);
 }
 async function editRename(){if(!state.current)return;const oldPath=state.current;const target=prompt('Rename this file to (EPUB-relative path):',oldPath);if(!target||target===oldPath)return;if(state.files.has(target))throw Error('That path already exists.');await replaceReferences([[oldPath,target]]);renamePath(oldPath,target);renderList();$('currentPath').textContent=target;log(`Renamed ${oldPath} → ${target}`);toast('File renamed; relative references updated.')}
-async function editDelete(){const p=state.current;if(!p||!confirm(`Delete ${p}?\n\nThis will remove the file from the EPUB. References to it will not be automatically deleted.`))return;state.files.delete(p);state.dirty.add(p);state.current=null;$('editor').classList.add('hidden');$('emptyState').classList.remove('hidden');$('currentPath').textContent='No file selected';renderList();log(`Deleted ${p}`);toast('Deleted. Run structure checks before saving.')}
+async function editDelete(){const p=state.current;if(!p||!confirm(`Delete ${p}?\n\nThis will remove the file from the EPUB. References to it will not be automatically deleted.`))return;state.files.delete(p);state.dirty.add(p);state.current=null;$('editor').classList.add('hidden');$('emptyState').classList.remove('hidden');$('currentPath').textContent='No file selected';$('renameBtn').disabled=true;$('deleteBtn').disabled=true;renderList();log(`Deleted ${p}`);toast('Deleted. Run structure checks before saving.')}
 function replaceSearchEscapes(text){return text.replace(/\\n/g,'\n').replace(/\\r/g,'\r').replace(/\\t/g,'\t')}
 function makePattern(){
  const raw=$('findText').value;
@@ -12928,7 +12974,6 @@ function makePattern(){
   const escapePiece=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   if(across){
    // Text copied from a visually wrapped source can span literal newline(s),
-   // or spaces may have been turned into newlines by readable view.
    // Treat typed whitespace as actual whitespace (not word-wrap).
    const pieces=literal.split(/(\s+)/);
    source=pieces.map(t=>/^\s+$/.test(t)?'\\s+':escapePiece(t)).join('');
@@ -13025,6 +13070,7 @@ async function task(fn,label){
   const names={restoreTitles:'Restore all chapter headings',cleanPromotions:'Remove NovelPing promotions',renumber:'Renumber chapter prefixes',formatToc:'Format toc.ncx',appendMissingToc:'Add chapters to TOC and OPF',editRename:'Rename file',editDelete:'Delete file',trimParagraphEdgeSpaces:'Trim paragraph whitespace'};
   recordHistory(before,label||fn.historyLabel||names[fn.name]||fn.name||'Book Tool');
   busy(false);
+  renderList();
   $('modifiedPill').classList.toggle('hidden',!state.dirty.has(state.current));
   $('status').textContent=`${state.files.size} files · ${state.dirty.size} edited`;
   historyButtons();
@@ -13033,7 +13079,7 @@ async function task(fn,label){
 $('editor').addEventListener('input',()=>{if(state.current){trackTyping();setText(state.current,$('editor').value);$('modifiedPill').classList.remove('hidden');$('status').textContent=`${state.files.size} files · ${state.dirty.size} edited`}});
 $('undoBtn').onclick=()=>historyStep('undo');$('redoBtn').onclick=()=>historyStep('redo');
 $('openBtn').onclick=$('emptyOpen').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>openBook(e.target.files[0]);$('saveBtn').onclick=()=>task(saveBook);
-$('fileSearch').oninput=()=>{state.show=320;renderList()};$('renameBtn').onclick=()=>task(editRename);$('deleteBtn').onclick=()=>task(editDelete);
+$('renameBtn').onclick=()=>task(editRename);$('deleteBtn').onclick=()=>task(editDelete);
 $('restoreTitles').onclick=()=>task(restoreTitles);$('cleanPromo').onclick=()=>task(cleanPromotions);$('renumber').onclick=()=>task(renumber);$('findAll').onclick=()=>task(()=>findAll(false),'Find matches');$('replaceAll').onclick=()=>task(()=>findAll(true),'Find and Replace');$('trimParagraphSpaces').onclick=()=>task(trimParagraphEdgeSpaces);$('previewMissingToc').onclick=()=>task(previewMissingToc);$('appendMissingToc').onclick=()=>task(appendMissingToc);$('formatToc').onclick=()=>task(formatToc);$('validate').onclick=()=>task(validate);
 $('modalClose').onclick=()=>$('modal').close();$('newBtn').onclick=()=>{if(!state.loaded){toast('Open an EPUB before adding files.',true);return}$('addInput').click()};
 $('addInput').onchange=async e=>{
@@ -13070,7 +13116,6 @@ $('toolsToggle').setAttribute('aria-expanded','false');
 $('toolsToggle').onclick=()=>setToolsVisible(!$('right').classList.contains('open'));
 $('closeTools').onclick=()=>setToolsVisible(false);
 $('toolsBackdrop').onclick=()=>setToolsVisible(false);
-$('readableToggle').onchange=()=>{if(state.current&&isText(state.current))getText(state.current).then(text=>{if(state.current)refreshEditorText(state.current,text)}).catch(e=>toast(e.message,true))};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setToolsVisible(false)});
 document.addEventListener('keydown',e=>{
  if(!(e.ctrlKey||e.metaKey)||e.altKey||!state.loaded)return;
@@ -13090,8 +13135,6 @@ document.addEventListener('dragover',e=>{if([...e.dataTransfer.items].some(i=>i.
 const appRoot=document.querySelector('.app');
 const editorEl=$('editor');
 const fileListEl=$('fileList');
-const selectOriginal=selectFile;
-const scrollCache=new Map();
 function chapterPaths(){return paths().filter(p=>CHAPTER.test(p));}
 function chapterNumber(p){const m=base(p||'').match(/^\d+_[Cc]hapter[_\s-]*(\d+)(?:\D|$)/);return m?Number(m[1]):null;}
 function updateNavigation(){
@@ -13101,13 +13144,19 @@ function updateNavigation(){
  const n=chapterNumber(state.current);
  if(n!==null&&document.activeElement!==$('chapterJump'))$('chapterJump').value=n;
 }
-function goRelative(step){const cs=chapterPaths(),i=cs.indexOf(state.current);if(i>=0&&i+step>=0&&i+step<cs.length){selectFile(cs[i+step]);const selected=fileListEl.querySelector('.file.active');if(selected)selected.scrollIntoView({block:'nearest'});}}
+function revealSelectedFile(){
+ const selected=fileListEl.querySelector('.file.active');
+ if(!selected)return;
+ const group=selected.closest('details');if(group)group.open=true;
+ selected.scrollIntoView({block:'nearest'});
+}
+function goRelative(step){const cs=chapterPaths(),i=cs.indexOf(state.current);if(i>=0&&i+step>=0&&i+step<cs.length){selectFile(cs[i+step]);revealSelectedFile();}}
 function goToChapter(){const n=Number($('chapterJump').value),cs=chapterPaths();if(!Number.isInteger(n)||n<1){toast('Enter a valid chapter number.',true);return}
  let result=cs.find(p=>chapterNumber(p)===n);
  if(!result)result=cs.find(p=>new RegExp('(?:^|_)Chapter_'+n+'(?:_|\\.)','i').test(base(p)));
  if(!result){toast(`Chapter ${n} was not found.`,true);return}
  selectFile(result);
- const selected=fileListEl.querySelector('.file.active');if(selected)selected.scrollIntoView({block:'nearest'});
+ revealSelectedFile();
 }
 $('prevFile').onclick=()=>goRelative(-1);
 $('nextFile').onclick=()=>goRelative(1);
@@ -13119,23 +13168,12 @@ function setEditorFont(value){const n=Math.max(11,Math.min(24,value));document.d
 let fontSize=14;
 $('fontMinus').onclick=()=>setEditorFont(fontSize=Math.max(11,fontSize-1));
 $('fontPlus').onclick=()=>setEditorFont(fontSize=Math.min(24,fontSize+1));
-$('wrapToggle').onchange=()=>{editorEl.classList.toggle('nowrap',!$('wrapToggle').checked);$('highlightLayer').classList.toggle('nowrap',!$('wrapToggle').checked);syncHighlightScroll()};
-function filteredPaths(){const filter=$('fileTypeFilter').value;return displayed().filter(p=>{
- if(filter==='chapters')return CHAPTER.test(p);
- if(filter==='toc')return /\.(?:ncx|opf)$/i.test(p)||p.endsWith('container.xml');
- if(filter==='images')return /\.(?:jpe?g|png|webp|gif|svg|avif)$/i.test(p);
- if(filter==='styles')return /\.css$/i.test(p);
- return true;
-});}
-// v6 — continuous chapter list. Append batches as the reader scrolls; no Show more button.
-const LIST_BATCH=240;
-let listPaths=[],listRendered=0,listAppending=false;
 function currentFilteredPaths(){
  const filter=$('fileTypeFilter').value;
  let ps=displayed().filter(p=>{
   if(filter==='chapters')return CHAPTER.test(p);
-  if(filter==='toc')return /\.(?:ncx|opf)$/i.test(p)||p.endsWith('container.xml');
-  if(filter==='images')return /\.(?:jpe?g|png|webp|gif|svg|avif)$/i.test(p);
+  if(filter==='toc')return /\.(?:ncx|opf)$/i.test(p)||/(?:^|\/)container\.xml$/i.test(p)||p==='mimetype';
+  if(filter==='images')return /\.(?:jpe?g|png|webp|gif|svg|avif|bmp)$/i.test(p);
   if(filter==='styles')return /\.css$/i.test(p);
   return true;
  });
@@ -13149,148 +13187,29 @@ function makeFileItem(p){
  if(state.dirty.has(p)){const d=document.createElement('span');d.className='dirty';d.textContent='●';b.append(d)}
  b.onclick=()=>selectFile(p);return b;
 }
-function appendNextFiles(count=LIST_BATCH){
- if(listAppending||listRendered>=listPaths.length)return;
- listAppending=true;const end=Math.min(listPaths.length,listRendered+count),fragment=document.createDocumentFragment();
- for(let i=listRendered;i<end;i++)fragment.append(makeFileItem(listPaths[i]));
- fileListEl.append(fragment);listRendered=end;listAppending=false;
-}
-renderList=function(){
- const previous=fileListEl.scrollTop;
- listPaths=currentFilteredPaths();
- const desired=Math.max(LIST_BATCH,listRendered,Math.min(listPaths.length,LIST_BATCH));
- listRendered=0;fileListEl.replaceChildren();appendNextFiles(desired);
- $('fileCount').textContent=state.loaded?`${listPaths.length.toLocaleString()} files · scroll to browse`:'No book loaded';
- fileListEl.scrollTop=Math.min(previous,fileListEl.scrollHeight-fileListEl.clientHeight);
- updateNavigation();
-};
-function handleFileListScroll(){
- if(!state.loaded)return;
- if(fileListEl.scrollTop+fileListEl.clientHeight>=fileListEl.scrollHeight-420){
-   appendNextFiles();
-   // At tall viewports keep populating until a scrolling area is available.
-   if(listRendered<listPaths.length&&fileListEl.scrollHeight<=fileListEl.clientHeight+80)requestAnimationFrame(handleFileListScroll);
- }
-}
-fileListEl.addEventListener('scroll',handleFileListScroll,{passive:true});
-function resetFileList(){listRendered=0;fileListEl.scrollTop=0;renderList();requestAnimationFrame(handleFileListScroll)}
+function resetFileList(){fileListEl.scrollTop=0;renderList()}
 $('fileTypeFilter').onchange=resetFileList;
 $('fileSort').onchange=resetFileList;
 $('fileSearch').oninput=resetFileList;
-$('filesTop').onclick=()=>{fileListEl.scrollTo({top:0,behavior:'smooth'})};
-$('filesBottom').onclick=()=>{
- if(!state.loaded)return;
- // Only explicit Bottom requests render the full file list; routine scrolling stays batched.
- appendNextFiles(listPaths.length-listRendered);
- fileListEl.scrollTop=fileListEl.scrollHeight;
-};
-editorEl.addEventListener('scroll',()=>{if(state.current)scrollCache.set(state.current,editorEl.scrollTop)},{passive:true});
-// selectFile already loads the content asynchronously. Cache and restore its scroll position.
-selectFile=function(path){
- if(state.current)scrollCache.set(state.current,editorEl.scrollTop);
- const selectedIndex=listPaths.indexOf(path);
- if(selectedIndex>=listRendered){appendNextFiles(selectedIndex-listRendered+1)}
- const sidePos=fileListEl.scrollTop;
- selectOriginal(path);
- fileListEl.scrollTop=sidePos;
- editorEl.scrollTop=scrollCache.get(path)||0;
- const requested=path;
- requestAnimationFrame(()=>{if(state.current===requested)editorEl.scrollTop=scrollCache.get(path)||0;updateNavigation()});
-};
 // Resize sidebar using drag handle, no external frameworks.
 let resizing=false;
 const grip=$('sidebarResize');
 grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;resizing=true;grip.classList.add('dragging');grip.setPointerCapture(e.pointerId);e.preventDefault()});
-grip.addEventListener('pointermove',e=>{if(!resizing)return;const max=Math.max(190,Math.min(520,window.innerWidth-300));const width=Math.max(150,Math.min(max,e.clientX));document.documentElement.style.setProperty('--side-width',width+'px')});
+grip.addEventListener('pointermove',e=>{if(!resizing)return;const max=Math.max(150,Math.min(520,window.innerWidth-300));const width=Math.max(150,Math.min(max,e.clientX));document.documentElement.style.setProperty('--side-width',width+'px')});
 function stopResize(){resizing=false;grip.classList.remove('dragging')}
 grip.addEventListener('pointerup',stopResize);grip.addEventListener('pointercancel',stopResize);
-grip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const old=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--side-width'))||290;document.documentElement.style.setProperty('--side-width',Math.max(150,Math.min(520,old+(e.key==='ArrowRight'?20:-20)))+'px')}});
+grip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const old=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--side-width'))||290;document.documentElement.style.setProperty('--side-width',Math.max(150,Math.min(Math.max(150,Math.min(520,window.innerWidth-300)),old+(e.key==='ArrowRight'?20:-20)))+'px')}});
 document.addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey){if(e.key==='ArrowUp'){e.preventDefault();goRelative(-1)}if(e.key==='ArrowDown'){e.preventDefault();goRelative(1)}}});
 window.addEventListener('beforeunload',e=>{if(state.loaded&&state.dirty.size){e.preventDefault();e.returnValue=''}});
 
 
-/* v5 syntax highlighting — all offline, no external editor library. */
-const codeSurface=$('codeSurface'),highlightLayer=$('highlightLayer'),highlightCode=$('highlightCode');
-// Capture the pointer event before the default browser caret placement.
-// Otherwise a line-wrap mismatch in the highlighting mirror can make the
-// clicked text appear to be somewhere other than the actual edit position.
-// Both Readable view and original (non-readable) view use this single textarea.
-editorEl.addEventListener('pointerdown',()=>{
- codeSurface.classList.add('editing-active');
-}, {capture:true});
-editorEl.addEventListener('focus',()=>codeSurface.classList.add('editing-active'));
-editorEl.addEventListener('blur',()=>{
- // A deferred check avoids turning highlighting on during pointer transitions.
- requestAnimationFrame(()=>{
-  if(document.activeElement!==editorEl)codeSurface.classList.remove('editing-active');
- });
-});
-
-const syntaxToggle=$('syntaxToggle');
-function escHTML(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-function wrapSyntax(type,txt){return '<span class="syn-'+type+'">'+escHTML(txt)+'</span>'}
-function highlightAttributes(attrs){
- let out='',i=0,matcher=/([\w:.-]+)(\s*=\s*)("[^"]*"|'[^']*'|[^\s>]+)|([\w:.-]+)/g,m;
- while((m=matcher.exec(attrs))){out+=escHTML(attrs.slice(i,m.index));
-  if(m[1])out+=wrapSyntax('attr',m[1])+wrapSyntax('punct',m[2])+wrapSyntax('str',m[3]);
-  else out+=wrapSyntax('attr',m[4]);i=matcher.lastIndex;
- }
- return out+escHTML(attrs.slice(i));
-}
-function xmlHighlight(src){
- let out='',i=0,re=/(<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![^>]*>|<\/?[A-Za-z_][\w:.-]*(?:"[^"]*"|'[^']*'|[^'">])*\/?>|&(?:#\d+|#x[\da-f]+|[A-Za-z][\w.-]*);)/g,m;
- const plain=t=>escHTML(t);
- while((m=re.exec(src))){out+=plain(src.slice(i,m.index));const token=m[0];
-  if(token.startsWith('<!--')||token.startsWith('<!'))out+=wrapSyntax('comment',token);
-  else if(token.startsWith('<?'))out+=wrapSyntax('key',token);
-  else if(token.startsWith('&'))out+=wrapSyntax('entity',token);
-  else {const tag=token.match(/^(<\/?)([A-Za-z_][\w:.-]*)([\s\S]*?)(\/?>)$/);
-   if(tag)out+=wrapSyntax('punct',tag[1])+wrapSyntax('tag',tag[2])+highlightAttributes(tag[3])+wrapSyntax('punct',tag[4]);
-   else out+=plain(token);
-  }i=re.lastIndex;
- }
- return out+plain(src.slice(i));
-}
-function cssHighlight(src){
- let out='',i=0,re=/(\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[\da-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|em|rem|vh|vw|%|pt|s|ms)?\b|[A-Za-z-]+(?=\s*:))/g,m;
- while((m=re.exec(src))){out+=escHTML(src.slice(i,m.index));const t=m[0];out+=wrapSyntax(t.startsWith('/*')?'comment':/^["']/.test(t)?'str':/^#|^\d/.test(t)?'num':'attr',t);i=re.lastIndex}
- return out+escHTML(src.slice(i));
-}
-function jsHighlight(src){
- let out='',i=0,re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b(?:const|let|var|function|return|if|else|for|while|await|async|class|new|try|catch|throw|true|false|null|undefined)\b|\b\d+(?:\.\d+)?\b)/g,m;
- while((m=re.exec(src))){out+=escHTML(src.slice(i,m.index));const t=m[0];out+=wrapSyntax(t.startsWith('/')?'comment':/^["'`]/.test(t)?'str':/^\d/.test(t)?'num':'key',t);i=re.lastIndex}
- return out+escHTML(src.slice(i));
-}
-let highlightHandle=0;
-function syncHighlightScroll(){highlightLayer.scrollTop=editorEl.scrollTop;highlightLayer.scrollLeft=editorEl.scrollLeft;}
-function renderHighlight(){
- highlightHandle=0;
- if(!state.current||editorEl.classList.contains('hidden'))return;
- const v=editorEl.value,path=state.current;
- // Huge single-line files can be prohibitively expensive to highlight on each keystroke.
- if(v.length>450000){highlightCode.textContent=v;return syncHighlightScroll()}
- if(/\.(?:xhtml|html|xml|opf|ncx|svg)$/i.test(path))highlightCode.innerHTML=xmlHighlight(v);
- else if(/\.css$/i.test(path))highlightCode.innerHTML=cssHighlight(v);
- else if(/\.(?:js|json)$/i.test(path))highlightCode.innerHTML=jsHighlight(v);
- else highlightCode.textContent=v;
- syncHighlightScroll();
-}
-function scheduleHighlight(){if(!highlightHandle)highlightHandle=requestAnimationFrame(renderHighlight)}
-syntaxToggle.addEventListener('change',()=>{codeSurface.classList.toggle('colors-off',!syntaxToggle.checked);if(syntaxToggle.checked)scheduleHighlight()});
-editorEl.addEventListener('input',scheduleHighlight);
-editorEl.addEventListener('scroll',syncHighlightScroll,{passive:true});
+/* The textarea remains the compatibility API for the book tools.
+   CodeMirror renders source, colors, selection and real line numbers. */
+const codeSurface=$('codeSurface');
 const changesObserver=new MutationObserver(()=>{
- const hidden=editorEl.classList.contains('hidden');codeSurface.classList.toggle('hidden',hidden);
- if(!hidden)scheduleHighlight();
+ codeSurface.classList.toggle('hidden',editorEl.classList.contains('hidden'));
 });
 changesObserver.observe(editorEl,{attributes:true,attributeFilter:['class']});
-const oldRefreshEditorText=refreshEditorText;
-refreshEditorText=function(path,text){oldRefreshEditorText(path,text);scheduleHighlight()};
-// Handles the old textarea's loading state and auto-resize after sidebar width changes.
-const surfaceResizeObserver=new ResizeObserver(()=>{if(!codeSurface.classList.contains('hidden'))syncHighlightScroll()});
-surfaceResizeObserver.observe(codeSurface);
-
-
 /* v6 themes: local-only preference, preserves editing data and syntax highlighting. */
 const themeSelect=$('themeSelect');
 function setTheme(theme){
@@ -13307,8 +13226,6 @@ setTheme(initialTheme);
  const app=document.querySelector('.app');
  const filePane=document.getElementById('fileList');
  const code=document.getElementById('editor');
- const lines=document.getElementById('lineNumbers');
- const gutter=document.getElementById('lineGutter');
  const previewLayout=document.getElementById('editorPreviewLayout');
  const previewButton=document.getElementById('previewToggle');
  const previewFrame=document.getElementById('chapterPreview');
@@ -13316,9 +13233,16 @@ setTheme(initialTheme);
  const previewDivider=document.getElementById('previewResize');
  const headingGroups=[['Text','📖'],['Styles','🎨'],['Images','▧'],['Fonts','🔤'],['TOC & Package','▤'],['Other','◇']];
  const groupState=new Map();
- let treeSignature='',grouped=new Map(),groupNodes=new Map(),activeOnTree=null,preparing=false;
- const oldOpenBook=openBook;
- openBook=async function(file){treeSignature='';groupState.clear();return oldOpenBook(file)};
+ let treeSignature='',groupNodes=new Map(),activeOnTree=null;
+ const fileRows=new Map();
+ let lastDirty=new Set();
+ resetTreeForBook=()=>{treeSignature='';groupState.clear();};
+ updateFileBadge=path=>{
+  const row=fileRows.get(path);if(!row)return;
+  const badge=row.querySelector('.dirty');
+  if(state.dirty.has(path)&&!badge){const d=document.createElement('span');d.className='dirty';d.textContent='●';row.append(d)}
+  else if(!state.dirty.has(path)&&badge)badge.remove();
+ };
  function category(path){
   if(/\.(?:xhtml|html|htm)$/i.test(path))return 'Text';
   if(/\.css$/i.test(path))return 'Styles';
@@ -13332,111 +13256,68 @@ setTheme(initialTheme);
   const summary=document.createElement('summary');const label=document.createElement('span');label.textContent=icon+' '+name;
   const count=document.createElement('span');count.className='category-count';count.textContent=items.length.toLocaleString();summary.append(label,count);
   const bucket=document.createElement('div');bucket.className='category-items';d.append(summary,bucket);
-  d.addEventListener('toggle',()=>{groupState.set(name,d.open);if(d.open)appendGroup(name)});
+  d.addEventListener('toggle',()=>{if(d.isConnected)groupState.set(name,d.open)});
   groupNodes.set(name,{details:d,bucket:bucket,shown:0,items:items});return d;
  }
- function appendGroup(name,needed=125){
-  const g=groupNodes.get(name);if(!g||!g.details.open)return;
-  const n=Math.min(g.items.length,g.shown+needed);const frag=document.createDocumentFragment();
-  for(let i=g.shown;i<n;i++){const p=g.items[i];const b=makeFileItem(p);b.dataset.path=p;frag.append(b)}
+ function appendGroup(name){
+  const g=groupNodes.get(name);if(!g)return;
+  const n=g.items.length;const frag=document.createDocumentFragment();
+  for(let i=g.shown;i<n;i++){const p=g.items[i];const b=makeFileItem(p);b.dataset.path=p;fileRows.set(p,b);frag.append(b)}
   g.bucket.append(frag);g.shown=n;
  }
  function setTreeActive(){
   if(activeOnTree)activeOnTree.classList.remove('active');
-  activeOnTree=null;
-  for(const b of filePane.querySelectorAll('.file.active'))b.classList.remove('active');
-  if(!state.current)return;
-  const name=category(state.current),g=groupNodes.get(name);
-  if(!g)return;
-  const index=g.items.indexOf(state.current);
-  if(index<0)return;
-  if(index>=g.shown&&g.details.open)appendGroup(name,index-g.shown+1);
-  const row=[...g.bucket.querySelectorAll('.file')].find(e=>e.dataset.path===state.current);
-  if(row){row.classList.add('active');activeOnTree=row}
+  activeOnTree=fileRows.get(state.current)||null;
+  if(activeOnTree)activeOnTree.classList.add('active');
  }
  renderList=function(){
   const q=document.getElementById('fileSearch').value.trim().toLowerCase();
-  let ps=paths().filter(p=>!q||p.toLowerCase().includes(q));
-  if(document.getElementById('fileSort').value==='desc')ps.reverse();
-  const signature=ps.length+'|'+q+'|'+document.getElementById('fileSort').value+'|'+ps.join('\u0000');
+  let ps=currentFilteredPaths();
+  const signature=ps.length+'|'+q+'|'+document.getElementById('fileTypeFilter').value+'|'+document.getElementById('fileSort').value+'|'+ps.join('\u0000');
   // Selection must never rebuild a file tree containing thousands of chapters.
   if(signature!==treeSignature){
    treeSignature=signature;
-   grouped=new Map(headingGroups.map(([k])=>[k,[]]));
+   const grouped=new Map(headingGroups.map(([k])=>[k,[]]));
    for(const p of ps)grouped.get(category(p)).push(p);
-   groupNodes.clear();filePane.replaceChildren();
+   const previous=filePane.scrollTop;
+   groupNodes.clear();fileRows.clear();filePane.replaceChildren();
    const frag=document.createDocumentFragment();
    for(const [name,icon] of headingGroups){const items=grouped.get(name);if(!items.length)continue;frag.append(newGroup(name,icon,items))}
    filePane.append(frag);
    for(const [name] of headingGroups)appendGroup(name);
+   filePane.scrollTop=previous;
+  }else{
+   for(const path of lastDirty)if(!state.dirty.has(path))updateFileBadge(path);
+   for(const path of state.dirty)if(!lastDirty.has(path))updateFileBadge(path);
   }
+  lastDirty=new Set(state.dirty);
   document.getElementById('fileCount').textContent=state.loaded?`${ps.length.toLocaleString()} files · grouped by type`:'No book loaded';
   setTreeActive();updateNavigation();
  };
- // Neutralize earlier flat-list scrolling by clearing its state; grouped tree handles its own batching.
- function updateTreeOnScroll(){
-  if(filePane.scrollTop+filePane.clientHeight<filePane.scrollHeight-490)return;
-  for(const [name] of headingGroups){const g=groupNodes.get(name);if(g&&g.details.open&&g.shown<g.items.length){appendGroup(name,180);break}}
- }
- filePane.addEventListener('scroll',updateTreeOnScroll,{passive:true});
- document.getElementById('filesBottom').onclick=()=>{
-  for(const [name] of headingGroups){const g=groupNodes.get(name);if(g&&g.details.open)appendGroup(name,g.items.length-g.shown)}
-  filePane.scrollTop=filePane.scrollHeight;
- };
- document.getElementById('filesTop').onclick=()=>{filePane.scrollTo({top:0,behavior:'smooth'})};
- // Search and sort modify the grouping; the pre-existing handlers still invoke renderList.
- document.getElementById('fileSearch').addEventListener('input',()=>{treeSignature='';renderList()});
- document.getElementById('fileSort').addEventListener('change',()=>{treeSignature='';renderList()});
- // Existing code calls appendNextFiles on scroll and while selecting: keep its flat storage empty.
- const oldAppendNextFiles=appendNextFiles;
- appendNextFiles=function(){/* categories own pagination */};
+ // Full-height native scrollbar, plus direct top/bottom buttons.
+ function scrollExtent(){return Math.max(0,filePane.scrollHeight-filePane.clientHeight)}
+ document.getElementById('filesBottom').onclick=()=>{filePane.scrollTop=scrollExtent()};
+ document.getElementById('filesTop').onclick=()=>{filePane.scrollTop=0};
+ filePane.addEventListener('keydown',e=>{
+  if(e.key==='Home'||e.key==='End'){
+   e.preventDefault();filePane.scrollTop=e.key==='Home'?0:scrollExtent();
+  }
+ });
  // Preserve the existing selection logic and async editor loading; the hooks below update preview and numbers.
  const oldRefresh=refreshEditorText;
- refreshEditorText=function(path,value){oldRefresh(path,value);scheduleGutter();schedulePreview()};
+ refreshEditorText=function(path,value){oldRefresh(path,value);schedulePreview()};
  const oldSelect=selectFile;
- selectFile=function(path){oldSelect(path);requestAnimationFrame(()=>{setTreeActive();scheduleGutter();schedulePreview()})};
- // Re-render line numbers whenever layout, text size, wrap mode or content changes.
- let gutterHandle=0;
- function scheduleGutter(){if(gutterHandle)cancelAnimationFrame(gutterHandle);gutterHandle=requestAnimationFrame(renderGutter)}
- function renderGutter(){
-  gutterHandle=0;
-  if(code.classList.contains('hidden')){lines.replaceChildren();return}
-  const content=code.value||'';
-  const rows=content.split('\n');
-  const lineHeight=parseFloat(getComputedStyle(code).lineHeight)||23.8;
-  const font=getComputedStyle(code).font;
-  const canvas=renderGutter.canvas||(renderGutter.canvas=document.createElement('canvas'));
-  const ctx=canvas.getContext('2d');ctx.font=font;
-  const charWidth=ctx.measureText('M').width||8;
-  const maxCharacters=Math.max(12,Math.floor((code.clientWidth-62)/charWidth));
-  const wrapped=document.getElementById('wrapToggle').checked;
-  const frag=document.createDocumentFragment();
-  for(let i=0;i<rows.length;i++){
-   const el=document.createElement('div');el.textContent=String(i+1);
-   let count=1;
-   if(wrapped){
-    const plain=rows[i].replace(/\t/g,'  ');
-    count=Math.max(1,Math.ceil(plain.length/maxCharacters));
-   }
-   el.style.height=(count*lineHeight)+'px';frag.append(el);
-  }
-  lines.replaceChildren(frag);gutter.scrollTop=code.scrollTop;
- }
- code.addEventListener('scroll',()=>{gutter.scrollTop=code.scrollTop},{passive:true});
- code.addEventListener('input',()=>{scheduleGutter();schedulePreview()});
- code.addEventListener('epub-source-refreshed',()=>{scheduleGutter();schedulePreview(true);scheduleHighlight()});
- document.getElementById('readableToggle').addEventListener('change',scheduleGutter);
- document.getElementById('wrapToggle').addEventListener('change',scheduleGutter);
- document.getElementById('fontMinus').addEventListener('click',scheduleGutter);
- document.getElementById('fontPlus').addEventListener('click',scheduleGutter);
- const layoutObserver=new ResizeObserver(()=>{scheduleGutter();schedulePreview()});layoutObserver.observe(document.getElementById('codeSurface'));
+ selectFile=function(path){oldSelect(path);schedulePreview()};
+ code.addEventListener('input',()=>schedulePreview());
+ const previewVisibility=new MutationObserver(()=>schedulePreview());
+ previewVisibility.observe(code,{attributes:true,attributeFilter:['class']});
+ code.addEventListener('epub-source-refreshed',()=>schedulePreview(true));
  // Preview is read-only and isolated: no scripts, network requests or interactive iframe permissions.
  let isPreviewOpen=false,previewTimer=0,previewGeneration=0;
  function setPreviewOpen(enabled){
   isPreviewOpen=enabled;previewLayout.classList.toggle('preview-open',enabled);
   previewButton.setAttribute('aria-pressed',String(enabled));previewButton.textContent=enabled?'◧ Hide Preview':'◧ Preview';
   if(enabled)schedulePreview(true);else {previewGeneration++;previewFrame.srcdoc='';previewFrame.classList.add('hidden')}
-  scheduleGutter();
  }
  previewButton.addEventListener('click',()=>setPreviewOpen(!isPreviewOpen));
  document.getElementById('previewClose').onclick=()=>setPreviewOpen(false);
@@ -13444,7 +13325,11 @@ setTheme(initialTheme);
  function schedulePreview(now=false){
   if(!isPreviewOpen)return;
   clearTimeout(previewTimer);
-  previewTimer=setTimeout(buildPreview,now?0:350);
+  previewTimer=setTimeout(()=>buildPreview().catch(error=>{
+   if(!isPreviewOpen)return;
+   previewFrame.classList.add('hidden');previewEmpty.classList.remove('hidden');
+   previewEmpty.textContent='Preview unavailable: '+error.message;
+  }),now?0:350);
  }
  function mimeFor(path){const ext=path.split('.').pop().toLowerCase();return ({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',avif:'image/avif'})[ext]||'application/octet-stream'}
  function dataURL(bytes,mime){
@@ -13503,15 +13388,16 @@ setTheme(initialTheme);
   const move=event=>{
    const box=previewLayout.getBoundingClientRect();
    const pct=Math.max(24,Math.min(62,(box.right-event.clientX)/box.width*100));
-   previewLayout.style.setProperty('--preview-width',pct+'%');scheduleGutter();
+   previewLayout.style.setProperty('--preview-width',pct+'%');
   };
   previewDivider.addEventListener('pointermove',move);
-  previewDivider.addEventListener('pointerup',()=>{previewDivider.removeEventListener('pointermove',move)},{once:true});
+  const finish=()=>{previewDivider.removeEventListener('pointermove',move);previewDivider.removeEventListener('pointerup',finish);previewDivider.removeEventListener('pointercancel',finish);};
+  previewDivider.addEventListener('pointerup',finish);previewDivider.addEventListener('pointercancel',finish);
  });
  previewDivider.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.preventDefault();const current=parseFloat(previewLayout.style.getPropertyValue('--preview-width'))||36;
-  previewLayout.style.setProperty('--preview-width',Math.max(24,Math.min(62,current+(e.key==='ArrowLeft'?3:-3)))+'%');scheduleGutter();
+  previewLayout.style.setProperty('--preview-width',Math.max(24,Math.min(62,current+(e.key==='ArrowLeft'?3:-3)))+'%');
  });
 })();
 
@@ -13543,49 +13429,136 @@ setTheme(initialTheme);
  original.focus=function(){cm.focus();};
  Object.defineProperty(original,'disabled',{configurable:true,get(){return nativeDisabled.get.call(this)},set(v){nativeDisabled.set.call(this,!!v);cm.setOption('readOnly',!!v);}});
  // Keep source modes, wrap mode and color toggle synchronized.
- function updateMode(path){let mode='application/xml';if(/\.css$/i.test(path||''))mode='text/css';else if(/\.(?:js|json)$/i.test(path||''))mode='text/javascript';cm.setOption('mode',mode);}
+ function updateMode(path){let mode='application/xml';if(/\.css$/i.test(path||''))mode='text/css';else if(/\.(?:js|json)$/i.test(path||''))mode='text/javascript';cm.setOption('mode',document.getElementById('syntaxToggle').checked?mode:'null');}
  const earlierRefresh=refreshEditorText;
  refreshEditorText=function(path,text){earlierRefresh(path,text);updateMode(path);requestAnimationFrame(()=>cm.refresh());};
- const wrap=document.getElementById('wrapToggle');wrap.addEventListener('change',()=>{cm.setOption('lineWrapping',wrap.checked);cm.refresh()});
- const colors=document.getElementById('syntaxToggle');colors.addEventListener('change',()=>{surface.classList.toggle('cm-colors-off',!colors.checked);cm.setOption('mode',colors.checked?cm.getOption('mode'):'null');if(colors.checked)updateMode(state.current);});
- // The source may contain a very long single logical line. CodeMirror's native
- // gutter would display only "1" for all wrapped rows. Instead, number each
- // visible display row while keeping the actual XHTML source unchanged.
- const visualGutter=document.createElement('div');
- visualGutter.className='epub-visual-line-numbers';
- visualGutter.setAttribute('aria-hidden','true');
- cm.getWrapperElement().appendChild(visualGutter);
- let gutterFrame=0;
- function paintVisualGutter(){
-   gutterFrame=0;
-   const info=cm.getScrollInfo();
-   if(info.clientHeight<=0){visualGutter.replaceChildren();return;}
-   const lh=cm.defaultTextHeight();
-   if(!Number.isFinite(lh)||lh<=0)return;
-   const wrapper=cm.getWrapperElement();
-   // charCoords(local) measures the beginning of the first visual row in
-   // document coordinates (including the CodeMirror-lines top padding).
-   const first=cm.charCoords({line:0,ch:0},'local');
-   const firstRowTop=first.top+7; // padding around the CodeMirror scroller
-   const start=Math.max(0,Math.floor((info.top-firstRowTop)/lh)-1);
-   const end=Math.min(Math.ceil(info.height/lh)+2,Math.ceil((info.top+info.clientHeight-firstRowTop)/lh)+2);
-   const fragment=document.createDocumentFragment();
-   for(let row=start;row<=end;row++){
-     const el=document.createElement('div');el.className='epub-visual-number';
-     el.textContent=String(row+1);
-     el.style.top=(firstRowTop+row*lh-info.top)+'px';
-     el.style.height=lh+'px';el.style.lineHeight=lh+'px';
-     fragment.appendChild(el);
-   }
-   visualGutter.replaceChildren(fragment);
+ const wrap=document.getElementById('wrapToggle');
+ const colors=document.getElementById('syntaxToggle');colors.addEventListener('change',()=>{surface.classList.toggle('cm-colors-off',!colors.checked);updateMode(state.current);});
+ // Count real rendered rows, not estimated scrollbar height. The embedded
+ // CodeMirror 5 instance exposes its rendered line views and real offscreen
+ // measurement surface; never insert display line breaks into the document.
+ const wrapper=cm.getWrapperElement();
+ const rowGutter=document.createElement('div');
+ rowGutter.className='epub-wrapped-gutter';rowGutter.hidden=true;
+ rowGutter.setAttribute('aria-hidden','true');
+ wrapper.append(rowGutter);
+ let rowFrame=0, layoutKey='', rowCache=new WeakMap(), rowPrefix=[0];
+ function scheduleRows(){
+  if(!wrap.checked)return;
+  if(!rowFrame)rowFrame=requestAnimationFrame(paintWrappedRows);
  }
- function scheduleVisualGutter(){if(!gutterFrame)gutterFrame=requestAnimationFrame(paintVisualGutter);}
- cm.on('scroll',scheduleVisualGutter);
- cm.on('changes',scheduleVisualGutter);
- cm.on('refresh',scheduleVisualGutter);
- cm.on('viewportChange',scheduleVisualGutter);
- const resize=new ResizeObserver(()=>{cm.refresh();scheduleVisualGutter()});resize.observe(surface);
- scheduleVisualGutter();
+ function resetRows(clearMeasurements=false){
+  rowPrefix=[0];
+  if(clearMeasurements){layoutKey='';rowCache=new WeakMap();}
+  scheduleRows();
+ }
+ function numberOfRows(height,lineHeight){
+  return Math.max(1,Math.round(height/lineHeight));
+ }
+ function visibleRowRange(top,height,count,clipTop,clipBottom){
+  const step=height/count;
+  return {step,first:Math.max(0,Math.floor((clipTop-top)/step)),end:Math.min(count,Math.ceil((clipBottom-top)/step))};
+ }
+ function rememberRows(n,handle,count){
+  const old=rowCache.get(handle);
+  rowCache.set(handle,{text:handle.text,count});
+  // If a newly visible line disagrees with an earlier cached measurement,
+  // correct the prefix instead of letting a duplicate/skip propagate.
+  if(old&&old.count!==count&&rowPrefix.length>n+1)rowPrefix.length=n+1;
+ }
+ function countSourceLine(n,metrics){
+  const handle=cm.getLineHandle(n);
+  if(!handle)return 1;
+  const text=handle.text;
+  const previous=rowCache.get(handle);
+  if(previous&&previous.text===text)return previous.count;
+  // A conservatively short ASCII line cannot wrap in the fixed-width editor.
+  // Tabs, wide glyphs and potentially wrapped lines get real CM measurement.
+  let count=1;
+  if(text.length>metrics.safeChars||/[^\x20-\x7e]/.test(text)){
+   const first=cm.charCoords({line:n,ch:0},'line');
+   const ext=cm.display.externalMeasured;
+   const pre=ext&&ext.lineN===n?ext.text:null;
+   const height=pre?pre.getBoundingClientRect().height:0;
+   if(height>0)count=numberOfRows(height,metrics.lineHeight);
+   else{
+    const last=cm.charCoords({line:n,ch:text.length},'line');
+    count=numberOfRows(Math.max(first.bottom,last.bottom)-Math.min(first.top,last.top),metrics.lineHeight);
+   }
+  }
+  rowCache.set(handle,{text,count});
+  return count;
+ }
+ function paintWrappedRows(){
+  rowFrame=0;
+  if(!wrap.checked||!wrapper.clientWidth||!wrapper.clientHeight){rowGutter.hidden=true;rowGutter.replaceChildren();return;}
+  const bounds=wrapper.getBoundingClientRect();
+  const rendered=[];
+  for(const view of cm.display.view){
+   if(!view.text||!view.line)continue;
+   const rect=view.text.getBoundingClientRect(),n=cm.getLineNumber(view.line);
+   if(n==null||rect.height<=0||rect.bottom<=bounds.top||rect.top>=bounds.bottom)continue;
+   rendered.push({n,handle:view.line,pre:view.text,rect});
+  }
+  if(!rendered.length){rowGutter.replaceChildren();return;}
+  const sample=rendered[0],style=getComputedStyle(sample.pre);
+  const lineHeight=parseFloat(style.lineHeight)||cm.defaultTextHeight();
+  if(!(lineHeight>0))return;
+  const width=sample.rect.width-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0);
+  const key=[width.toFixed(2),lineHeight,style.fontFamily,style.fontSize,style.fontWeight,colors.checked].join('|');
+  if(key!==layoutKey){layoutKey=key;rowPrefix=[0];rowCache=new WeakMap();}
+  for(const v of rendered){
+   v.count=numberOfRows(v.rect.height,lineHeight);
+   rememberRows(v.n,v.handle,v.count);
+  }
+  const charWidth=cm.defaultCharWidth();
+  const safeChars=charWidth>0?Math.max(0,Math.floor(width/charWidth)-5):0;
+  const metrics={lineHeight,safeChars};
+  const target=rendered[rendered.length-1].n+1;
+  const started=performance.now();
+  while(rowPrefix.length<=target){
+   const n=rowPrefix.length-1;
+   rowPrefix.push(rowPrefix[n]+countSourceLine(n,metrics));
+   // Scrolling directly to the end of a massive document must not freeze
+   // the editor. Resume counting in the next animation frame if necessary.
+   if((n&31)===31&&performance.now()-started>12&&rowPrefix.length<=target){
+    rowGutter.replaceChildren();scheduleRows();return;
+   }
+  }
+  rowGutter.hidden=false;
+  const gutterRect=cm.display.gutters.getBoundingClientRect();
+  rowGutter.style.width=Math.max(0,gutterRect.right-bounds.left)+'px';
+  const origin=rowGutter.getBoundingClientRect().top;
+  const clipTop=Math.max(bounds.top,origin),clipBottom=bounds.bottom;
+  const frag=document.createDocumentFragment();
+  for(const v of rendered){
+   const range=visibleRowRange(v.rect.top,v.rect.height,v.count,clipTop,clipBottom);
+   for(let r=range.first;r<range.end;r++){
+    const label=document.createElement('span');
+    label.textContent=String(rowPrefix[v.n]+r+1);
+    label.style.top=(v.rect.top+range.step*r-origin)+'px';
+    label.style.height=range.step+'px';label.style.lineHeight=range.step+'px';
+    frag.append(label);
+   }
+  }
+  rowGutter.replaceChildren(frag);
+ }
+ function applyWrapping(){
+  wrapper.classList.toggle('epub-wrapped-rows',wrap.checked);
+  cm.setOption('lineWrapping',wrap.checked);
+  if(!wrap.checked){if(rowFrame)cancelAnimationFrame(rowFrame);rowFrame=0;rowGutter.hidden=true;rowGutter.replaceChildren();}
+  resetRows(true);cm.refresh();scheduleRows();
+ }
+ wrap.addEventListener('change',applyWrapping);
+ colors.addEventListener('change',()=>resetRows(true));
+ cm.on('changes',()=>resetRows());
+ cm.on('scroll',scheduleRows);
+ cm.on('refresh',scheduleRows);
+ cm.on('viewportChange',scheduleRows);
+ cm.on('update',scheduleRows);
+ applyWrapping();
+ // Native line numbers are used when Wrap is disabled.
+ const resize=new ResizeObserver(()=>cm.refresh());resize.observe(surface);
  const observer=new MutationObserver(()=>{if(!original.classList.contains('hidden'))requestAnimationFrame(()=>cm.refresh());});observer.observe(original,{attributes:true,attributeFilter:['class']});
  const fontPlus=document.getElementById('fontPlus'),fontMinus=document.getElementById('fontMinus');
  fontPlus.addEventListener('click',()=>requestAnimationFrame(()=>cm.refresh()));fontMinus.addEventListener('click',()=>requestAnimationFrame(()=>cm.refresh()));
@@ -13601,7 +13574,7 @@ setTheme(initialTheme);
    }
  },true);
  // The old overlay is never displayed. Colors remain during selection and input.
- surface.classList.remove('editing-active');
+ cm.getInputField().setAttribute('aria-label','EPUB file source editor');
  window.epubStudioCodeEditor=cm;
 })();
 </script>
