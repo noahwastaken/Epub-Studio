@@ -13444,7 +13444,7 @@ setTheme(initialTheme);
  const host=document.createElement('div');host.className='cm-host';surface.append(host);
  const nativeValue=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');
  const nativeDisabled=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'disabled');
- const cm=CodeMirror(host,{value:nativeValue.get.call(original),mode:'application/xml',lineNumbers:true,lineWrapping:document.getElementById('wrapToggle').checked,viewportMargin:10,indentUnit:2,tabSize:2,readOnly:false,autofocus:false,inputStyle:'textarea',extraKeys:{'Ctrl-Z':function(){historyStep('undo')},'Cmd-Z':function(){historyStep('undo')},'Ctrl-Y':function(){historyStep('redo')},'Cmd-Shift-Z':function(){historyStep('redo')}}});
+ const cm=CodeMirror(host,{value:nativeValue.get.call(original),mode:'application/xml',lineNumbers:true,lineWrapping:document.getElementById('wrapToggle').checked,viewportMargin:10,maxHighlightLength:Infinity,indentUnit:2,tabSize:2,readOnly:false,autofocus:false,inputStyle:'textarea',extraKeys:{'Ctrl-Z':function(){historyStep('undo')},'Cmd-Z':function(){historyStep('undo')},'Ctrl-Y':function(){historyStep('redo')},'Cmd-Shift-Z':function(){historyStep('redo')}}});
  let syncing=false;
  // If a book tool changes the hidden textarea, the highlighted editor changes too.
  Object.defineProperty(original,'value',{configurable:true,get(){return nativeValue.get.call(this)},set(v){const next=String(v);nativeValue.set.call(this,next);if(!syncing&&cm.getValue()!==next){syncing=true;const scroll=cm.getScrollInfo();const anchor=cm.getCursor('anchor'),head=cm.getCursor('head');cm.setValue(next);cm.setSelection(anchor,head);cm.scrollTo(scroll.left,scroll.top);syncing=false;}}});
