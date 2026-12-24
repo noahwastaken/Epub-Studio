@@ -34,7 +34,7 @@ EPUB Studio is designed for readers who manage or edit EPUB collections—especi
 - **Restore chapter titles:** synchronize `<title>` and `<h1>` with matching `toc.ncx` labels.
 - **Clean promotional text:** remove NovelPing promotions while retaining surrounding narrative text.
 - **Renumber filenames:** change chapter filename prefixes in order and update links throughout the EPUB.
-- **Find and replace:** search the current file or the entire EPUB, with regular expressions, case sensitivity and matching across line breaks.
+- **Docked find and replace:** search below the editor, navigate to the actual selected source text across chapters, display clickable chapter matches, or replace all matches. Supports regular expressions, case sensitivity, search wrapping and matching across line breaks.
 - **Clean paragraph whitespace:** trim extra spaces immediately inside paragraph tags.
 - **Add missing chapters:** preview and insert missing entries into the NCX table of contents and update the OPF manifest and spine.
 - **Format NCX:** normalize indentation and line breaks in navigation entries.
@@ -69,6 +69,8 @@ The Windows executables are unsigned, and the macOS application is ad-hoc signed
 
 | Shortcut | Action |
 | --- | --- |
+| Ctrl/Cmd + F | Open Find / Replace |
+| Enter / Shift + Enter (in Find field) | Next / previous match |
 | Ctrl/Cmd + S | Export edited EPUB |
 | Ctrl/Cmd + Z | Undo |
 | Ctrl/Cmd + Y or Ctrl/Cmd + Shift + Z | Redo |
@@ -87,7 +89,7 @@ Build instructions: [Windows](windows/README.md) · [macOS](macOS/README.md)
 
 ### Publishing a release
 
-Update the root [`VERSION`](VERSION) file to the next unused version (for example, `1.0.15`) and push it to `main`. The **Build and release EPUB Studio** workflow builds both platforms from the same commit, stamps their version metadata from `VERSION`, and publishes one GitHub release with the macOS ZIP and both Windows executables only after both build jobs succeed. If a build fails, use GitHub Actions to rerun failed jobs. Existing release tags are never overwritten.
+Update the root [`VERSION`](VERSION) file to the next unused version (for example, `1.0.16`) and push it to `main`. The **Build and release EPUB Studio** workflow builds both platforms from the same commit, stamps their version metadata from `VERSION`, and publishes one GitHub release with the macOS ZIP and both Windows executables only after both build jobs succeed. If a build fails, use GitHub Actions to rerun failed jobs. Existing release tags are never overwritten.
 
 ## Feedback
 

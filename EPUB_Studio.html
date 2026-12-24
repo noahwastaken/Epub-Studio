@@ -617,16 +617,51 @@ span.CodeMirror-selectedtext { background: none; }
 .book-tab-close:hover,#bookTabAdd:hover{background:var(--edge);color:var(--fg)}
 #bookTabAdd{color:var(--fg);padding:0 9px;height:32px;font-size:20px;border-radius:6px;flex:0 0 auto}
 .book-tab-select:focus-visible,.book-tab-close:focus-visible,#bookTabAdd:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+</style><style>
+.source-search{flex:0 0 auto;max-height:45%;overflow:auto;background:var(--panel);color:var(--fg);border-top:1px solid var(--edge);padding:8px 14px 10px;min-width:0}
+.source-search-title{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:13px}
+#replaceFeedback{flex:1;min-width:0;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.source-search-grid{display:grid;grid-template-columns:55px minmax(80px,1fr) auto;gap:5px 8px;align-items:center}
+.source-search-grid>label{font-size:12px;color:var(--muted)}
+.source-search-grid input{min-width:0;padding:6px 9px;font-size:13px}
+.source-search-actions{display:flex;gap:6px;justify-content:flex-end}
+.source-search-actions .btn{font-size:12px;padding:6px 10px;min-width:90px}
+.source-search-options{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;padding-top:7px;font-size:12px;color:var(--muted)}
+.source-search-options label{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.source-search-options input{accent-color:var(--accent)}
+#inlineSearchResults{margin-top:6px;font-size:12px;color:var(--fg)}
+#inlineSearchResults summary{cursor:pointer;color:var(--accent);padding:3px 0}
+#inlineSearchList{max-height:130px;margin-top:4px;padding:4px}
+#inlineSearchList .result{color:var(--fg);padding:5px 8px}
+#inlineSearchList .result:hover{background:var(--panel2)}
+#toggleSearch[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
+@media(max-width:760px){.source-search-grid{grid-template-columns:50px minmax(0,1fr)}.source-search-actions{grid-column:2;justify-content:flex-start}.source-search-actions .btn{min-width:0}}
 </style></head><body><div class="app">
 <header><div class="brand"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.5" fill="#28333f"/><g transform="translate(5 5) scale(.9167) rotate(-20 12 12)" fill="#9feaf9"><path d="M12.0111 0c-.85 0-1.5392.6891-1.5392 1.5392 0 .8501.6891 1.5393 1.5392 1.5393.595 0 1.11-.338 1.3662-.832 2.2208 1.2675 3.847 5.4728 3.847 10.3623 0 2.0715-.2891 4.056-.825 5.7685a.3215.3215 0 0 0 .2107.403.322.322 0 0 0 .4033-.2111c.5558-1.7763.8542-3.8251.8542-5.9604 0-5.1927-1.7717-9.686-4.3206-11.0027.001-.0223.0035-.0443.0035-.0669 0-.85-.6891-1.5392-1.5393-1.5392zm0 .6432a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm-5.486 4.3052c-2.067.0074-3.6473.6646-4.3885 1.9485-.7375 1.2774-.5267 2.971.5113 4.7813a.3217.3217 0 0 0 .558-.32C2.271 9.7274 2.089 8.266 2.6938 7.2185c.821-1.422 3.033-1.9552 5.9321-1.4271a.3216.3216 0 0 0 .1153-.6329c-.784-.1428-1.5271-.2125-2.216-.21zm11.0522.0176a.3216.3216 0 0 0-.0084.6432c1.8337.0239 3.1556.5956 3.7502 1.6256.8192 1.419.1798 3.5947-1.7182 5.837a.322.322 0 0 0 .0377.4535.3215.3215 0 0 0 .4532-.0377c2.0535-2.426 2.7708-4.8661 1.7845-6.5744-.7257-1.257-2.26-1.9207-4.299-1.9472zm-2.6984.2924a.3225.3225 0 0 0-.0647.0072c-1.8568.3979-3.8333 1.1755-5.7314 2.2714-4.5699 2.6384-7.5924 6.4948-7.3601 9.3717-.4726.2628-.7928.7664-.7928 1.3455 0 .85.6892 1.5392 1.5393 1.5392.85 0 1.5392-.6891 1.5392-1.5392 0-.8501-.6891-1.5393-1.5392-1.5393-.038 0-.0754.003-.1128.0057-.1002-2.5597 2.7434-6.1412 7.048-8.6265 1.8413-1.063 3.7551-1.8163 5.5445-2.1997a.3217.3217 0 0 0-.07-.636zm-2.8787 6.2364a1.1192 1.1192 0 0 0-.2243.0255c-.6012.1301-.983.7225-.8533 1.3238.1302.6012.7226.9832 1.3238.8533.6012-.1302.9832-.7226.8533-1.3238-.1139-.526-.5816-.8844-1.0995-.8788zM4.532 13.341a.321.321 0 0 0-.2318.0835.3214.3214 0 0 0-.0214.4542c1.2682 1.3936 2.9157 2.701 4.7946 3.7857 4.4146 2.5489 9.1056 3.2849 11.5608 1.8392a1.53 1.53 0 0 0 .8966.2899c.8501 0 1.5392-.6891 1.5392-1.5392 0-.8501-.689-1.5393-1.5392-1.5393-.85 0-1.5392.6892-1.5392 1.5393 0 .276.0737.5344.201.7584-2.2448 1.214-6.631.5002-10.7976-1.9054-1.8228-1.0524-3.418-2.3181-4.6404-3.6614a.3206.3206 0 0 0-.2226-.1049zm-2.0628 4.0172a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm19.0616 0a.896.896 0 1 1 0 1.792.891.891 0 0 1-.5864-.2194c-.0025-.004-.0039-.0083-.0066-.0123a.3195.3195 0 0 0-.0957-.0914.896.896 0 0 1 .6887-1.4689zm-14.0045 1.368a.3215.3215 0 0 0-.3207.4296C8.2793 22.154 10.036 24 12.0111 24c1.4406 0 2.7735-.9822 3.8128-2.711a.3215.3215 0 0 0-.11-.4413.3219.3219 0 0 0-.4415.11c-.934 1.5537-2.0812 2.399-3.2613 2.399-1.6407 0-3.2075-1.6465-4.2-4.4179a.3216.3216 0 0 0-.2848-.2126z"/></g></svg><strong>EPUB Studio</strong></div><div class="actions"><label class="theme-picker" title="Choose appearance"><span>Theme</span><select id="themeSelect" aria-label="Color theme"><option value="blue">Ocean blue</option><option value="dark">Dark</option><option value="light">Light</option></select></label><button class="btn ghost" id="sidebarToggle" title="Show or hide file list" aria-label="Toggle file list">☰ Files</button><button class="btn" id="newBtn">＋ Add files</button><button class="btn ghost" id="toolsToggle" title="Toggle tools">Tools ⚙</button><button class="btn" id="openBtn">Open EPUB</button><button class="btn primary" id="saveBtn" disabled>↓ Save EPUB</button></div></header>
 <div class="book-tabs" aria-label="Open EPUBs"><div id="bookTabList" role="tablist" aria-label="Open EPUB books"></div><button type="button" id="bookTabAdd" title="Open another EPUB" aria-label="Open another EPUB">＋</button></div>
 <div class="main"><aside class="sidebar"><div class="side-top"><div class="label">Book files</div><input class="search" id="fileSearch" placeholder="Search filenames…" autocomplete="off"><div class="side-filters"><select id="fileTypeFilter" aria-label="Filter files by type"><option value="all" selected>All files</option><option value="chapters">Chapters</option><option value="toc">TOC &amp; package</option><option value="images">Images</option><option value="styles">Stylesheets</option></select><div class="file-order"><label for="fileSort">Order</label><select id="fileSort" aria-label="File order"><option value="asc">First → Last</option><option value="desc">Last → First</option></select></div><div class="file-jumps"><button type="button" id="filesTop" title="Scroll to beginning of file list">↑ Top</button><button type="button" id="filesBottom" title="Jump to last file">↓ Bottom</button></div></div><div class="count" id="fileCount">No book loaded</div></div><div class="files" id="fileList" tabindex="0" aria-label="EPUB file list"></div></aside><div class="column-divider" id="sidebarResize" title="Drag to resize sidebar · Left / Right arrows to adjust" role="separator" aria-label="Resize file sidebar" aria-orientation="vertical" tabindex="0"></div>
-<main class="center"><div class="tabbar"><div class="filetitle" id="currentPath">No file selected</div><span class="pill hidden" id="modifiedPill">Modified</span><button class="btn ghost" id="renameBtn" disabled title="Rename file">Rename</button><button class="btn ghost" id="deleteBtn" disabled title="Delete file">Delete</button></div><div class="editor-toolbar" id="editorToolbar"><div class="editor-toolbar-group"><button class="mini-btn" id="prevFile" title="Previous chapter (Alt + ↑)" aria-label="Previous chapter">‹ Prev</button><button class="mini-btn" id="nextFile" title="Next chapter (Alt + ↓)" aria-label="Next chapter">Next ›</button><span class="toolbar-separator"></span><label class="jump-label" for="chapterJump">Go to chapter</label><input type="number" id="chapterJump" placeholder="e.g. 846" min="1" aria-label="Go to chapter number"><button class="mini-btn" id="jumpBtn">Go</button></div><div class="editor-toolbar-group"><button class="mini-btn history-btn" id="undoBtn" title="Undo most recent edit or Book Tool (Ctrl+Z)" aria-label="Undo" disabled>↶ Undo</button><button class="mini-btn history-btn" id="redoBtn" title="Redo most recently undone edit (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" disabled>↷ Redo</button><span class="toolbar-separator"></span><button class="mini-btn preview-toggle" id="previewToggle" aria-pressed="false" title="Show or hide live chapter preview">◧ Preview</button><label class="readable-switch" title="Show syntax highlighting for XHTML, XML, CSS and JS"><input id="syntaxToggle" type="checkbox" checked> Colors</label><label class="readable-switch" title="Wrap long lines and number each visible editor row without changing the source"><input id="wrapToggle" type="checkbox"> Wrap</label><span class="toolbar-separator"></span><span class="toolbar-small">Text</span><button class="mini-btn sq" id="fontMinus" title="Smaller editor text">A−</button><span class="font-num" id="fontSizeLabel">14px</span><button class="mini-btn sq" id="fontPlus" title="Larger editor text">A+</button></div></div><div class="editor-preview-layout" id="editorPreviewLayout"><div class="editorwrap" id="editWrap"><div class="empty" id="emptyState"><div><div class="illustration">📖</div><h2>Make your EPUB your own</h2><p>Open an EPUB to edit chapter XHTML, repair tables of contents, rename files, or clean repeated text. Your book stays on your device.</p><button class="btn primary" id="emptyOpen">Open an EPUB file</button><p class="shortcut" style="margin-top:15px">Works in Edge, Chrome, Firefox and other modern browsers</p></div></div><div class="code-surface hidden" id="codeSurface"><textarea spellcheck="false" wrap="soft" id="editor" class="hidden" aria-label="EPUB file source editor"></textarea></div><div class="progress" id="progress"></div></div><div class="preview-divider" id="previewResize" title="Drag to resize preview" role="separator" aria-label="Resize preview panel" tabindex="0"></div><section class="preview-pane" id="previewPane" aria-label="Chapter preview"><div class="preview-header"><div><strong>Chapter Preview</strong><small>Rendered reading view</small></div><div class="preview-actions"><button class="mini-btn" id="previewRefresh" title="Refresh preview">↻</button><button class="mini-btn" id="previewClose" title="Hide preview">✕</button></div></div><div id="previewEmpty" class="preview-empty">Select an XHTML or HTML chapter to see its reading preview.</div><iframe id="chapterPreview" class="chapter-preview hidden" title="Sandboxed chapter preview" sandbox="" referrerpolicy="no-referrer"></iframe><div class="preview-foot">Local preview · scripts blocked</div></section></div><div class="status"><span id="status">Ready · Offline</span><span id="statRight">Alt+↑/↓ Chapters · Ctrl+S Export</span></div></main>
+<main class="center"><div class="tabbar"><div class="filetitle" id="currentPath">No file selected</div><span class="pill hidden" id="modifiedPill">Modified</span><button class="btn ghost" id="toggleSearch" title="Find / Replace (Ctrl/Cmd+F)" aria-controls="searchPanel" aria-expanded="false">⌕ Find / Replace</button><button class="btn ghost" id="renameBtn" disabled title="Rename file">Rename</button><button class="btn ghost" id="deleteBtn" disabled title="Delete file">Delete</button></div><div class="editor-toolbar" id="editorToolbar"><div class="editor-toolbar-group"><button class="mini-btn" id="prevFile" title="Previous chapter (Alt + ↑)" aria-label="Previous chapter">‹ Prev</button><button class="mini-btn" id="nextFile" title="Next chapter (Alt + ↓)" aria-label="Next chapter">Next ›</button><span class="toolbar-separator"></span><label class="jump-label" for="chapterJump">Go to chapter</label><input type="number" id="chapterJump" placeholder="e.g. 846" min="1" aria-label="Go to chapter number"><button class="mini-btn" id="jumpBtn">Go</button></div><div class="editor-toolbar-group"><button class="mini-btn history-btn" id="undoBtn" title="Undo most recent edit or Book Tool (Ctrl+Z)" aria-label="Undo" disabled>↶ Undo</button><button class="mini-btn history-btn" id="redoBtn" title="Redo most recently undone edit (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" disabled>↷ Redo</button><span class="toolbar-separator"></span><button class="mini-btn preview-toggle" id="previewToggle" aria-pressed="false" title="Show or hide live chapter preview">◧ Preview</button><label class="readable-switch" title="Show syntax highlighting for XHTML, XML, CSS and JS"><input id="syntaxToggle" type="checkbox" checked> Colors</label><label class="readable-switch" title="Wrap long lines and number each visible editor row without changing the source"><input id="wrapToggle" type="checkbox"> Wrap</label><span class="toolbar-separator"></span><span class="toolbar-small">Text</span><button class="mini-btn sq" id="fontMinus" title="Smaller editor text">A−</button><span class="font-num" id="fontSizeLabel">14px</span><button class="mini-btn sq" id="fontPlus" title="Larger editor text">A+</button></div></div><div class="editor-preview-layout" id="editorPreviewLayout"><div class="editorwrap" id="editWrap"><div class="empty" id="emptyState"><div><div class="illustration">📖</div><h2>Make your EPUB your own</h2><p>Open an EPUB to edit chapter XHTML, repair tables of contents, rename files, or clean repeated text. Your book stays on your device.</p><button class="btn primary" id="emptyOpen">Open an EPUB file</button><p class="shortcut" style="margin-top:15px">Works in Edge, Chrome, Firefox and other modern browsers</p></div></div><div class="code-surface hidden" id="codeSurface"><textarea spellcheck="false" wrap="soft" id="editor" class="hidden" aria-label="EPUB file source editor"></textarea></div><div class="progress" id="progress"></div></div><div class="preview-divider" id="previewResize" title="Drag to resize preview" role="separator" aria-label="Resize preview panel" tabindex="0"></div><section class="preview-pane" id="previewPane" aria-label="Chapter preview"><div class="preview-header"><div><strong>Chapter Preview</strong><small>Rendered reading view</small></div><div class="preview-actions"><button class="mini-btn" id="previewRefresh" title="Refresh preview">↻</button><button class="mini-btn" id="previewClose" title="Hide preview">✕</button></div></div><div id="previewEmpty" class="preview-empty">Select an XHTML or HTML chapter to see its reading preview.</div><iframe id="chapterPreview" class="chapter-preview hidden" title="Sandboxed chapter preview" sandbox="" referrerpolicy="no-referrer"></iframe><div class="preview-foot">Local preview · scripts blocked</div></section></div><section id="searchPanel" class="source-search hidden" aria-label="Find and replace source text">
+ <div class="source-search-title"><strong>Find / Replace</strong><span id="replaceFeedback" role="status" aria-live="polite"></span><button class="mini-btn" id="closeSearch" aria-label="Close Find / Replace" title="Close Find / Replace">✕</button></div>
+ <div class="source-search-grid">
+  <label for="findText">Find</label><input id="findText" type="text" placeholder="Text or regex" autocomplete="off" spellcheck="false">
+  <div class="source-search-actions"><button class="btn" id="findPrev" title="Previous match">↑ Previous</button><button class="btn primary" id="findNext" title="Next match (Enter)">↓ Next</button></div>
+  <label for="replaceText">Replace</label><input id="replaceText" type="text" placeholder="Replacement" autocomplete="off" spellcheck="false">
+  <div class="source-search-actions"><button class="btn" id="findAll">Find matches</button><button class="btn" id="replaceAll">Replace all</button></div>
+ </div>
+ <div class="source-search-options">
+  <label><input type="checkbox" id="isRegex"> Regex</label>
+  <label><input type="checkbox" id="caseSensitive"> Case sensitive</label>
+  <label title="Uncheck to search all editable text files in this EPUB"><input type="checkbox" id="replaceCurrentOnly" checked> Current file only</label>
+  <label title="Search again from the opposite end after reaching the end"><input type="checkbox" id="wrapSearch" checked> Wrap search</label>
+  <label title="Text spaces can match real newlines; adjacent tags can span lines"><input type="checkbox" id="searchAcrossLines" checked> Match across line breaks</label>
+ </div>
+ <details id="inlineSearchResults" class="hidden"><summary id="inlineSearchSummary">Results</summary><div id="inlineSearchList" class="results"></div></details>
+</section><div class="status"><span id="status">Ready · Offline</span><span id="statRight">Alt+↑/↓ Chapters · Ctrl+S Export</span></div></main>
 <div id="toolsBackdrop" class="tools-backdrop hidden"></div><aside class="right" id="right"><div class="tools-heading"><h2>Book tools</h2><button id="closeTools" class="btn ghost" aria-label="Close tools panel">✕ Close</button></div><p>Apply precise batch edits to chapter files. Changes are stored in the browser until you export a new EPUB.</p>
 <details class="tool"><summary>Restore ALL chapter titles from NCX</summary><div class="inside"><p>Set every chapter's <code>&lt;title&gt;</code> and <code>&lt;h1&gt;</code> to the exact matching <code>toc.ncx</code> label, even when the heading is not “Notifications”.</p><button class="btn" id="restoreTitles">Restore all chapter headings</button></div></details>
 <details class="tool"><summary>Remove NovelPing promotions</summary><div class="inside"><p>Remove complete promotional spans and sentences, including disguised NovelPing spellings. Also clean stray .com fragments left by older versions. Surrounding narrative text is retained.</p><button class="btn" id="cleanPromo">Clean all chapters</button></div></details>
 <details class="tool"><summary>Renumber chapter prefixes</summary><div class="inside"><p>Change only leading numeric prefixes in chapter filenames; update links throughout the EPUB.</p><label for="prefixStart">First prefix</label><input id="prefixStart" type="number" min="0" value="0001" placeholder="e.g. 0405"><button class="btn" id="renumber">Renumber in chapter order</button></div></details>
-<details class="tool"><summary>Find / replace text</summary><div class="inside"><label for="findText">Find</label><input id="findText" type="text" placeholder="Text or regex"><label for="replaceText">Replace with</label><input id="replaceText" type="text" placeholder="Replacement"><div class="two" style="margin-top:9px"><label><input type="checkbox" id="isRegex"> Regex</label><label><input type="checkbox" id="caseSensitive"> Case sensitive</label></div><label class="replace-scope"><input type="checkbox" id="replaceCurrentOnly" checked> Current file only <span>(uncheck for entire EPUB)</span></label><label class="replace-scope"><input type="checkbox" id="searchAcrossLines" checked> Match across line breaks <span>(spaces match spaces, tabs, or newlines; adjacent tags can span lines)</span></label><p class="replace-help">Find and replace search the actual XHTML source. With “Match across line breaks” checked, a typed space matches real spaces or newlines, and adjacent tags can be separated by line breaks. Visual wrapping alone is not a source newline. To split adjacent tags, find <code>&lt;/p&gt;&lt;p&gt;</code> and replace with <code>&lt;/p&gt;\n&lt;p&gt;</code>. Use <code>\n</code> for a real newline.</p><div class="two"><button class="btn" id="findAll">Find matches</button><button class="btn" id="replaceAll">Replace matches</button></div><div class="replace-feedback" id="replaceFeedback" role="status" aria-live="polite">Changes appear immediately in the open editor.</div><button class="btn" type="button" id="trimParagraphSpaces" style="width:100%;margin-top:10px">Trim spaces next to &lt;p&gt; and &lt;/p&gt;</button><p class="replace-help">Removes whitespace immediately after opening &lt;p&gt; and before closing &lt;/p&gt;, including across source lines. Uses the Current file only checkbox above. It does not remove text or question marks.</p></div></details>
+<details class="tool"><summary>Trim spaces next to &lt;p&gt; and &lt;/p&gt;</summary><div class="inside"><button class="btn" type="button" id="trimParagraphSpaces" style="width:100%;margin-top:10px">Trim spaces next to &lt;p&gt; and &lt;/p&gt;</button><p class="replace-help">Removes whitespace immediately after opening &lt;p&gt; and before closing &lt;/p&gt;. Uses the Current file only setting in Find / Replace.</p></div></details>
 <details class="tool"><summary>Add missing chapters to toc.ncx</summary><div class="inside"><p>After using <strong>Add files</strong>, automatically find chapter XHTML files not yet in the table of contents. Add numbered <code>&lt;navPoint&gt;</code> entries in chapter order, using each chapter’s <code>&lt;h1&gt;</code> (or <code>&lt;title&gt;</code>) and actual filename. Continue from the highest existing playOrder and update the OPF manifest and spine too.</p><button class="btn" id="previewMissingToc">Preview missing chapters</button><button class="btn" id="appendMissingToc">Add chapters to TOC + OPF</button><p class="muted" style="font-size:11px;margin-top:8px">Existing TOC entries are left alone. New entries use the standard multiline formatting.</p></div></details>
 <details class="tool"><summary>Format toc.ncx</summary><div class="inside"><p>Put every <code>&lt;navPoint&gt;</code>, <code>&lt;navLabel&gt;</code>, <code>&lt;text&gt;</code>, and <code>&lt;content&gt;</code> on properly indented lines.</p><button class="btn" id="formatToc">Format NCX entries</button></div></details>
 <details class="tool"><summary>Check EPUB structure</summary><div class="inside"><p>Check XML files, package manifest references, NCX links, and required EPUB entries.</p><button class="btn" id="validate">Run checks</button></div></details>
@@ -12805,11 +12840,11 @@ function refreshEditorText(path,text){
 let scrollCache=new Map();
 let editorLoading=false;
 let selectionGeneration=0;
-function selectFile(path){
+function selectFile(path,afterReady){
  if(!state.files.has(path))return;
  const ed=$('editor');
  if(state.current!==path)commitTypedEdit();
- if(state.current&&isText(state.current)&&!ed.disabled&&!ed.classList.contains('hidden')){
+ if(state.current&&isText(state.current)&&!editorLoading&&!ed.classList.contains('hidden')){
   scrollCache.set(state.current,{top:ed.scrollTop,left:ed.scrollLeft,start:ed.selectionStart,end:ed.selectionEnd});
  }
  const generation=++selectionGeneration;
@@ -12837,6 +12872,7 @@ function selectFile(path){
    ed.setSelectionRange(Math.min(remembered.start,text.length),Math.min(remembered.end,text.length));
    ed.scrollTop=remembered.top;ed.scrollLeft=remembered.left;
    editorLoading=false;ed.disabled=state.busy;
+   if(afterReady)afterReady();
   });
  }).catch(error=>{
   if(generation===selectionGeneration){editorLoading=false;ed.value='';ed.disabled=true;toast(error.message,true)}
@@ -12845,7 +12881,7 @@ function selectFile(path){
 // One editor surface; each book owns its own file map, undo stack and UI state.
 const bookTabs=[];
 let activeBook=null,nextBookId=1,openingBooks=false;
-const bookUiFields=['fileSearch','fileTypeFilter','fileSort','chapterJump','prefixStart','findText','replaceText','isRegex','caseSensitive','replaceCurrentOnly','searchAcrossLines'];
+const bookUiFields=['fileSearch','fileTypeFilter','fileSort','chapterJump','prefixStart','findText','replaceText','isRegex','caseSensitive','replaceCurrentOnly','searchAcrossLines','wrapSearch'];
 function captureBookFields(){return Object.fromEntries(bookUiFields.map(id=>{const el=$(id);return [id,el.type==='checkbox'?el.checked:el.value]}))}
 const initialFields=captureBookFields();
 const originalEmptyHeading=$('emptyState').querySelector('h2').textContent;
@@ -12901,7 +12937,7 @@ function rememberBookTab(){
 }
 function activateBookTab(tab){
  rememberBookTab();
- selectionGeneration++;editorLoading=false;invalidateBookPreview();
+ selectionGeneration++;editorLoading=false;invalidateBookPreview();clearInlineSearchResults();
  activeBook=tab;
  state=tab?tab.model:newBookState();historyState=tab?tab.history:newHistoryState();scrollCache=tab?tab.scroll:new Map();
  resetTreeForBook(tab?.groups);setToolsVisible(false);
@@ -13202,14 +13238,113 @@ async function findAll(doReplace=false){
   if(!currentOnly&&i%100===99){$('replaceFeedback').textContent=`Processed ${i+1} / ${targets.length} files…`;await new Promise(resolve=>setTimeout(resolve,0));}
  }
  if(doReplace){
+  clearInlineSearchResults();
   const msg=hits?`Replaced ${hits.toLocaleString()} match${hits===1?'':'es'} in ${affected} file${affected===1?'':'s'}. Open chapter refreshed.`:'No matching source text. Visual word-wrap is not an actual newline.';
   $('replaceFeedback').textContent=msg;log(msg);toast(msg,!hits);
  }else{
   $('replaceFeedback').textContent=`Found ${hits.toLocaleString()} match${hits===1?'':'es'} in ${affected} file${affected===1?'':'s'}.`;
-  if(hits)showResults(`Found ${hits.toLocaleString()} matches in ${affected} files`,items);
-  else toast('No matches in the source. Try enabling “Match across line breaks” or checking source view.');
+  if(hits)showInlineSearchResults(hits,affected,items,expression);
+  else{clearInlineSearchResults();toast('No matches in the source. Try enabling “Match across line breaks” or checking source view.');}
  }
 }
+
+// Search in the original source with the same regex used by Find matches.
+// Convert raw CRLF indices to CodeMirror's normalized line-ending positions.
+function* sourceSearchMatches(source,expression){
+ const re=new RegExp(expression.source,expression.flags);
+ const crlf=/\r\n/g;let nextCR=crlf.exec(source),removed=0;
+ function editorIndex(offset){while(nextCR&&nextCR.index+1<offset){removed++;nextCR=crlf.exec(source)}return offset-removed}
+ for(const match of source.matchAll(re)){
+  const start=editorIndex(match.index),end=editorIndex(match.index+match[0].length);
+  yield {start,end};
+ }
+}
+let lastSourceMatch=null;
+function clearInlineSearchResults(){
+ $('inlineSearchResults').open=false;$('inlineSearchResults').classList.add('hidden');$('inlineSearchList').replaceChildren();lastSourceMatch=null;
+}
+function setSearchVisible(visible,focus=true){
+ $('searchPanel').classList.toggle('hidden',!visible);
+ $('toggleSearch').setAttribute('aria-expanded',String(visible));
+ if(visible){setToolsVisible(false);if(focus){$('findText').focus();$('findText').select()}}
+ requestAnimationFrame(()=>window.epubStudioCodeEditor?.refresh());
+ if(!visible&&state.current&&!editorLoading&&!state.busy)window.epubStudioCodeEditor?.focus();
+}
+function selectSourceMatch(path,range,expression){
+ const book=state;
+ setSearchVisible(true,false);
+ selectFile(path,()=>{
+  if(state!==book||state.current!==path)return;
+  const cm=window.epubStudioCodeEditor;if(!cm)return;
+  cm.refresh();
+  const from=cm.posFromIndex(range.start),to=cm.posFromIndex(range.end);
+  // A normal editor selection, not a markup or persistent highlight.
+  cm.setSelection(from,to);
+  cm.scrollIntoView({from,to},70);
+  cm.focus();
+  lastSourceMatch={book,path,start:range.start,end:range.end,pattern:expression.source,flags:expression.flags};
+  $('replaceFeedback').textContent='Match selected in '+base(path);
+  revealSelectedFile();
+ });
+}
+async function findSourceMatch(direction){
+ const expression=makePattern();
+ const current=state.current;
+ const targets=$('replaceCurrentOnly').checked?(current&&isText(current)?[current]:[]):paths().filter(isText);
+ if(!targets.length)throw Error('Select an editable file or uncheck Current file only.');
+ const cm=window.epubStudioCodeEditor;
+ const hasCurrent=targets.includes(current);
+ const a=cm&&hasCurrent?cm.indexFromPos(cm.getCursor('from')):0;
+ const b=cm&&hasCurrent?cm.indexFromPos(cm.getCursor('to')):0;
+ const sameZero=lastSourceMatch?.book===state&&lastSourceMatch.path===current&&lastSourceMatch.pattern===expression.source&&lastSourceMatch.flags===expression.flags&&a===b&&lastSourceMatch.start===a&&lastSourceMatch.end===b;
+ async function matchIn(path,boundary,skipZero=false){
+  const source=await getText(path);let candidate=null;
+  for(const m of sourceSearchMatches(source,expression)){
+   if(skipZero&&m.start===m.end&&m.start===boundary)continue;
+   if(direction>0){if(m.start>=boundary)return m}
+   else if(m.end<=boundary)candidate=m;
+   else if(m.start>boundary)break;
+  }
+  return candidate;
+ }
+ const ordered=direction>0?targets:targets.slice().reverse();
+ const index=ordered.indexOf(current);
+ if(hasCurrent){
+  const hit=await matchIn(current,direction>0?b:a,sameZero);
+  if(hit){selectSourceMatch(current,hit,expression);return}
+ }
+ const remaining=index<0?ordered:ordered.slice(index+1);
+ const scan=$('wrapSearch').checked&&index>=0?remaining.concat(ordered.slice(0,index+1)):remaining;
+ for(const path of scan){
+  const hit=await matchIn(path,direction>0?0:Infinity);
+  if(hit){selectSourceMatch(path,hit,expression);return}
+ }
+ $('replaceFeedback').textContent='No '+(direction>0?'next':'previous')+' match found.';
+}
+function showInlineSearchResults(hits,affected,items,expression){
+ setSearchVisible(true,false);
+ const list=$('inlineSearchList');list.replaceChildren();
+ $('inlineSearchSummary').textContent=hits.toLocaleString()+' matches in '+affected.toLocaleString()+' files'+(items.length<affected?' — first '+items.length+' files shown':'');
+ for(const item of items){
+  const button=document.createElement('button');button.type='button';button.className='result';button.textContent=item.count+'×  '+item.p;
+  button.onclick=()=>task(async()=>{
+   const source=await getText(item.p);
+   const match=sourceSearchMatches(source,expression).next().value;
+   if(!match){toast('This file no longer contains the search text. Run Find matches again.');return}
+   $('inlineSearchResults').open=false;
+   selectSourceMatch(item.p,match,expression);
+  },'Go to search match');
+  list.append(button);
+ }
+ $('inlineSearchResults').classList.remove('hidden');$('inlineSearchResults').open=true;
+}
+$('toggleSearch').onclick=()=>setSearchVisible($('searchPanel').classList.contains('hidden'));
+$('closeSearch').onclick=()=>setSearchVisible(false);
+$('findNext').onclick=()=>task(()=>findSourceMatch(1),'Find next match');
+$('findPrev').onclick=()=>task(()=>findSourceMatch(-1),'Find previous match');
+$('findText').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();task(()=>findSourceMatch(e.shiftKey?-1:1),'Find match')}});
+for(const id of ['findText','isRegex','caseSensitive','replaceCurrentOnly','searchAcrossLines'])$(id).addEventListener('input',()=>{clearInlineSearchResults();$('replaceFeedback').textContent='';});
+
 async function trimParagraphEdgeSpaces(){
  const currentOnly=$('replaceCurrentOnly').checked;
  const targets=currentOnly?(state.current&&/\.(?:xhtml|html|htm)$/i.test(state.current)?[state.current]:[]):paths().filter(p=>/\.(?:xhtml|html|htm)$/i.test(p)&&!/(?:cover|information)\.(?:xhtml|html|htm)$/i.test(p));
@@ -13301,7 +13436,9 @@ document.addEventListener('keydown',e=>{
   if(key==='y'||e.shiftKey)historyStep('redo');else historyStep('undo');
  }
 },true);
-document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='s'){e.preventDefault();if(state.loaded)task(saveBook)}if(e.key.toLowerCase()==='f'&&document.activeElement===$('editor')){e.preventDefault();$('fileSearch').focus();$('fileSearch').select()}}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='s'){e.preventDefault();if(state.loaded)task(saveBook)}if(e.key.toLowerCase()==='f'){e.preventDefault();setSearchVisible(true)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('searchPanel').classList.contains('hidden')&&!$('modal').open&&!$('pathDialog').open&&!$('closeBookDialog').open&&!state.busy){setSearchVisible(false);}});
+
 document.addEventListener('dragover',e=>{if([...e.dataTransfer.items].some(i=>i.kind==='file'))e.preventDefault()});document.addEventListener('drop',e=>{if([...e.dataTransfer.files].some(f=>f.name.toLowerCase().endsWith('.epub'))){e.preventDefault();openBooks([...e.dataTransfer.files].filter(f=>f.name.toLowerCase().endsWith('.epub')))}});
 
 // v3: navigation + independent scroll-friendly controls
@@ -13486,7 +13623,7 @@ setTheme(initialTheme);
  const oldRefresh=refreshEditorText;
  refreshEditorText=function(path,value){oldRefresh(path,value);schedulePreview()};
  const oldSelect=selectFile;
- selectFile=function(path){oldSelect(path);schedulePreview()};
+ selectFile=function(path,afterReady){oldSelect(path,afterReady);schedulePreview()};
  code.addEventListener('input',()=>schedulePreview());
  const previewVisibility=new MutationObserver(()=>schedulePreview());
  previewVisibility.observe(code,{attributes:true,attributeFilter:['class']});
