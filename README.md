@@ -9,4 +9,4 @@ Download the current Windows or macOS version from [GitHub Releases](https://git
 - [Windows x64](windows/README.md) — installer and portable executable for Windows 10/11.
 - [macOS](macOS/README.md) — universal app for Intel and Apple Silicon Macs (macOS 12+).
 
-You can also open `EPUB_Studio.html` directly in a browser. Keep the `assets/` folder next to the HTML file so its icon loads offline.
+You can also open `EPUB_Studio.html` directly in a browser. The icon is embedded as a compact SVG and the HTML works offline without an assets folder.
