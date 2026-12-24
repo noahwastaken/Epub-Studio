@@ -1,0 +1,29 @@
+{
+  "name": "epub-studio-desktop",
+  "version": "1.0.0",
+  "description": "Offline EPUB editor and viewer",
+  "author": "noahwastaken",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.noahwastaken.epubstudio",
+    "productName": "EPUB Studio",
+    "files": ["main.cjs", "EPUB_Studio.html", "package.json"],
+    "win": {"signAndEditExecutable": false},
+    "nsis": {
+      "artifactName": "EPUB-Studio-Windows-x64-Setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {"artifactName": "EPUB-Studio-Windows-x64-Portable.${ext}"}
+  }
+}

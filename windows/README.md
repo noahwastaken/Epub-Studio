@@ -1,0 +1,27 @@
+# EPUB Studio for Windows
+
+This is a standalone Windows desktop app based on the same offline `EPUB_Studio.html` used by the macOS app. It uses Electron's bundled Chromium engine, not an external browser. No internet access is needed to edit EPUBs.
+
+## Download
+
+Visit [Releases](https://github.com/noahwastaken/Epub-Studio/releases) and choose a Windows release:
+
+- `EPUB-Studio-Windows-x64-Setup.exe`: installs the application for your user.
+- `EPUB-Studio-Windows-x64-Portable.exe`: runs without installation.
+
+The build targets 64-bit Windows 10/11. It is unsigned; Windows may display a publisher or SmartScreen warning. Only run downloads from a source you trust. The portable app uses the normal app data location for preferences.
+
+## Build locally
+
+From the repository root, with Node.js 24 installed, run these PowerShell commands:
+
+```powershell
+Copy-Item EPUB_Studio.html windows/EPUB_Studio.html
+Set-Location windows
+npm install
+npm start
+# To build both executables:
+npm run build
+```
+
+The output is in `windows/dist`. The GitHub workflow builds both executables when the shared HTML or Windows code changes, smoke-tests the packaged editor's EPUB import/edit/export, then publishes a Windows release. You can also run the workflow manually from Actions. macOS builds remain separate.
