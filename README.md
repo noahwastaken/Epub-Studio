@@ -1,12 +1,88 @@
-# Epub-Studio
+<div align="center">
+  <img src="assets/epub-studio-icon.png" alt="EPUB Studio icon" width="84" height="84">
 
-EPUB editor and viewer with special tools to add new chapters from WebToEpub exports.
+# EPUB Studio
 
-## Desktop applications
+**An offline EPUB editor and viewer for Windows, macOS, and your browser.**
 
-Download the current Windows or macOS version from [GitHub Releases](https://github.com/noahwastaken/Epub-Studio/releases). Both use the same offline editor (`EPUB_Studio.html`).
+Edit books, clean chapter files, import new chapters from [WebToEpub](https://github.com/dteviot/WebToEpub), and maintain the table of contents without unpacking the EPUB manually.
 
-- [Windows x64](windows/README.md) — installer and portable executable for Windows 10/11.
-- [macOS](macOS/README.md) — universal app for Intel and Apple Silicon Macs (macOS 12+).
+[Download EPUB Studio](https://github.com/noahwastaken/Epub-Studio/releases) · [Features](#features) · [Getting started](#getting-started) · [Report an issue](https://github.com/noahwastaken/Epub-Studio/issues/new)
 
-You can also open `EPUB_Studio.html` directly in a browser. The icon is embedded as a compact SVG and the HTML works offline without an assets folder.
+</div>
+
+## About the project
+
+![EPUB Studio: file tree, syntax-highlighted chapter source, and live reading preview](docs/epub-studio.png)
+
+*EPUB Studio editing a sample EPUB. The chapter text is demonstration content.*
+
+EPUB Studio is designed for readers who manage or edit EPUB collections—especially ongoing web novels. Open an existing book, inspect its files, make individual or book-wide changes, and export a new EPUB without uploading the book to a server.
+
+## Features
+
+### Editor and viewer
+- Browse the EPUB's internal files in a grouped file tree with search, type filters and sorting.
+- Edit XHTML, HTML, XML, NCX, OPF, CSS and other text files in a syntax-highlighted source editor with line numbers, visual wrapping and adjustable font size.
+- View a live, read-only chapter preview beside the source.
+- Jump directly to a chapter by number, navigate between chapters, and undo or redo edits.
+- Add multiple chapter files, rename or delete files, and preserve existing binary assets.
+- Switch among Ocean Blue, Dark and Light themes.
+
+### Book tools
+- **Restore chapter titles:** synchronize `<title>` and `<h1>` with matching `toc.ncx` labels.
+- **Clean promotional text:** remove NovelPing promotions while retaining surrounding narrative text.
+- **Renumber filenames:** change chapter filename prefixes in order and update links throughout the EPUB.
+- **Find and replace:** search the current file or the entire EPUB, with regular expressions, case sensitivity and matching across line breaks.
+- **Clean paragraph whitespace:** trim extra spaces immediately inside paragraph tags.
+- **Add missing chapters:** preview and insert missing entries into the NCX table of contents and update the OPF manifest and spine.
+- **Format NCX:** normalize indentation and line breaks in navigation entries.
+- **Check EPUB structure:** detect malformed XML, missing required files, and broken manifest, spine or NCX references.
+
+### Offline and cross-platform
+- All editing takes place locally; no account, server upload or internet connection is required.
+- The same editor is available as a standalone HTML file and as desktop applications.
+
+## Installation
+
+Visit [GitHub Releases](https://github.com/noahwastaken/Epub-Studio/releases) and choose the latest release for your platform.
+
+| Platform | Download | Requirements |
+| --- | --- | --- |
+| Windows | `EPUB-Studio-Windows-x64-Setup.exe` | Windows 10/11, 64-bit |
+| Windows portable | `EPUB-Studio-Windows-x64-Portable.exe` | Windows 10/11, 64-bit; no installation |
+| macOS | `EPUB-Studio-macOS.zip` | macOS 12+, Apple Silicon or Intel |
+| Browser | [Download EPUB_Studio.html](https://raw.githubusercontent.com/noahwastaken/Epub-Studio/main/EPUB_Studio.html) | A modern browser; save the HTML locally and open it |
+
+The Windows executables are unsigned, and the macOS application is ad-hoc signed but not notarized. Your operating system may display a warning on first launch. Only run files from a source you trust.
+
+## Getting started
+
+1. Launch EPUB Studio and select **Open EPUB**, or drag an EPUB into the editor.
+2. Choose a chapter or other text file in the file tree. Make changes in the editor and use **Preview** to see the chapter.
+3. To add chapters exported by WebToEpub, select **Add files**, then use **Tools → Add missing chapters to toc.ncx** to preview and update the NCX and OPF.
+4. Use **Tools → Check EPUB structure** to check for common structural problems.
+5. Select **Save EPUB** to export an edited copy. Keep your original book as a backup.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl/Cmd + S | Export edited EPUB |
+| Ctrl/Cmd + Z | Undo |
+| Ctrl/Cmd + Y or Ctrl/Cmd + Shift + Z | Redo |
+| Alt + Up/Down | Previous/next chapter |
+| Esc | Close the tools panel |
+
+## Built with
+
+- HTML, CSS and JavaScript; [CodeMirror](https://codemirror.net/) for the editor and [JSZip](https://stuk.github.io/jszip/) for EPUB archives.
+- [Electron](https://www.electronjs.org/) for the Windows desktop application.
+- Swift, AppKit and WebKit for the native macOS wrapper.
+- GitHub Actions for automated builds and releases.
+
+Build instructions: [Windows](windows/README.md) · [macOS](macOS/README.md)
+
+## Feedback
+
+Found a bug or have an idea? [Open an issue](https://github.com/noahwastaken/Epub-Studio/issues/new). Include your platform and the steps to reproduce it, without sharing private book content.
