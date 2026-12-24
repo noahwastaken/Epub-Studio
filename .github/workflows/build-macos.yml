@@ -10,11 +10,11 @@ on:
       - '.github/workflows/build-macos.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-macos:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 30
     steps:
       - name: Checkout source
@@ -65,3 +65,16 @@ jobs:
           path: EPUB-Studio-macOS.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish to GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="v1.0.${GITHUB_RUN_NUMBER}"
+          gh release create "$VERSION" "EPUB-Studio-macOS.zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "EPUB Studio $VERSION (macOS)" \
+            --notes "Universal native macOS application for Apple Silicon and Intel Macs (macOS 12+). Download EPUB-Studio-macOS.zip, unzip, and launch EPUB Studio.app. The app is ad-hoc signed but not Apple-notarized; macOS may request permission on first launch. Built from the repository's EPUB_Studio.html."
