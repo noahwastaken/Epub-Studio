@@ -16,7 +16,7 @@ permissions:
 jobs:
   build-macos:
     # Use a standard Intel runner; Swift builds both Intel and ARM64 slices.
-    runs-on: macos-15-intel
+    runs-on: macos-26-intel
     timeout-minutes: 30
     steps:
       - name: Checkout source
