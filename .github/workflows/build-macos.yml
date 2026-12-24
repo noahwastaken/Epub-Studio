@@ -1,0 +1,67 @@
+name: Build EPUB Studio for macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'EPUB_Studio.html'
+      - 'macOS/**'
+      - '.github/workflows/build-macos.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build universal macOS application
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s EPUB_Studio.html
+          APP="$RUNNER_TEMP/EPUB Studio.app"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          cp macOS/Info.plist "$APP/Contents/Info.plist"
+          cp EPUB_Studio.html "$APP/Contents/Resources/EPUB_Studio.html"
+
+          SDK="$(xcrun --sdk macosx --show-sdk-path)"
+          for ARCH in arm64 x86_64; do
+            xcrun swiftc -O \
+              -sdk "$SDK" \
+              -target "$ARCH-apple-macos12.0" \
+              -framework AppKit \
+              -framework WebKit \
+              macOS/EPUBStudio.swift \
+              -o "$RUNNER_TEMP/EPUBStudio-$ARCH"
+          done
+          xcrun lipo -create \
+            "$RUNNER_TEMP/EPUBStudio-arm64" \
+            "$RUNNER_TEMP/EPUBStudio-x86_64" \
+            -output "$APP/Contents/MacOS/EPUBStudio"
+          chmod 755 "$APP/Contents/MacOS/EPUBStudio"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Contents/Info.plist"
+          xcrun codesign --force --deep --sign - "$APP"
+          xcrun codesign --verify --deep --strict "$APP"
+          xcrun lipo -archs "$APP/Contents/MacOS/EPUBStudio"
+
+      - name: Package the macOS app
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          ditto -c -k --sequesterRsrc --keepParent "EPUB Studio.app" "$GITHUB_WORKSPACE/EPUB-Studio-macOS.zip"
+          unzip -t "$GITHUB_WORKSPACE/EPUB-Studio-macOS.zip" | tail -1
+
+      - name: Upload desktop application
+        uses: actions/upload-artifact@v4
+        with:
+          name: EPUB-Studio-macOS
+          path: EPUB-Studio-macOS.zip
+          if-no-files-found: error
+          retention-days: 30
