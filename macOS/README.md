@@ -6,11 +6,11 @@ The app uses **WKWebView** in a normal resizable macOS window. It bundles the re
 
 ## Download / build
 
-1. Open the repository's **Actions** tab.
-2. Select **Build EPUB Studio for macOS**.
-3. Choose **Run workflow** and run it on \`main\`. The workflow also builds when the HTML or macOS wrapper changes.
-4. Open the successful run, then download the **EPUB-Studio-macOS** artifact.
-5. Unzip the downloaded artifact, then unzip \`EPUB-Studio-macOS.zip\` to get **EPUB Studio.app**. Move the app to your user Applications folder if desired.
+1. Open the repository's [Releases](https://github.com/noahwastaken/Epub-Studio/releases) page.
+2. Choose the latest unified release and download `EPUB-Studio-macOS.zip`.
+3. Unzip it to get **EPUB Studio.app**. Move the app to your user Applications folder if desired.
+
+To build a new release, bump the root `VERSION` file on `main`. The **Build and release EPUB Studio** workflow builds the macOS and Windows applications from the same commit and publishes both together after the build jobs succeed.
 
 The build produces a **universal Intel + Apple Silicon** app for macOS 12 or newer. No Xcode installation is required on your Mac. Each run uses the current \`EPUB_Studio.html\` on \`main\`.
 
@@ -22,7 +22,7 @@ The app is ad-hoc signed to provide a coherent code signature but is **not Apple
 
 - App source: \`macOS/EPUBStudio.swift\`
 - Bundle metadata: \`macOS/Info.plist\`
-- Build workflow: \`.github/workflows/build-macos.yml\`
+- Build workflow: \`.github/workflows/build-release.yml\`
 - EPUB import uses the native macOS file picker.
 - EPUB export uses WebKit's download delegate to show the Save panel.
 - The app is based on the existing HTML interface and bundles its offline dependencies.

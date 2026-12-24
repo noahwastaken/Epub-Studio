@@ -22,6 +22,7 @@ EPUB Studio is designed for readers who manage or edit EPUB collections—especi
 ## Features
 
 ### Editor and viewer
+- Open multiple EPUBs in tabs, with independent edits, undo/redo, chapter selection and scroll positions. Export the selected book and receive a warning before closing an unexported book.
 - Browse the EPUB's internal files in a grouped file tree with search, type filters and sorting.
 - Edit XHTML, HTML, XML, NCX, OPF, CSS and other text files in a syntax-highlighted source editor with line numbers, visual wrapping and adjustable font size.
 - View a live, read-only chapter preview beside the source.
@@ -45,7 +46,7 @@ EPUB Studio is designed for readers who manage or edit EPUB collections—especi
 
 ## Installation
 
-Visit [GitHub Releases](https://github.com/noahwastaken/Epub-Studio/releases) and choose the latest release for your platform.
+Visit [GitHub Releases](https://github.com/noahwastaken/Epub-Studio/releases) and choose the appropriate asset from the latest unified release. Windows and macOS use the same version.
 
 | Platform | Download | Requirements |
 | --- | --- | --- |
@@ -58,7 +59,7 @@ The Windows executables are unsigned, and the macOS application is ad-hoc signed
 
 ## Getting started
 
-1. Launch EPUB Studio and select **Open EPUB**, or drag an EPUB into the editor.
+1. Launch EPUB Studio and select **Open EPUB**, or drag one or more EPUBs into the editor. Use **＋** in the book tab bar to open additional EPUBs.
 2. Choose a chapter or other text file in the file tree. Make changes in the editor and use **Preview** to see the chapter.
 3. To add chapters exported by WebToEpub, select **Add files**, then use **Tools → Add missing chapters to toc.ncx** to preview and update the NCX and OPF.
 4. Use **Tools → Check EPUB structure** to check for common structural problems.
@@ -72,6 +73,7 @@ The Windows executables are unsigned, and the macOS application is ad-hoc signed
 | Ctrl/Cmd + Z | Undo |
 | Ctrl/Cmd + Y or Ctrl/Cmd + Shift + Z | Redo |
 | Alt + Up/Down | Previous/next chapter |
+| Ctrl/Cmd + Shift + [ or ] | Switch book tabs |
 | Esc | Close the tools panel |
 
 ## Built with
@@ -82,6 +84,10 @@ The Windows executables are unsigned, and the macOS application is ad-hoc signed
 - GitHub Actions for automated builds and releases.
 
 Build instructions: [Windows](windows/README.md) · [macOS](macOS/README.md)
+
+### Publishing a release
+
+Update the root [`VERSION`](VERSION) file to the next unused version (for example, `1.0.15`) and push it to `main`. The **Build and release EPUB Studio** workflow builds both platforms from the same commit, stamps their version metadata from `VERSION`, and publishes one GitHub release with the macOS ZIP and both Windows executables only after both build jobs succeed. If a build fails, use GitHub Actions to rerun failed jobs. Existing release tags are never overwritten.
 
 ## Feedback
 

@@ -4,7 +4,7 @@ This is a standalone Windows desktop app based on the same offline `EPUB_Studio.
 
 ## Download
 
-Visit [Releases](https://github.com/noahwastaken/Epub-Studio/releases) and choose a Windows release:
+Visit [Releases](https://github.com/noahwastaken/Epub-Studio/releases) and choose a Windows asset from the latest unified release:
 
 - `EPUB-Studio-Windows-x64-Setup.exe`: installs the application for your user.
 - `EPUB-Studio-Windows-x64-Portable.exe`: runs without installation.
@@ -20,10 +20,11 @@ Copy-Item EPUB_Studio.html windows/EPUB_Studio.html
 New-Item -ItemType Directory -Force windows/assets | Out-Null
 Copy-Item assets/epub-studio-icon.png windows/assets/epub-studio-icon.png
 Set-Location windows
+npm version (Get-Content ../VERSION -Raw).Trim() --no-git-tag-version --allow-same-version
 npm install
 npm start
 # To build both executables:
 npm run build
 ```
 
-The output is in `windows/dist`. The GitHub workflow builds both executables when the shared HTML or Windows code changes, smoke-tests the packaged editor's EPUB import/edit/export, then publishes a Windows release. You can also run the workflow manually from Actions. macOS builds remain separate.
+The output is in `windows/dist`. The **Build and release EPUB Studio** GitHub workflow builds both executables, smoke-tests the packaged editor's EPUB import/edit/export, and publishes them with the macOS ZIP in one release after both build jobs succeed. Bump the root `VERSION` file on `main` to publish a new release.

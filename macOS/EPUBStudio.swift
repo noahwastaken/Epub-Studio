@@ -22,7 +22,7 @@ final class EPUBStudioApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WK
             backing: .buffered,
             defer: false
         )
-        window.title = "EPUB Studio"
+        window.title = "EPUB Studio v" + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0")
         window.minSize = NSSize(width: 840, height: 560)
         window.center()
         window.contentView = webView
@@ -96,7 +96,7 @@ final class EPUBStudioApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WK
     @objc private func showAbout() {
         let alert = NSAlert()
         alert.messageText = "EPUB Studio"
-        alert.informativeText = "A local macOS desktop version of EPUB Studio. EPUBs are edited on your computer."
+        alert.informativeText = "Version " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0") + "\n\nA local macOS desktop version of EPUB Studio. EPUBs are edited on your computer."
         alert.runModal()
     }
 

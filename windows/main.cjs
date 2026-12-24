@@ -37,6 +37,7 @@ function installMenu() {
 
 async function smokeTest(downloaded) {
   const contents = win.webContents;
+  if (process.env.APP_VERSION && app.getVersion() !== process.env.APP_VERSION) throw new Error('Packaged app version mismatch: ' + app.getVersion());
   // Build a tiny EPUB inside the actual packaged editor, import it, edit it,
   // export it using its normal Blob download and verify the resulting ZIP.
   await contents.executeJavaScript(`(async () => {
@@ -121,10 +122,11 @@ app.whenReady().then(async () => {
   ses.setPermissionCheckHandler(() => false);
   app.setAppUserModelId('com.noahwastaken.epubstudio');
   win = new BrowserWindow({
-    title: 'EPUB Studio', width: 1400, height: 900, minWidth: 840, minHeight: 560,
+    title: 'EPUB Studio v' + app.getVersion(), width: 1400, height: 900, minWidth: 840, minHeight: 560,
     show: !smoke, autoHideMenuBar: false,
     webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true }
   });
+  win.on('page-title-updated', event => event.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', event => event.preventDefault());
   win.webContents.on('will-prevent-unload', event => {
