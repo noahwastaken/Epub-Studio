@@ -50,6 +50,56 @@ async function smokeTest(downloaded) {
     await openBook(new File([bytes], 'smoke.epub', {type:'application/epub+zip'}));
     if (!state.loaded || !state.files.has('Chapter1.xhtml')) throw new Error('Import failed');
     setText('Chapter1.xhtml', (await getText('Chapter1.xhtml')).replace('Original text','Edited text'));
+    // Exercise the real Add files and Rename button handlers, including Cancel.
+    const until = async (predicate) => {
+      for (let i=0;i<240;i++) { if (predicate()) return; await new Promise(r=>setTimeout(r,50)); }
+      throw new Error('Dialog operation timed out');
+    };
+    const showImport = (files) => {
+      const input = document.getElementById('addInput');
+      const dt = new DataTransfer();
+      for (const file of files) dt.items.add(file);
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change', {bubbles:true}));
+    };
+    const extra = new File(['<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 2</title></head><body><h1>Chapter 2</h1><p>Imported text</p></body></html>'], '0002_Chapter2.xhtml', {type:'application/xhtml+xml'});
+    const extra3 = new File(['<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 3</title></head><body><h1>Chapter 3</h1><p>Another chapter</p></body></html>'], '0003_Chapter3.xhtml', {type:'application/xhtml+xml'});
+    const dialog = document.getElementById('pathDialog');
+    const field = document.getElementById('pathDialogInput');
+    const confirm = document.getElementById('pathDialogConfirm');
+    const cancel = document.getElementById('pathDialogCancel');
+    showImport([extra, extra3]);
+    await until(()=>dialog.open);
+    if(field.value!=='OEBPS/Text/') throw new Error('Default import directory not prefilled: '+field.value);
+    cancel.click();
+    await until(()=>!state.busy);
+    if(state.files.has('OEBPS/Text/0002_Chapter2.xhtml')) throw new Error('Canceled import added a file');
+    showImport([extra, extra3]);
+    await until(()=>dialog.open);
+    confirm.click();
+    await until(()=>!state.busy);
+    if(!state.files.has('OEBPS/Text/0002_Chapter2.xhtml')||!state.files.has('OEBPS/Text/0003_Chapter3.xhtml')) throw new Error('Add files dialog failed to import multiple files');
+    // Reimport a duplicate: no replacement or extra entry.
+    const count = state.files.size;
+    showImport([extra]);
+    await until(()=>dialog.open);
+    confirm.click();
+    await until(()=>!state.busy);
+    if(state.files.size!==count) throw new Error('Duplicate import changed file count');
+    selectFile('OEBPS/Text/0002_Chapter2.xhtml');
+    await until(()=>!document.getElementById('editor').disabled);
+    document.getElementById('renameBtn').click();
+    await until(()=>dialog.open);
+    if(field.value!=='OEBPS/Text/0002_Chapter2.xhtml') throw new Error('Rename input not prefilled');
+    cancel.click();
+    await until(()=>!state.busy);
+    if(!state.files.has('OEBPS/Text/0002_Chapter2.xhtml')) throw new Error('Canceled rename changed file');
+    document.getElementById('renameBtn').click();
+    await until(()=>dialog.open);
+    field.value='OEBPS/Text/0002_Renamed.xhtml';
+    confirm.click();
+    await until(()=>!state.busy);
+    if(state.files.has('OEBPS/Text/0002_Chapter2.xhtml')||!state.files.has('OEBPS/Text/0002_Renamed.xhtml')) throw new Error('Rename dialog failed');
     await saveBook();
   })()`, true);
   const exported = await downloaded;
@@ -58,6 +108,8 @@ async function smokeTest(downloaded) {
     const zip = await JSZip.loadAsync(${JSON.stringify(encoded)}, {base64:true});
     if ((await zip.file('mimetype').async('string')) !== 'application/epub+zip') throw new Error('Invalid EPUB MIME type');
     if (!(await zip.file('Chapter1.xhtml').async('string')).includes('Edited text')) throw new Error('Edited text not exported');
+    if (!(await zip.file('OEBPS/Text/0002_Renamed.xhtml').async('string')).includes('Imported text')) throw new Error('Renamed import not exported');
+    if (!(await zip.file('OEBPS/Text/0003_Chapter3.xhtml').async('string')).includes('Another chapter')) throw new Error('Second import not exported');
   })()`);
 }
 

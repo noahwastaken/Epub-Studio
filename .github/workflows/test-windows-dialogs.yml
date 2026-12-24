@@ -1,0 +1,68 @@
+name: Test EPUB Studio Windows portable dialogs
+
+on:
+  push:
+    branches: ['test/windows-input-dialogs']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser automation
+        run: python -m pip install playwright
+      - name: Verify standalone HTML import and rename dialogs
+        run: python scripts/test-path-dialogs.py
+
+  windows-portable:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Bundle the shared editor
+        run: |
+          Copy-Item EPUB_Studio.html windows/EPUB_Studio.html
+          New-Item -ItemType Directory -Force windows/assets | Out-Null
+          Copy-Item assets/epub-studio-icon.png windows/assets/epub-studio-icon.png
+      - name: Install build dependencies
+        working-directory: windows
+        run: npm install --no-audit --no-fund
+      - name: Build portable test executable
+        working-directory: windows
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm version 1.0.5 --no-git-tag-version --allow-same-version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm exec -- electron-builder --win portable --x64 --publish never
+      - name: Test EPUB import, add files, cancel, rename and export in Electron
+        working-directory: windows
+        run: |
+          $exe = Resolve-Path 'dist/win-unpacked/EPUB Studio.exe'
+          $p = Start-Process -FilePath $exe.Path -ArgumentList '--smoke-test' -PassThru
+          if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id -Force; throw 'Smoke test timed out' }
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed ($($p.ExitCode))" }
+          $file = Get-Item 'dist/EPUB-Studio-Windows-x64-Portable.exe'
+          if ($file.Length -lt 1MB) { throw 'Invalid portable executable' }
+          Copy-Item $file.FullName 'dist/EPUB-Studio-Windows-x64-Portable-Dialog-Test.exe'
+      - name: Upload portable test build only
+        uses: actions/upload-artifact@v4
+        with:
+          name: EPUB-Studio-Windows-x64-Portable-Dialog-Test
+          path: windows/dist/EPUB-Studio-Windows-x64-Portable-Dialog-Test.exe
+          if-no-files-found: error
+          retention-days: 30

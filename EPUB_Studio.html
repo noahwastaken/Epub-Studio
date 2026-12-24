@@ -619,6 +619,17 @@ span.CodeMirror-selectedtext { background: none; }
 <div class="label" style="margin-top:17px">Activity</div><div class="log" id="log" aria-live="polite">Open a book to begin.</div><div class="muted" style="font-size:11px;margin-top:14px">EPUB data is processed locally. No accounts, installs or server uploads.</div></aside></div></div>
 <input type="file" id="fileInput" accept=".epub,application/epub+zip" class="hidden"><input type="file" id="addInput" multiple class="hidden" aria-label="Select multiple files to add to EPUB">
 <dialog id="modal"><h2 id="modalTitle">Find results</h2><p id="modalInfo"></p><div class="results" id="modalResults"></div><div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="btn" id="modalClose">Close</button></div></dialog>
+<dialog id="pathDialog" aria-labelledby="pathDialogTitle">
+  <form method="dialog">
+    <h2 id="pathDialogTitle">Choose a path</h2>
+    <label id="pathDialogLabel" for="pathDialogInput">EPUB-relative path</label>
+    <input type="text" id="pathDialogInput" autocomplete="off" spellcheck="false">
+    <div style="display:flex;justify-content:flex-end;gap:9px;margin-top:18px">
+      <button type="button" class="btn ghost" id="pathDialogCancel">Cancel</button>
+      <button type="submit" value="confirm" class="btn primary" id="pathDialogConfirm">OK</button>
+    </div>
+  </form>
+</dialog>
 <div class="alert" id="toast"></div>
 <script>
 /*!
@@ -12959,7 +12970,25 @@ async function appendMissingToc(){
   log(`Added ${x.candidates.length} chapter navPoints (playOrder ${max+1}–${max+x.candidates.length}); ${manifestSnippets.length} manifest items, ${spineSnippets.length} spine entries.`);
   toast(`Added ${x.candidates.length} chapters to toc.ncx and updated the package.`);
 }
-async function editRename(){if(!state.current)return;const oldPath=state.current;const target=prompt('Rename this file to (EPUB-relative path):',oldPath);if(!target||target===oldPath)return;if(state.files.has(target))throw Error('That path already exists.');await replaceReferences([[oldPath,target]]);renamePath(oldPath,target);renderList();$('currentPath').textContent=target;log(`Renamed ${oldPath} → ${target}`);toast('File renamed; relative references updated.')}
+// Electron does not implement window.prompt(). Use the same non-blocking
+// themed input dialog in every platform, resolving null on Cancel or Escape.
+function requestPath(title,label,defaultValue,confirmLabel){
+  const dlg=$('pathDialog'),input=$('pathDialogInput');
+  $('pathDialogTitle').textContent=title;
+  $('pathDialogLabel').textContent=label;
+  $('pathDialogConfirm').textContent=confirmLabel||'OK';
+  input.value=defaultValue;
+  dlg.returnValue='';
+  return new Promise(resolve=>{
+    const cancel=$('pathDialogCancel');
+    cancel.onclick=()=>dlg.close('cancel');
+    dlg.addEventListener('close',()=>resolve(dlg.returnValue==='confirm'?input.value:null),{once:true});
+    dlg.showModal();
+    input.focus();
+    input.select();
+  });
+}
+async function editRename(){if(!state.current)return;const oldPath=state.current;const target=await requestPath('Rename file','New path inside the EPUB:',oldPath,'Rename');if(!target||target===oldPath)return;if(state.files.has(target))throw Error('That path already exists.');await replaceReferences([[oldPath,target]]);renamePath(oldPath,target);renderList();$('currentPath').textContent=target;log(`Renamed ${oldPath} → ${target}`);toast('File renamed; relative references updated.')}
 async function editDelete(){const p=state.current;if(!p||!confirm(`Delete ${p}?\n\nThis will remove the file from the EPUB. References to it will not be automatically deleted.`))return;state.files.delete(p);state.dirty.add(p);state.current=null;$('editor').classList.add('hidden');$('emptyState').classList.remove('hidden');$('currentPath').textContent='No file selected';$('renameBtn').disabled=true;$('deleteBtn').disabled=true;renderList();log(`Deleted ${p}`);toast('Deleted. Run structure checks before saving.')}
 function replaceSearchEscapes(text){return text.replace(/\\n/g,'\n').replace(/\\r/g,'\r').replace(/\\t/g,'\t')}
 function makePattern(){
@@ -13089,7 +13118,7 @@ $('addInput').onchange=async e=>{
   await task(async()=>{
     const exemplar=paths().find(p=>CHAPTER.test(p))||paths().find(p=>/\/Text\/.*\.xhtml?$/i.test(p));
     const defaultDir=exemplar?dir(exemplar):dir(opfPath()||'OEBPS/content.opf')+'Text/';
-    const folder=prompt(`Add ${selected.length} files to which folder inside the EPUB?`,defaultDir);
+    const folder=await requestPath('Add files',`Add ${selected.length} files to which folder inside the EPUB?`,defaultDir,'Add files');
     if(folder===null)return;
     const folderClean=folder.replace(/\\/g,'/').replace(/^\/+|\/+$/g,'');
     if(!folderClean||folderClean.split('/').some(p=>p==='..'||p==='.')||/[:\x00-\x1f]/.test(folderClean))throw Error('Please enter a valid EPUB-relative folder.');
@@ -13117,7 +13146,7 @@ $('toolsToggle').setAttribute('aria-expanded','false');
 $('toolsToggle').onclick=()=>setToolsVisible(!$('right').classList.contains('open'));
 $('closeTools').onclick=()=>setToolsVisible(false);
 $('toolsBackdrop').onclick=()=>setToolsVisible(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')setToolsVisible(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pathDialog').open)setToolsVisible(false)});
 document.addEventListener('keydown',e=>{
  if(!(e.ctrlKey||e.metaKey)||e.altKey||!state.loaded)return;
  const tag=document.activeElement?.tagName;
