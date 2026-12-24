@@ -17,6 +17,8 @@ From the repository root, with Node.js 24 installed, run these PowerShell comman
 
 ```powershell
 Copy-Item EPUB_Studio.html windows/EPUB_Studio.html
+New-Item -ItemType Directory -Force windows/assets | Out-Null
+Copy-Item assets/epub-studio-icon.png windows/assets/epub-studio-icon.png
 Set-Location windows
 npm install
 npm start

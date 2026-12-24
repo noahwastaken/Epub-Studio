@@ -40,6 +40,8 @@ async function smokeTest(downloaded) {
   // Build a tiny EPUB inside the actual packaged editor, import it, edit it,
   // export it using its normal Blob download and verify the resulting ZIP.
   await contents.executeJavaScript(`(async () => {
+    const logo = document.querySelector('img.brand-mark');
+    if (!logo || !logo.complete || logo.naturalWidth === 0) throw new Error('Studio icon did not load');
     if (typeof JSZip !== 'function' || typeof CodeMirror !== 'function') throw new Error('Editor libraries missing');
     const zip = new JSZip();
     zip.file('mimetype', 'application/epub+zip', {compression:'STORE'});

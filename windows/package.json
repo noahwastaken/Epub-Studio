@@ -16,7 +16,7 @@
   "build": {
     "appId": "com.noahwastaken.epubstudio",
     "productName": "EPUB Studio",
-    "files": ["main.cjs", "EPUB_Studio.html", "package.json"],
+    "files": ["main.cjs", "EPUB_Studio.html", "assets/**", "package.json"],
     "win": {"signAndEditExecutable": false},
     "nsis": {
       "artifactName": "EPUB-Studio-Windows-x64-Setup.${ext}",

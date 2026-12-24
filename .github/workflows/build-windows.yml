@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'EPUB_Studio.html'
+      - 'assets/**'
       - 'windows/**'
       - '.github/workflows/build-windows.yml'
 
@@ -25,7 +26,10 @@ jobs:
         with:
           node-version: '24'
       - name: Bundle the shared editor
-        run: Copy-Item EPUB_Studio.html windows/EPUB_Studio.html
+        run: |
+          Copy-Item EPUB_Studio.html windows/EPUB_Studio.html
+          New-Item -ItemType Directory -Force windows/assets | Out-Null
+          Copy-Item assets/epub-studio-icon.png windows/assets/epub-studio-icon.png
       - name: Install build dependencies
         working-directory: windows
         run: npm install --no-audit --no-fund

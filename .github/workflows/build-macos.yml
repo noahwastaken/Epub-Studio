@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'EPUB_Studio.html'
+      - 'assets/**'
       - 'macOS/**'
       - '.github/workflows/build-macos.yml'
 
@@ -30,16 +31,11 @@ jobs:
           cp macOS/Info.plist "$APP/Contents/Info.plist"
           cp EPUB_Studio.html "$APP/Contents/Resources/EPUB_Studio.html"
 
-          # Generate the native Finder/Dock icon from the same PNG as the HTML header.
-          ICON_PNG="$RUNNER_TEMP/EPUBStudio.png"
-          python3 - "$ICON_PNG" <<'PY'
-          import base64, pathlib, re, sys
-          html = pathlib.Path("EPUB_Studio.html").read_text(encoding="utf-8")
-          match = re.search(r'<link rel="icon" type="image/png" href="data:image/png;base64,([^"]+)">', html)
-          if not match:
-              raise SystemExit("Embedded EPUB Studio icon is missing")
-          pathlib.Path(sys.argv[1]).write_bytes(base64.b64decode(match.group(1), validate=True))
-          PY
+          # Package the same PNG for the HTML and generate the native Finder/Dock icon.
+          mkdir -p "$APP/Contents/Resources/assets"
+          cp assets/epub-studio-icon.png "$APP/Contents/Resources/assets/epub-studio-icon.png"
+          ICON_PNG="$APP/Contents/Resources/assets/epub-studio-icon.png"
+          test -s "$ICON_PNG"
           ICONSET="$RUNNER_TEMP/EPUBStudio.iconset"
           mkdir -p "$ICONSET"
           for SIZE in 16 32 128 256 512; do
