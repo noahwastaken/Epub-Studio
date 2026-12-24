@@ -604,8 +604,22 @@ span.CodeMirror-selectedtext { background: none; }
 #codeSurface .epub-wrapped-gutter[hidden]{display:none!important}
 #codeSurface .epub-wrapped-gutter span{position:absolute;left:0;right:7px;text-align:right;white-space:nowrap;font:inherit}
 </style>
-</head><body><div class="app">
+<style>
+.book-tabs{display:flex;flex:0 0 auto;min-width:0;gap:4px;padding:4px 10px 0;background:var(--panel);border-bottom:1px solid var(--edge);align-items:flex-start;}
+#bookTabList{display:flex;min-width:0;overflow-x:auto;align-items:center;gap:3px;scrollbar-width:thin}
+.book-tab{display:flex;flex:0 0 auto;align-items:center;max-width:260px;border:1px solid var(--edge);border-bottom:0;border-radius:7px 7px 0 0;background:var(--panel2);color:var(--muted);height:34px}
+.book-tab.active{background:var(--bg);color:var(--fg);box-shadow:inset 0 2px var(--accent)}
+.book-tab-select,.book-tab-close,#bookTabAdd{color:inherit;background:none;border:0;font:inherit}
+.book-tab-select{min-width:0;max-width:220px;padding:7px 8px;display:flex;align-items:center;gap:7px;text-align:left;font-size:12px}
+.book-tab-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-tab-dot{color:#eeb35e;font-size:11px;flex:0 0 auto}
+.book-tab-close{margin-right:4px;padding:1px 5px;border-radius:4px;font-size:17px;line-height:23px}
+.book-tab-close:hover,#bookTabAdd:hover{background:var(--edge);color:var(--fg)}
+#bookTabAdd{color:var(--fg);padding:0 9px;height:32px;font-size:20px;border-radius:6px;flex:0 0 auto}
+.book-tab-select:focus-visible,.book-tab-close:focus-visible,#bookTabAdd:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+</style></head><body><div class="app">
 <header><div class="brand"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.5" fill="#28333f"/><g transform="translate(5 5) scale(.9167) rotate(-20 12 12)" fill="#9feaf9"><path d="M12.0111 0c-.85 0-1.5392.6891-1.5392 1.5392 0 .8501.6891 1.5393 1.5392 1.5393.595 0 1.11-.338 1.3662-.832 2.2208 1.2675 3.847 5.4728 3.847 10.3623 0 2.0715-.2891 4.056-.825 5.7685a.3215.3215 0 0 0 .2107.403.322.322 0 0 0 .4033-.2111c.5558-1.7763.8542-3.8251.8542-5.9604 0-5.1927-1.7717-9.686-4.3206-11.0027.001-.0223.0035-.0443.0035-.0669 0-.85-.6891-1.5392-1.5393-1.5392zm0 .6432a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm-5.486 4.3052c-2.067.0074-3.6473.6646-4.3885 1.9485-.7375 1.2774-.5267 2.971.5113 4.7813a.3217.3217 0 0 0 .558-.32C2.271 9.7274 2.089 8.266 2.6938 7.2185c.821-1.422 3.033-1.9552 5.9321-1.4271a.3216.3216 0 0 0 .1153-.6329c-.784-.1428-1.5271-.2125-2.216-.21zm11.0522.0176a.3216.3216 0 0 0-.0084.6432c1.8337.0239 3.1556.5956 3.7502 1.6256.8192 1.419.1798 3.5947-1.7182 5.837a.322.322 0 0 0 .0377.4535.3215.3215 0 0 0 .4532-.0377c2.0535-2.426 2.7708-4.8661 1.7845-6.5744-.7257-1.257-2.26-1.9207-4.299-1.9472zm-2.6984.2924a.3225.3225 0 0 0-.0647.0072c-1.8568.3979-3.8333 1.1755-5.7314 2.2714-4.5699 2.6384-7.5924 6.4948-7.3601 9.3717-.4726.2628-.7928.7664-.7928 1.3455 0 .85.6892 1.5392 1.5393 1.5392.85 0 1.5392-.6891 1.5392-1.5392 0-.8501-.6891-1.5393-1.5392-1.5393-.038 0-.0754.003-.1128.0057-.1002-2.5597 2.7434-6.1412 7.048-8.6265 1.8413-1.063 3.7551-1.8163 5.5445-2.1997a.3217.3217 0 0 0-.07-.636zm-2.8787 6.2364a1.1192 1.1192 0 0 0-.2243.0255c-.6012.1301-.983.7225-.8533 1.3238.1302.6012.7226.9832 1.3238.8533.6012-.1302.9832-.7226.8533-1.3238-.1139-.526-.5816-.8844-1.0995-.8788zM4.532 13.341a.321.321 0 0 0-.2318.0835.3214.3214 0 0 0-.0214.4542c1.2682 1.3936 2.9157 2.701 4.7946 3.7857 4.4146 2.5489 9.1056 3.2849 11.5608 1.8392a1.53 1.53 0 0 0 .8966.2899c.8501 0 1.5392-.6891 1.5392-1.5392 0-.8501-.689-1.5393-1.5392-1.5393-.85 0-1.5392.6892-1.5392 1.5393 0 .276.0737.5344.201.7584-2.2448 1.214-6.631.5002-10.7976-1.9054-1.8228-1.0524-3.418-2.3181-4.6404-3.6614a.3206.3206 0 0 0-.2226-.1049zm-2.0628 4.0172a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm19.0616 0a.896.896 0 1 1 0 1.792.891.891 0 0 1-.5864-.2194c-.0025-.004-.0039-.0083-.0066-.0123a.3195.3195 0 0 0-.0957-.0914.896.896 0 0 1 .6887-1.4689zm-14.0045 1.368a.3215.3215 0 0 0-.3207.4296C8.2793 22.154 10.036 24 12.0111 24c1.4406 0 2.7735-.9822 3.8128-2.711a.3215.3215 0 0 0-.11-.4413.3219.3219 0 0 0-.4415.11c-.934 1.5537-2.0812 2.399-3.2613 2.399-1.6407 0-3.2075-1.6465-4.2-4.4179a.3216.3216 0 0 0-.2848-.2126z"/></g></svg><strong>EPUB Studio</strong></div><div class="actions"><label class="theme-picker" title="Choose appearance"><span>Theme</span><select id="themeSelect" aria-label="Color theme"><option value="blue">Ocean blue</option><option value="dark">Dark</option><option value="light">Light</option></select></label><button class="btn ghost" id="sidebarToggle" title="Show or hide file list" aria-label="Toggle file list">☰ Files</button><button class="btn" id="newBtn">＋ Add files</button><button class="btn ghost" id="toolsToggle" title="Toggle tools">Tools ⚙</button><button class="btn" id="openBtn">Open EPUB</button><button class="btn primary" id="saveBtn" disabled>↓ Save EPUB</button></div></header>
+<div class="book-tabs" aria-label="Open EPUBs"><div id="bookTabList" role="tablist" aria-label="Open EPUB books"></div><button type="button" id="bookTabAdd" title="Open another EPUB" aria-label="Open another EPUB">＋</button></div>
 <div class="main"><aside class="sidebar"><div class="side-top"><div class="label">Book files</div><input class="search" id="fileSearch" placeholder="Search filenames…" autocomplete="off"><div class="side-filters"><select id="fileTypeFilter" aria-label="Filter files by type"><option value="all" selected>All files</option><option value="chapters">Chapters</option><option value="toc">TOC &amp; package</option><option value="images">Images</option><option value="styles">Stylesheets</option></select><div class="file-order"><label for="fileSort">Order</label><select id="fileSort" aria-label="File order"><option value="asc">First → Last</option><option value="desc">Last → First</option></select></div><div class="file-jumps"><button type="button" id="filesTop" title="Scroll to beginning of file list">↑ Top</button><button type="button" id="filesBottom" title="Jump to last file">↓ Bottom</button></div></div><div class="count" id="fileCount">No book loaded</div></div><div class="files" id="fileList" tabindex="0" aria-label="EPUB file list"></div></aside><div class="column-divider" id="sidebarResize" title="Drag to resize sidebar · Left / Right arrows to adjust" role="separator" aria-label="Resize file sidebar" aria-orientation="vertical" tabindex="0"></div>
 <main class="center"><div class="tabbar"><div class="filetitle" id="currentPath">No file selected</div><span class="pill hidden" id="modifiedPill">Modified</span><button class="btn ghost" id="renameBtn" disabled title="Rename file">Rename</button><button class="btn ghost" id="deleteBtn" disabled title="Delete file">Delete</button></div><div class="editor-toolbar" id="editorToolbar"><div class="editor-toolbar-group"><button class="mini-btn" id="prevFile" title="Previous chapter (Alt + ↑)" aria-label="Previous chapter">‹ Prev</button><button class="mini-btn" id="nextFile" title="Next chapter (Alt + ↓)" aria-label="Next chapter">Next ›</button><span class="toolbar-separator"></span><label class="jump-label" for="chapterJump">Go to chapter</label><input type="number" id="chapterJump" placeholder="e.g. 846" min="1" aria-label="Go to chapter number"><button class="mini-btn" id="jumpBtn">Go</button></div><div class="editor-toolbar-group"><button class="mini-btn history-btn" id="undoBtn" title="Undo most recent edit or Book Tool (Ctrl+Z)" aria-label="Undo" disabled>↶ Undo</button><button class="mini-btn history-btn" id="redoBtn" title="Redo most recently undone edit (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" disabled>↷ Redo</button><span class="toolbar-separator"></span><button class="mini-btn preview-toggle" id="previewToggle" aria-pressed="false" title="Show or hide live chapter preview">◧ Preview</button><label class="readable-switch" title="Show syntax highlighting for XHTML, XML, CSS and JS"><input id="syntaxToggle" type="checkbox" checked> Colors</label><label class="readable-switch" title="Wrap long lines and number each visible editor row without changing the source"><input id="wrapToggle" type="checkbox"> Wrap</label><span class="toolbar-separator"></span><span class="toolbar-small">Text</span><button class="mini-btn sq" id="fontMinus" title="Smaller editor text">A−</button><span class="font-num" id="fontSizeLabel">14px</span><button class="mini-btn sq" id="fontPlus" title="Larger editor text">A+</button></div></div><div class="editor-preview-layout" id="editorPreviewLayout"><div class="editorwrap" id="editWrap"><div class="empty" id="emptyState"><div><div class="illustration">📖</div><h2>Make your EPUB your own</h2><p>Open an EPUB to edit chapter XHTML, repair tables of contents, rename files, or clean repeated text. Your book stays on your device.</p><button class="btn primary" id="emptyOpen">Open an EPUB file</button><p class="shortcut" style="margin-top:15px">Works in Edge, Chrome, Firefox and other modern browsers</p></div></div><div class="code-surface hidden" id="codeSurface"><textarea spellcheck="false" wrap="soft" id="editor" class="hidden" aria-label="EPUB file source editor"></textarea></div><div class="progress" id="progress"></div></div><div class="preview-divider" id="previewResize" title="Drag to resize preview" role="separator" aria-label="Resize preview panel" tabindex="0"></div><section class="preview-pane" id="previewPane" aria-label="Chapter preview"><div class="preview-header"><div><strong>Chapter Preview</strong><small>Rendered reading view</small></div><div class="preview-actions"><button class="mini-btn" id="previewRefresh" title="Refresh preview">↻</button><button class="mini-btn" id="previewClose" title="Hide preview">✕</button></div></div><div id="previewEmpty" class="preview-empty">Select an XHTML or HTML chapter to see its reading preview.</div><iframe id="chapterPreview" class="chapter-preview hidden" title="Sandboxed chapter preview" sandbox="" referrerpolicy="no-referrer"></iframe><div class="preview-foot">Local preview · scripts blocked</div></section></div><div class="status"><span id="status">Ready · Offline</span><span id="statRight">Alt+↑/↓ Chapters · Ctrl+S Export</span></div></main>
 <div id="toolsBackdrop" class="tools-backdrop hidden"></div><aside class="right" id="right"><div class="tools-heading"><h2>Book tools</h2><button id="closeTools" class="btn ghost" aria-label="Close tools panel">✕ Close</button></div><p>Apply precise batch edits to chapter files. Changes are stored in the browser until you export a new EPUB.</p>
@@ -617,8 +631,14 @@ span.CodeMirror-selectedtext { background: none; }
 <details class="tool"><summary>Format toc.ncx</summary><div class="inside"><p>Put every <code>&lt;navPoint&gt;</code>, <code>&lt;navLabel&gt;</code>, <code>&lt;text&gt;</code>, and <code>&lt;content&gt;</code> on properly indented lines.</p><button class="btn" id="formatToc">Format NCX entries</button></div></details>
 <details class="tool"><summary>Check EPUB structure</summary><div class="inside"><p>Check XML files, package manifest references, NCX links, and required EPUB entries.</p><button class="btn" id="validate">Run checks</button></div></details>
 <div class="label" style="margin-top:17px">Activity</div><div class="log" id="log" aria-live="polite">Open a book to begin.</div><div class="muted" style="font-size:11px;margin-top:14px">EPUB data is processed locally. No accounts, installs or server uploads.</div></aside></div></div>
-<input type="file" id="fileInput" accept=".epub,application/epub+zip" class="hidden"><input type="file" id="addInput" multiple class="hidden" aria-label="Select multiple files to add to EPUB">
+<input type="file" id="fileInput" multiple accept=".epub,application/epub+zip" class="hidden"><input type="file" id="addInput" multiple class="hidden" aria-label="Select multiple files to add to EPUB">
 <dialog id="modal"><h2 id="modalTitle">Find results</h2><p id="modalInfo"></p><div class="results" id="modalResults"></div><div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="btn" id="modalClose">Close</button></div></dialog>
+<dialog id="closeBookDialog" aria-labelledby="closeBookTitle">
+ <h2 id="closeBookTitle">Close edited EPUB?</h2><p id="closeBookMessage"></p>
+ <div style="display:flex;justify-content:flex-end;gap:9px;margin-top:18px">
+ <button type="button" class="btn ghost" id="cancelCloseBook">Cancel</button>
+ <button type="button" class="btn danger" id="discardCloseBook">Discard and close</button></div>
+</dialog>
 <dialog id="pathDialog" aria-labelledby="pathDialogTitle">
   <form method="dialog">
     <h2 id="pathDialogTitle">Choose a path</h2>
@@ -12671,7 +12691,8 @@ CodeMirror.defineMIME("application/typescript", { name: "javascript", typescript
 const $ = id => document.getElementById(id);
 const TEXT_EXT = /\.(xhtml|html|htm|xml|ncx|opf|css|txt|svg|js|json|md)$/i;
 const CHAPTER = /\/(\d+)_.*\.xhtml?$/i;
-const state={files:new Map(),original:new Map(),name:'',current:null,dirty:new Set(),busy:false,loaded:false};
+function newBookState(){return {files:new Map(),original:new Map(),name:'',current:null,dirty:new Set(),busy:false,loaded:false}}
+let state=newBookState();
 const decode=new TextDecoder('utf-8');const encode=new TextEncoder();
 const escapeXML=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 const unescapeXML=s=>{const doc=new DOMParser().parseFromString('<r>'+s+'</r>','application/xml');return doc.querySelector('parsererror')?s:(doc.documentElement.textContent||'');};
@@ -12680,10 +12701,11 @@ const resolve=(parent,href)=>{let parts=dir(parent).split('/').filter(Boolean);f
 const relative=(parent,target)=>{let a=dir(parent).split('/').filter(Boolean),b=target.split('/').filter(Boolean);while(a.length&&b.length&&a[0]===b[0]){a.shift();b.shift()}return '../'.repeat(a.length)+b.join('/')};
 function log(x){const t=new Date().toLocaleTimeString();$('log').textContent='['+t+'] '+x+'\n'+$('log').textContent.slice(0,4000)}
 let toastTimer;function toast(x,error=false){const el=$('toast');el.textContent=x;el.className='alert'+(error?' error':'');el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',4500)}
-function busy(v,label='Working…'){state.busy=v;historyButtons();$('saveBtn').disabled=v||!state.loaded;$('openBtn').disabled=v;$('status').textContent=v?label:(state.loaded?`${state.files.size.toLocaleString()} files loaded · ${state.dirty.size} edited`:'Ready · Offline')}
+function busy(v,label='Working…'){state.busy=v;const ed=$('editor');ed.disabled=v||editorLoading||!state.current||!isText(state.current)||ed.classList.contains('hidden');historyButtons();refreshBookTabs();$('saveBtn').disabled=v||!state.loaded;$('openBtn').disabled=v;$('status').textContent=v?label:(state.loaded?`${state.files.size.toLocaleString()} files loaded · ${state.dirty.size} edited`:'Ready · Offline')}
 // v19: EPUB-wide transactional undo/redo. Retains only changed file objects per step,
 // rather than copying whole EPUBs (including large binary images).
-const historyState={undo:[],redo:[],pending:null,timer:null,applying:false,limit:40};
+function newHistoryState(){return {undo:[],redo:[],pending:null,timer:null,applying:false,limit:40}}
+let historyState=newHistoryState();
 function historyButtons(){
  const undo=$('undoBtn'),redo=$('redoBtn');if(!undo||!redo)return;
  undo.disabled=!state.loaded||state.busy||!(historyState.pending||historyState.undo.length);
@@ -12760,6 +12782,7 @@ function paths(){return [...state.files.keys()].sort(filenameCollator.compare)}
 function displayed(){const q=$('fileSearch').value.trim().toLowerCase();return paths().filter(p=>!q||p.toLowerCase().includes(q))}
 function renderList(){} // Implemented below as a grouped file tree.
 let resetTreeForBook=()=>{};
+let invalidateBookPreview=()=>{};
 let updateFileBadge=()=>{};
 async function getData(path){const f=state.files.get(path);if(!f)throw Error('Missing file '+path);return f.type==='text'?f.value: f.type==='binary'?f.value: await f.value.async('uint8array')}
 const decodedFiles=new WeakMap();
@@ -12779,7 +12802,8 @@ function setText(path,text){state.files.set(path,{type:'text',value:text});state
 function refreshEditorText(path,text){
  $('editor').value=text;
 }
-const scrollCache=new Map();
+let scrollCache=new Map();
+let editorLoading=false;
 let selectionGeneration=0;
 function selectFile(path){
  if(!state.files.has(path))return;
@@ -12795,6 +12819,7 @@ function selectFile(path){
  $('renameBtn').disabled=false;$('deleteBtn').disabled=false;
  $('modifiedPill').classList.toggle('hidden',!state.dirty.has(path));
  if(!isText(path)){
+  editorLoading=false;
   ed.classList.add('hidden');ed.disabled=true;
   $('emptyState').classList.remove('hidden');
   $('emptyState').querySelector('h2').textContent='Binary file';
@@ -12802,7 +12827,7 @@ function selectFile(path){
   return;
  }
  $('emptyState').classList.add('hidden');ed.classList.remove('hidden');
- ed.disabled=true;ed.value='Loading…';
+ editorLoading=true;ed.disabled=true;ed.value='Loading…';
  getText(path).then(text=>{
   if(generation!==selectionGeneration||state.current!==path)return;
   refreshEditorText(path,text);
@@ -12811,13 +12836,131 @@ function selectFile(path){
    window.epubStudioCodeEditor?.refresh();
    ed.setSelectionRange(Math.min(remembered.start,text.length),Math.min(remembered.end,text.length));
    ed.scrollTop=remembered.top;ed.scrollLeft=remembered.left;
-   ed.disabled=false;
+   editorLoading=false;ed.disabled=state.busy;
   });
  }).catch(error=>{
-  if(generation===selectionGeneration){ed.value='';toast(error.message,true)}
+  if(generation===selectionGeneration){editorLoading=false;ed.value='';ed.disabled=true;toast(error.message,true)}
  });
 }
-async function openBook(file){if(!file||state.busy)return;if(state.loaded&&state.dirty.size&&!confirm('Discard unsaved changes and open another EPUB?'))return;busy(true,'Opening EPUB…');try{const zip=await JSZip.loadAsync(file);selectionGeneration++;scrollCache.clear();resetTreeForBook();state.files.clear();state.original.clear();for(const [path,f] of Object.entries(zip.files)){if(!f.dir){state.files.set(path,{type:'zip',value:f});state.original.set(path,true)}}state.name=file.name;state.current=null;state.loaded=true;state.dirty.clear();resetHistory();$('fileSearch').value='';$('fileTypeFilter').value='all';$('fileList').scrollTop=0;$('emptyState').classList.remove('hidden');$('editor').classList.add('hidden');$('currentPath').textContent=file.name;$('renameBtn').disabled=true;$('deleteBtn').disabled=true;renderList();const ordered=paths();const chapter=ordered.find(p=>CHAPTER.test(p))||ordered.find(p=>/\.(?:xhtml|html|htm)$/i.test(p))||ordered.find(isText);if(chapter)selectFile(chapter);log(`Loaded ${file.name}: ${state.files.size} files`);toast('EPUB opened. All editing happens on your computer.')}catch(e){toast('Could not open EPUB: '+e.message,true);log('Error opening EPUB: '+e.message)}finally{busy(false)}}
+// One editor surface; each book owns its own file map, undo stack and UI state.
+const bookTabs=[];
+let activeBook=null,nextBookId=1,openingBooks=false;
+const bookUiFields=['fileSearch','fileTypeFilter','fileSort','chapterJump','prefixStart','findText','replaceText','isRegex','caseSensitive','replaceCurrentOnly','searchAcrossLines'];
+function captureBookFields(){return Object.fromEntries(bookUiFields.map(id=>{const el=$(id);return [id,el.type==='checkbox'?el.checked:el.value]}))}
+const initialFields=captureBookFields();
+const originalEmptyHeading=$('emptyState').querySelector('h2').textContent;
+const originalEmptyText=$('emptyState').querySelector('p').textContent;
+function newBookTab(name,zip){
+ const model=newBookState();model.name=name;model.loaded=true;
+ for(const [path,f] of Object.entries(zip.files)){if(!f.dir){model.files.set(path,{type:'zip',value:f});model.original.set(path,true)}}
+ return {id:nextBookId++,model,history:newHistoryState(),scroll:new Map(),fields:{...initialFields},listTop:0,groups:{},log:'',feedback:'Changes appear immediately in the open editor.',exported:new Map(model.files)};
+}
+function bookHasChanges(tab){
+ if(!tab)return false;
+ const files=tab.model.files,baseline=tab.exported;
+ if(files.size!==baseline.size)return true;
+ for(const [path,f] of files)if(baseline.get(path)!==f)return true;
+ return false;
+}
+function tabsLocked(){return openingBooks||state.busy||$('closeBookDialog').open}
+function refreshBookTabs(){
+ const list=$('bookTabList');if(!list)return;
+ const disabled=tabsLocked();
+ // Update existing DOM in place so typing does not steal focus or reset the tab strip.
+ for(const el of Array.from(list.children))if(!bookTabs.some(t=>String(t.id)===el.dataset.bookId))el.remove();
+ for(const tab of bookTabs){
+  let el=Array.from(list.children).find(e=>e.dataset.bookId===String(tab.id));
+  if(!el){
+   el=document.createElement('div');el.className='book-tab';el.dataset.bookId=tab.id;
+   const button=document.createElement('button');button.type='button';button.className='book-tab-select';button.setAttribute('role','tab');
+   const name=document.createElement('span');name.className='book-tab-name';name.textContent=tab.model.name;
+   const dot=document.createElement('span');dot.className='book-tab-dot';dot.textContent='●';dot.setAttribute('aria-hidden','true');
+   button.append(name,dot);button.onclick=()=>switchBookTab(tab);
+   const close=document.createElement('button');close.type='button';close.className='book-tab-close';close.textContent='×';close.setAttribute('aria-label','Close '+tab.model.name);close.onclick=()=>requestCloseBook(tab);
+   el.append(button,close);list.append(el);
+  }
+  const selected=tab===activeBook,changed=bookHasChanges(tab);
+  el.classList.toggle('active',selected);
+  const select=el.querySelector('.book-tab-select'),close=el.querySelector('.book-tab-close');
+  select.setAttribute('aria-selected',String(selected));select.title=tab.model.name+(changed?' — changes not exported':'');
+  select.disabled=disabled;close.disabled=disabled;el.querySelector('.book-tab-dot').hidden=!changed;
+ }
+ $('bookTabAdd').disabled=disabled;
+}
+function rememberBookTab(){
+ if(!activeBook)return;
+ commitTypedEdit();
+ const ed=$('editor');
+ if(state.current&&isText(state.current)&&!editorLoading&&!ed.classList.contains('hidden')){
+  scrollCache.set(state.current,{top:ed.scrollTop,left:ed.scrollLeft,start:ed.selectionStart,end:ed.selectionEnd});
+ }
+ activeBook.fields=captureBookFields();
+ activeBook.listTop=$('fileList').scrollTop;
+ activeBook.groups=Object.fromEntries(Array.from($('fileList').querySelectorAll('details[data-category]')).map(d=>[d.dataset.category,d.open]));
+ activeBook.log=$('log').textContent;activeBook.feedback=$('replaceFeedback').textContent;
+}
+function activateBookTab(tab){
+ rememberBookTab();
+ selectionGeneration++;editorLoading=false;invalidateBookPreview();
+ activeBook=tab;
+ state=tab?tab.model:newBookState();historyState=tab?tab.history:newHistoryState();scrollCache=tab?tab.scroll:new Map();
+ resetTreeForBook(tab?.groups);setToolsVisible(false);
+ if($('modal').open)$('modal').close();
+ for(const [id,value] of Object.entries(tab?.fields||initialFields)){const el=$(id);if(el.type==='checkbox')el.checked=value;else el.value=value}
+ $('log').textContent=tab?.log||'Open a book to begin.';
+ $('replaceFeedback').textContent=tab?.feedback||'Changes appear immediately in the open editor.';
+ $('editor').disabled=true;$('editor').classList.add('hidden');$('editor').value='';
+ window.epubStudioCodeEditor?.clearHistory();
+ $('emptyState').classList.remove('hidden');$('emptyState').querySelector('h2').textContent=originalEmptyHeading;$('emptyState').querySelector('p').textContent=originalEmptyText;
+ $('currentPath').textContent=tab?tab.model.name:'No file selected';
+ $('renameBtn').disabled=true;$('deleteBtn').disabled=true;$('modifiedPill').classList.add('hidden');
+ const selected=state.current&&state.files.has(state.current)?state.current:null;
+ state.current=null;
+ if(selected)selectFile(selected);else renderList();
+ $('fileList').scrollTop=tab?.listTop||0;
+ busy(false);
+ const current=$('bookTabList').querySelector('.book-tab.active');current?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function switchBookTab(tab){if(tabsLocked()||tab===activeBook||!bookTabs.includes(tab))return;activateBookTab(tab)}
+function removeBookTab(tab){
+ if(!bookTabs.includes(tab))return;
+ const index=bookTabs.indexOf(tab);
+ bookTabs.splice(index,1);
+ if(tab===activeBook)activateBookTab(bookTabs[Math.min(index,bookTabs.length-1)]||null);
+ else refreshBookTabs();
+}
+function requestCloseBook(tab){
+ if(tabsLocked()||!bookTabs.includes(tab))return;
+ if(!bookHasChanges(tab)){removeBookTab(tab);return}
+ const dlg=$('closeBookDialog');$('closeBookMessage').textContent=tab.model.name+' has changes that have not been exported. Cancel to keep editing or discard those changes and close the tab.';
+ dlg.returnValue='';
+ $('cancelCloseBook').onclick=()=>dlg.close('cancel');
+ $('discardCloseBook').onclick=()=>dlg.close('discard');
+ dlg.addEventListener('close',()=>{if(dlg.returnValue==='discard')removeBookTab(tab);refreshBookTabs()},{once:true});
+ dlg.showModal();refreshBookTabs();$('cancelCloseBook').focus();
+}
+async function openBooks(files){
+ if(tabsLocked()||!files.length)return;
+ openingBooks=true;refreshBookTabs();
+ try{
+  for(const file of files){
+   busy(true,'Opening '+file.name+'…');
+   try{
+    const zip=await JSZip.loadAsync(file);
+    const tab=newBookTab(file.name,zip);
+    if(!tab.model.files.size)throw Error('The EPUB is empty.');
+    const ordered=[...tab.model.files.keys()].sort(filenameCollator.compare);
+    tab.model.current=ordered.find(p=>CHAPTER.test(p))||ordered.find(p=>/\.(?:xhtml|html|htm)$/i.test(p))||ordered.find(isText)||null;
+    bookTabs.push(tab);activateBookTab(tab);
+    log('Loaded '+file.name+': '+state.files.size+' files');
+    toast('EPUB opened in a new tab.');
+   }catch(e){toast('Could not open '+file.name+': '+e.message,true);log('Error opening EPUB: '+e.message)}
+   finally{busy(false)}
+  }
+ }finally{openingBooks=false;refreshBookTabs()}
+}
+async function openBook(file){if(file)await openBooks([file])}
+
 function ncxPath(){return paths().find(p=>base(p).toLowerCase()==='toc.ncx')}
 function opfPath(){return paths().find(p=>p.toLowerCase().endsWith('.opf'))}
 function parseXML(s){const doc=new DOMParser().parseFromString(s,'application/xml');const err=doc.getElementsByTagName('parsererror')[0];if(err)throw Error((err.textContent||'XML parser error').slice(0,250));return doc}
@@ -13088,7 +13231,7 @@ async function trimParagraphEdgeSpaces(){
 }
 function showResults(info,items){$('modalTitle').textContent='Search results';$('modalInfo').textContent=info;$('modalResults').textContent='';for(const x of items){const b=document.createElement('button');b.className='result';b.textContent=`${x.count}×  ${x.p}`;b.onclick=()=>{$('modal').close();selectFile(x.p)};$('modalResults').append(b)}$('modal').showModal()}
 async function validate(){const issues=[],files=state.files;const opf=opfPath();if(!files.has('mimetype'))issues.push('Missing mimetype at ZIP root.');if(!files.has('META-INF/container.xml'))issues.push('Missing META-INF/container.xml.');if(opf){let doc;try{doc=parseXML(await getText(opf))}catch(e){issues.push('Invalid OPF XML: '+e.message)}if(doc){let ids=new Set();for(const el of descendants(doc,'item')){if(el.getAttribute('id'))ids.add(el.getAttribute('id'));const href=el.getAttribute('href');if(href&&!files.has(resolve(opf,href)))issues.push('Missing manifest file: '+href)}for(const el of descendants(doc,'itemref')){if(!ids.has(el.getAttribute('idref')))issues.push('Broken spine idref: '+el.getAttribute('idref'))}}}else issues.push('No OPF package file found.');const n=ncxPath();if(n){try{const {entries}=await getNcxEntries();for(const e of entries)if(!files.has(e.full))issues.push('Broken TOC link: '+e.href)}catch(e){issues.push('Invalid NCX: '+e.message)}}for(const p of paths()){if(!/\.(xhtml|ncx|opf)$/i.test(p))continue;try{parseXML(await getText(p))}catch(e){if(issues.length<60)issues.push(`${p}: ${e.message}`)}}const info=issues.length?`Found ${issues.length} potential issue(s):`:'No broken XML, TOC, spine or manifest references detected.';log(info);if(issues.length)showResults(info,issues.map(e=>({p:e,count:'!'})));else toast('Structural checks passed.');return !issues.length}
-async function saveBook(){if(!state.loaded)return;busy(true,'Preparing EPUB for download…');$('progress').style.transform='scaleX(.05)';try{const zip=new JSZip();zip.file('mimetype','application/epub+zip',{compression:'STORE'});const ps=paths().filter(p=>p!=='mimetype');let i=0;for(const p of ps){const f=state.files.get(p);const bytes=f.type==='text'?encode.encode(f.value):f.type==='binary'?f.value:await f.value.async('uint8array');zip.file(p,bytes,{binary:true,date:new Date('2020-01-01T00:00:00Z')});i++;if(i%100===0){$('progress').style.transform=`scaleX(${.05+.52*i/ps.length})`;await new Promise(r=>setTimeout(r,0))}}const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/epub+zip'},metadata=>{$('progress').style.transform=`scaleX(${.57+.43*metadata.percent/100})`});const name=state.name.replace(/\.epub$/i,'')+'_edited.epub';const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);log(`Exported ${name} (${(blob.size/1024/1024).toFixed(2)} MB)`);toast(`Saved ${name}`)}catch(e){toast('Export failed: '+e.message,true);log('Export failed: '+e.message)}finally{$('progress').style.transform='scaleX(0)';busy(false)}}
+async function saveBook(){if(!state.loaded)return;busy(true,'Preparing EPUB for download…');$('progress').style.transform='scaleX(.05)';try{const zip=new JSZip();zip.file('mimetype','application/epub+zip',{compression:'STORE'});const ps=paths().filter(p=>p!=='mimetype');let i=0;for(const p of ps){const f=state.files.get(p);const bytes=f.type==='text'?encode.encode(f.value):f.type==='binary'?f.value:await f.value.async('uint8array');zip.file(p,bytes,{binary:true,date:new Date('2020-01-01T00:00:00Z')});i++;if(i%100===0){$('progress').style.transform=`scaleX(${.05+.52*i/ps.length})`;await new Promise(r=>setTimeout(r,0))}}const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/epub+zip'},metadata=>{$('progress').style.transform=`scaleX(${.57+.43*metadata.percent/100})`});const name=state.name.replace(/\.epub$/i,'')+'_edited.epub';const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);log(`Exported ${name} (${(blob.size/1024/1024).toFixed(2)} MB)`);if(activeBook)activeBook.exported=new Map(state.files);refreshBookTabs();toast(`Saved ${name}`)}catch(e){toast('Export failed: '+e.message,true);log('Export failed: '+e.message)}finally{$('progress').style.transform='scaleX(0)';busy(false)}}
 async function task(fn,label){
  if(state.busy)return;
  if(!state.loaded){toast('Open an EPUB first.',true);return}
@@ -13106,9 +13249,9 @@ async function task(fn,label){
   historyButtons();
  }
 }
-$('editor').addEventListener('input',()=>{if(state.current){trackTyping();setText(state.current,$('editor').value);$('modifiedPill').classList.remove('hidden');$('status').textContent=`${state.files.size} files · ${state.dirty.size} edited`}});
+$('editor').addEventListener('input',()=>{if(state.current&&!state.busy&&!editorLoading){trackTyping();setText(state.current,$('editor').value);$('modifiedPill').classList.remove('hidden');$('status').textContent=`${state.files.size} files · ${state.dirty.size} edited`;refreshBookTabs()}});
 $('undoBtn').onclick=()=>historyStep('undo');$('redoBtn').onclick=()=>historyStep('redo');
-$('openBtn').onclick=$('emptyOpen').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>openBook(e.target.files[0]);$('saveBtn').onclick=()=>task(saveBook);
+$('openBtn').onclick=$('emptyOpen').onclick=()=>$('fileInput').click();$('bookTabAdd').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{const files=Array.from(e.target.files||[]);e.target.value='';openBooks(files)};$('saveBtn').onclick=()=>task(saveBook);
 $('renameBtn').onclick=()=>task(editRename);$('deleteBtn').onclick=()=>task(editDelete);
 $('restoreTitles').onclick=()=>task(restoreTitles);$('cleanPromo').onclick=()=>task(cleanPromotions);$('renumber').onclick=()=>task(renumber);$('findAll').onclick=()=>task(()=>findAll(false),'Find matches');$('replaceAll').onclick=()=>task(()=>findAll(true),'Find and Replace');$('trimParagraphSpaces').onclick=()=>task(trimParagraphEdgeSpaces);$('previewMissingToc').onclick=()=>task(previewMissingToc);$('appendMissingToc').onclick=()=>task(appendMissingToc);$('formatToc').onclick=()=>task(formatToc);$('validate').onclick=()=>task(validate);
 $('modalClose').onclick=()=>$('modal').close();$('newBtn').onclick=()=>{if(!state.loaded){toast('Open an EPUB before adding files.',true);return}$('addInput').click()};
@@ -13159,7 +13302,7 @@ document.addEventListener('keydown',e=>{
  }
 },true);
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='s'){e.preventDefault();if(state.loaded)task(saveBook)}if(e.key.toLowerCase()==='f'&&document.activeElement===$('editor')){e.preventDefault();$('fileSearch').focus();$('fileSearch').select()}}});
-document.addEventListener('dragover',e=>{if([...e.dataTransfer.items].some(i=>i.kind==='file'))e.preventDefault()});document.addEventListener('drop',e=>{if([...e.dataTransfer.files].some(f=>f.name.toLowerCase().endsWith('.epub'))){e.preventDefault();openBook([...e.dataTransfer.files].find(f=>f.name.toLowerCase().endsWith('.epub')))}});
+document.addEventListener('dragover',e=>{if([...e.dataTransfer.items].some(i=>i.kind==='file'))e.preventDefault()});document.addEventListener('drop',e=>{if([...e.dataTransfer.files].some(f=>f.name.toLowerCase().endsWith('.epub'))){e.preventDefault();openBooks([...e.dataTransfer.files].filter(f=>f.name.toLowerCase().endsWith('.epub')))}});
 
 // v3: navigation + independent scroll-friendly controls
 const appRoot=document.querySelector('.app');
@@ -13180,8 +13323,8 @@ function revealSelectedFile(){
  const group=selected.closest('details');if(group)group.open=true;
  selected.scrollIntoView({block:'nearest'});
 }
-function goRelative(step){const cs=chapterPaths(),i=cs.indexOf(state.current);if(i>=0&&i+step>=0&&i+step<cs.length){selectFile(cs[i+step]);revealSelectedFile();}}
-function goToChapter(){const n=Number($('chapterJump').value),cs=chapterPaths();if(!Number.isInteger(n)||n<1){toast('Enter a valid chapter number.',true);return}
+function goRelative(step){if(state.busy||openingBooks)return;const cs=chapterPaths(),i=cs.indexOf(state.current);if(i>=0&&i+step>=0&&i+step<cs.length){selectFile(cs[i+step]);revealSelectedFile();}}
+function goToChapter(){if(state.busy||openingBooks)return;const n=Number($('chapterJump').value),cs=chapterPaths();if(!Number.isInteger(n)||n<1){toast('Enter a valid chapter number.',true);return}
  let result=cs.find(p=>chapterNumber(p)===n);
  if(!result)result=cs.find(p=>new RegExp('(?:^|_)Chapter_'+n+'(?:_|\\.)','i').test(base(p)));
  if(!result){toast(`Chapter ${n} was not found.`,true);return}
@@ -13215,7 +13358,7 @@ function makeFileItem(p){
  const icon=document.createElement('span');icon.className='dot';icon.textContent=/\.ncx$/i.test(p)?'▤':isText(p)?'◇':'▣';
  const name=document.createElement('span');name.className='path';name.textContent=base(p);b.append(icon,name);
  if(state.dirty.has(p)){const d=document.createElement('span');d.className='dirty';d.textContent='●';b.append(d)}
- b.onclick=()=>selectFile(p);return b;
+ b.onclick=()=>{if(!state.busy&&!openingBooks)selectFile(p)};return b;
 }
 function resetFileList(){fileListEl.scrollTop=0;renderList()}
 $('fileTypeFilter').onchange=resetFileList;
@@ -13230,7 +13373,13 @@ function stopResize(){resizing=false;grip.classList.remove('dragging')}
 grip.addEventListener('pointerup',stopResize);grip.addEventListener('pointercancel',stopResize);
 grip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const old=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--side-width'))||290;document.documentElement.style.setProperty('--side-width',Math.max(150,Math.min(Math.max(150,Math.min(520,window.innerWidth-300)),old+(e.key==='ArrowRight'?20:-20)))+'px')}});
 document.addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey){if(e.key==='ArrowUp'){e.preventDefault();goRelative(-1)}if(e.key==='ArrowDown'){e.preventDefault();goRelative(1)}}});
-window.addEventListener('beforeunload',e=>{if(state.loaded&&state.dirty.size){e.preventDefault();e.returnValue=''}});
+document.addEventListener('keydown',e=>{
+ if(!(e.ctrlKey||e.metaKey)||!e.shiftKey||e.altKey||tabsLocked()||!bookTabs.length)return;
+ if(e.code!=='BracketLeft'&&e.code!=='BracketRight')return;
+ e.preventDefault();const i=bookTabs.indexOf(activeBook),delta=e.code==='BracketLeft'?-1:1;
+ switchBookTab(bookTabs[(i+delta+bookTabs.length)%bookTabs.length]);
+},true);
+window.addEventListener('beforeunload',e=>{if(bookTabs.some(bookHasChanges)){e.preventDefault();e.returnValue=''}});
 
 
 /* The textarea remains the compatibility API for the book tools.
@@ -13266,7 +13415,7 @@ setTheme(initialTheme);
  let treeSignature='',groupNodes=new Map(),activeOnTree=null;
  const fileRows=new Map();
  let lastDirty=new Set();
- resetTreeForBook=()=>{treeSignature='';groupState.clear();};
+ resetTreeForBook=(groups={})=>{treeSignature='';groupState.clear();for(const [key,value] of Object.entries(groups||{}))groupState.set(key,value);};
  updateFileBadge=path=>{
   const row=fileRows.get(path);if(!row)return;
   const badge=row.querySelector('.dirty');
@@ -13322,7 +13471,7 @@ setTheme(initialTheme);
   }
   lastDirty=new Set(state.dirty);
   document.getElementById('fileCount').textContent=state.loaded?`${ps.length.toLocaleString()} files · grouped by type`:'No book loaded';
-  setTreeActive();updateNavigation();
+  setTreeActive();updateNavigation();refreshBookTabs();
  };
  // Full-height native scrollbar, plus direct top/bottom buttons.
  function scrollExtent(){return Math.max(0,filePane.scrollHeight-filePane.clientHeight)}
@@ -13344,6 +13493,7 @@ setTheme(initialTheme);
  code.addEventListener('epub-source-refreshed',()=>schedulePreview(true));
  // Preview is read-only and isolated: no scripts, network requests or interactive iframe permissions.
  let isPreviewOpen=false,previewTimer=0,previewGeneration=0;
+ invalidateBookPreview=()=>{clearTimeout(previewTimer);previewGeneration++;previewFrame.srcdoc='';previewFrame.classList.add('hidden');previewEmpty.classList.remove('hidden');previewEmpty.textContent='Select an XHTML or HTML chapter to see its reading preview.';};
  function setPreviewOpen(enabled){
   isPreviewOpen=enabled;previewLayout.classList.toggle('preview-open',enabled);
   previewButton.setAttribute('aria-pressed',String(enabled));previewButton.textContent=enabled?'◧ Hide Preview':'◧ Preview';
@@ -13355,8 +13505,9 @@ setTheme(initialTheme);
  function schedulePreview(now=false){
   if(!isPreviewOpen)return;
   clearTimeout(previewTimer);
+  const scheduledBook=state;
   previewTimer=setTimeout(()=>buildPreview().catch(error=>{
-   if(!isPreviewOpen)return;
+   if(!isPreviewOpen||scheduledBook!==state)return;
    previewFrame.classList.add('hidden');previewEmpty.classList.remove('hidden');
    previewEmpty.textContent='Preview unavailable: '+error.message;
   }),now?0:350);
@@ -13366,14 +13517,14 @@ setTheme(initialTheme);
   return new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(new Error('Could not load image'));fr.readAsDataURL(new Blob([bytes],{type:mime}))});
  }
  async function buildPreview(){
-  const gen=++previewGeneration;
+  const gen=++previewGeneration,previewBook=state;
   if(!state.current||!state.loaded||! /\.(?:xhtml|html|htm)$/i.test(state.current)||code.classList.contains('hidden')){
    previewFrame.classList.add('hidden');previewEmpty.classList.remove('hidden');return;
   }
   const path=state.current;
   let source=code.value;
   if(!source||source==='Loading…')source=await getText(path);
-  if(gen!==previewGeneration||path!==state.current)return;
+  if(gen!==previewGeneration||previewBook!==state||path!==state.current)return;
   const documentX=new DOMParser().parseFromString(source,'text/html');
   const body=documentX.body;
   if(!body){previewEmpty.textContent='This file has no readable HTML body.';previewFrame.classList.add('hidden');previewEmpty.classList.remove('hidden');return}
@@ -13390,6 +13541,7 @@ setTheme(initialTheme);
   for(const link of documentX.querySelectorAll('link[href]')){
    const href=link.getAttribute('href')||'';
    if(!/\.css(?:\?.*)?$/i.test(href)||/^(?:\w+:|\/\/)/.test(href))continue;
+   if(previewBook!==state||gen!==previewGeneration)return;
    const cssPath=resolve(path,href);
    if(state.files.has(cssPath)){
     const css=await getText(cssPath);
@@ -13399,6 +13551,7 @@ setTheme(initialTheme);
   }
   const images=[...body.querySelectorAll('img[src]')].slice(0,90);
   for(const im of images){
+   if(previewBook!==state||gen!==previewGeneration)return;
    const src=im.getAttribute('src')||'';
    if(/^(?:https?:|\/\/|data:|javascript:)/i.test(src)){if(!src.startsWith('data:image/'))im.removeAttribute('src');continue}
    const target=resolve(path,src);
@@ -13406,7 +13559,7 @@ setTheme(initialTheme);
     try{const bytes=await getData(target);im.setAttribute('src',await dataURL(bytes,mimeFor(target)))}catch(e){im.removeAttribute('src')}
    }else im.removeAttribute('src');
   }
-  if(gen!==previewGeneration||path!==state.current||!isPreviewOpen)return;
+  if(gen!==previewGeneration||previewBook!==state||path!==state.current||!isPreviewOpen)return;
   const escapedTitle=title.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const html='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; font-src data:; base-uri \'none\'; form-action \'none\'"><title>'+escapedTitle+'</title><style>html{color-scheme:light}body{margin:0;padding:28px 26px 50px;color:#27313c;background:#fff;font:17px/1.8 Georgia,serif;overflow-wrap:break-word}h1,h2{text-align:center;line-height:1.3}p{margin:0 0 1em}img{max-width:100%;height:auto}a{color:#3467a5}\n'+styles+'</style></head><body>'+body.innerHTML+'</body></html>';
   previewEmpty.classList.add('hidden');previewFrame.classList.remove('hidden');previewFrame.srcdoc=html;
@@ -13606,6 +13759,7 @@ setTheme(initialTheme);
  // The old overlay is never displayed. Colors remain during selection and input.
  cm.getInputField().setAttribute('aria-label','EPUB file source editor');
  window.epubStudioCodeEditor=cm;
+ refreshBookTabs();
 })();
 </script>
 <script>
