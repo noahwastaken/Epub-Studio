@@ -636,11 +636,17 @@ span.CodeMirror-selectedtext { background: none; }
 #inlineSearchList .result:hover{background:var(--panel2)}
 #toggleSearch[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
 @media(max-width:760px){.source-search-grid{grid-template-columns:50px minmax(0,1fr)}.source-search-actions{grid-column:2;justify-content:flex-start}.source-search-actions .btn{min-width:0}}
+</style><style>
+/* File selection is distinct from the chapter currently open in the editor. */
+.file.file-selected,.file.file-selected:hover{background:var(--t-active)!important;border-color:var(--accent)!important;font-weight:650}
+.file.active:not(.file-selected){background:transparent!important;border-color:var(--edge)!important;box-shadow:inset 3px 0 var(--accent);font-weight:650}
+#fileSelectionHelp{font-size:10px;color:var(--muted);line-height:1.35;margin-top:4px}
+#deleteFilesList{max-height:180px;overflow:auto;margin:10px 0;padding:8px 12px;border:1px solid var(--edge);border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--fg)}
 </style></head><body><div class="app">
 <header><div class="brand"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.5" fill="#28333f"/><g transform="translate(5 5) scale(.9167) rotate(-20 12 12)" fill="#9feaf9"><path d="M12.0111 0c-.85 0-1.5392.6891-1.5392 1.5392 0 .8501.6891 1.5393 1.5392 1.5393.595 0 1.11-.338 1.3662-.832 2.2208 1.2675 3.847 5.4728 3.847 10.3623 0 2.0715-.2891 4.056-.825 5.7685a.3215.3215 0 0 0 .2107.403.322.322 0 0 0 .4033-.2111c.5558-1.7763.8542-3.8251.8542-5.9604 0-5.1927-1.7717-9.686-4.3206-11.0027.001-.0223.0035-.0443.0035-.0669 0-.85-.6891-1.5392-1.5393-1.5392zm0 .6432a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm-5.486 4.3052c-2.067.0074-3.6473.6646-4.3885 1.9485-.7375 1.2774-.5267 2.971.5113 4.7813a.3217.3217 0 0 0 .558-.32C2.271 9.7274 2.089 8.266 2.6938 7.2185c.821-1.422 3.033-1.9552 5.9321-1.4271a.3216.3216 0 0 0 .1153-.6329c-.784-.1428-1.5271-.2125-2.216-.21zm11.0522.0176a.3216.3216 0 0 0-.0084.6432c1.8337.0239 3.1556.5956 3.7502 1.6256.8192 1.419.1798 3.5947-1.7182 5.837a.322.322 0 0 0 .0377.4535.3215.3215 0 0 0 .4532-.0377c2.0535-2.426 2.7708-4.8661 1.7845-6.5744-.7257-1.257-2.26-1.9207-4.299-1.9472zm-2.6984.2924a.3225.3225 0 0 0-.0647.0072c-1.8568.3979-3.8333 1.1755-5.7314 2.2714-4.5699 2.6384-7.5924 6.4948-7.3601 9.3717-.4726.2628-.7928.7664-.7928 1.3455 0 .85.6892 1.5392 1.5393 1.5392.85 0 1.5392-.6891 1.5392-1.5392 0-.8501-.6891-1.5393-1.5392-1.5393-.038 0-.0754.003-.1128.0057-.1002-2.5597 2.7434-6.1412 7.048-8.6265 1.8413-1.063 3.7551-1.8163 5.5445-2.1997a.3217.3217 0 0 0-.07-.636zm-2.8787 6.2364a1.1192 1.1192 0 0 0-.2243.0255c-.6012.1301-.983.7225-.8533 1.3238.1302.6012.7226.9832 1.3238.8533.6012-.1302.9832-.7226.8533-1.3238-.1139-.526-.5816-.8844-1.0995-.8788zM4.532 13.341a.321.321 0 0 0-.2318.0835.3214.3214 0 0 0-.0214.4542c1.2682 1.3936 2.9157 2.701 4.7946 3.7857 4.4146 2.5489 9.1056 3.2849 11.5608 1.8392a1.53 1.53 0 0 0 .8966.2899c.8501 0 1.5392-.6891 1.5392-1.5392 0-.8501-.689-1.5393-1.5392-1.5393-.85 0-1.5392.6892-1.5392 1.5393 0 .276.0737.5344.201.7584-2.2448 1.214-6.631.5002-10.7976-1.9054-1.8228-1.0524-3.418-2.3181-4.6404-3.6614a.3206.3206 0 0 0-.2226-.1049zm-2.0628 4.0172a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm19.0616 0a.896.896 0 1 1 0 1.792.891.891 0 0 1-.5864-.2194c-.0025-.004-.0039-.0083-.0066-.0123a.3195.3195 0 0 0-.0957-.0914.896.896 0 0 1 .6887-1.4689zm-14.0045 1.368a.3215.3215 0 0 0-.3207.4296C8.2793 22.154 10.036 24 12.0111 24c1.4406 0 2.7735-.9822 3.8128-2.711a.3215.3215 0 0 0-.11-.4413.3219.3219 0 0 0-.4415.11c-.934 1.5537-2.0812 2.399-3.2613 2.399-1.6407 0-3.2075-1.6465-4.2-4.4179a.3216.3216 0 0 0-.2848-.2126z"/></g></svg><strong>EPUB Studio</strong></div><div class="actions"><label class="theme-picker" title="Choose appearance"><span>Theme</span><select id="themeSelect" aria-label="Color theme"><option value="blue">Ocean blue</option><option value="dark">Dark</option><option value="light">Light</option></select></label><button class="btn ghost" id="sidebarToggle" title="Show or hide file list" aria-label="Toggle file list">☰ Files</button><button class="btn" id="newBtn">＋ Add files</button><button class="btn ghost" id="toolsToggle" title="Toggle tools">Tools ⚙</button><button class="btn" id="openBtn">Open EPUB</button><button class="btn primary" id="saveBtn" disabled>↓ Save EPUB</button></div></header>
 <div class="book-tabs" aria-label="Open EPUBs"><div id="bookTabList" role="tablist" aria-label="Open EPUB books"></div><button type="button" id="bookTabAdd" title="Open another EPUB" aria-label="Open another EPUB">＋</button></div>
-<div class="main"><aside class="sidebar"><div class="side-top"><div class="label">Book files</div><input class="search" id="fileSearch" placeholder="Search filenames…" autocomplete="off"><div class="side-filters"><select id="fileTypeFilter" aria-label="Filter files by type"><option value="all" selected>All files</option><option value="chapters">Chapters</option><option value="toc">TOC &amp; package</option><option value="images">Images</option><option value="styles">Stylesheets</option></select><div class="file-order"><label for="fileSort">Order</label><select id="fileSort" aria-label="File order"><option value="asc">First → Last</option><option value="desc">Last → First</option></select></div><div class="file-jumps"><button type="button" id="filesTop" title="Scroll to beginning of file list">↑ Top</button><button type="button" id="filesBottom" title="Jump to last file">↓ Bottom</button></div></div><div class="count" id="fileCount">No book loaded</div></div><div class="files" id="fileList" tabindex="0" aria-label="EPUB file list"></div></aside><div class="column-divider" id="sidebarResize" title="Drag to resize sidebar · Left / Right arrows to adjust" role="separator" aria-label="Resize file sidebar" aria-orientation="vertical" tabindex="0"></div>
-<main class="center"><div class="tabbar"><div class="filetitle" id="currentPath">No file selected</div><span class="pill hidden" id="modifiedPill">Modified</span><button class="btn ghost" id="toggleSearch" title="Find / Replace (Ctrl/Cmd+F)" aria-controls="searchPanel" aria-expanded="false">⌕ Find / Replace</button><button class="btn ghost" id="renameBtn" disabled title="Rename file">Rename</button><button class="btn ghost" id="deleteBtn" disabled title="Delete file">Delete</button></div><div class="editor-toolbar" id="editorToolbar"><div class="editor-toolbar-group"><button class="mini-btn" id="prevFile" title="Previous chapter (Alt + ↑)" aria-label="Previous chapter">‹ Prev</button><button class="mini-btn" id="nextFile" title="Next chapter (Alt + ↓)" aria-label="Next chapter">Next ›</button><span class="toolbar-separator"></span><label class="jump-label" for="chapterJump">Go to chapter</label><input type="number" id="chapterJump" placeholder="e.g. 846" min="1" aria-label="Go to chapter number"><button class="mini-btn" id="jumpBtn">Go</button></div><div class="editor-toolbar-group"><button class="mini-btn history-btn" id="undoBtn" title="Undo most recent edit or Book Tool (Ctrl+Z)" aria-label="Undo" disabled>↶ Undo</button><button class="mini-btn history-btn" id="redoBtn" title="Redo most recently undone edit (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" disabled>↷ Redo</button><span class="toolbar-separator"></span><button class="mini-btn preview-toggle" id="previewToggle" aria-pressed="false" title="Show or hide live chapter preview">◧ Preview</button><label class="readable-switch" title="Show syntax highlighting for XHTML, XML, CSS and JS"><input id="syntaxToggle" type="checkbox" checked> Colors</label><label class="readable-switch" title="Wrap long lines and number each visible editor row without changing the source"><input id="wrapToggle" type="checkbox"> Wrap</label><span class="toolbar-separator"></span><span class="toolbar-small">Text</span><button class="mini-btn sq" id="fontMinus" title="Smaller editor text">A−</button><span class="font-num" id="fontSizeLabel">14px</span><button class="mini-btn sq" id="fontPlus" title="Larger editor text">A+</button></div></div><div class="editor-preview-layout" id="editorPreviewLayout"><div class="editorwrap" id="editWrap"><div class="empty" id="emptyState"><div><div class="illustration">📖</div><h2>Make your EPUB your own</h2><p>Open an EPUB to edit chapter XHTML, repair tables of contents, rename files, or clean repeated text. Your book stays on your device.</p><button class="btn primary" id="emptyOpen">Open an EPUB file</button><p class="shortcut" style="margin-top:15px">Works in Edge, Chrome, Firefox and other modern browsers</p></div></div><div class="code-surface hidden" id="codeSurface"><textarea spellcheck="false" wrap="soft" id="editor" class="hidden" aria-label="EPUB file source editor"></textarea></div><div class="progress" id="progress"></div></div><div class="preview-divider" id="previewResize" title="Drag to resize preview" role="separator" aria-label="Resize preview panel" tabindex="0"></div><section class="preview-pane" id="previewPane" aria-label="Chapter preview"><div class="preview-header"><div><strong>Chapter Preview</strong><small>Rendered reading view</small></div><div class="preview-actions"><button class="mini-btn" id="previewRefresh" title="Refresh preview">↻</button><button class="mini-btn" id="previewClose" title="Hide preview">✕</button></div></div><div id="previewEmpty" class="preview-empty">Select an XHTML or HTML chapter to see its reading preview.</div><iframe id="chapterPreview" class="chapter-preview hidden" title="Sandboxed chapter preview" sandbox="" referrerpolicy="no-referrer"></iframe><div class="preview-foot">Local preview · scripts blocked</div></section></div><section id="searchPanel" class="source-search hidden" aria-label="Find and replace source text">
+<div class="main"><aside class="sidebar"><div class="side-top"><div class="label">Book files</div><input class="search" id="fileSearch" placeholder="Search filenames…" autocomplete="off"><div class="side-filters"><select id="fileTypeFilter" aria-label="Filter files by type"><option value="all" selected>All files</option><option value="chapters">Chapters</option><option value="toc">TOC &amp; package</option><option value="images">Images</option><option value="styles">Stylesheets</option></select><div class="file-order"><label for="fileSort">Order</label><select id="fileSort" aria-label="File order"><option value="asc">First → Last</option><option value="desc">Last → First</option></select></div><div class="file-jumps"><button type="button" id="filesTop" title="Scroll to beginning of file list">↑ Top</button><button type="button" id="filesBottom" title="Jump to last file">↓ Bottom</button></div></div><div class="count" id="fileCount">No book loaded</div><div id="fileSelectionHelp" class="hidden">Ctrl/⌘ click · Shift click for range</div></div><div class="files" id="fileList" tabindex="0" aria-label="EPUB file list. Ctrl or Command click to toggle files, Shift click to select a range."></div></aside><div class="column-divider" id="sidebarResize" title="Drag to resize sidebar · Left / Right arrows to adjust" role="separator" aria-label="Resize file sidebar" aria-orientation="vertical" tabindex="0"></div>
+<main class="center"><div class="tabbar"><div class="filetitle" id="currentPath">No file selected</div><span class="pill hidden" id="modifiedPill">Modified</span><button class="btn ghost" id="toggleSearch" title="Find / Replace (Ctrl/Cmd+F)" aria-controls="searchPanel" aria-expanded="false">⌕ Find / Replace</button><button class="btn ghost" id="renameBtn" disabled title="Rename file">Rename</button><button class="btn ghost" id="deleteBtn" disabled title="Delete selected files">Delete</button></div><div class="editor-toolbar" id="editorToolbar"><div class="editor-toolbar-group"><button class="mini-btn" id="prevFile" title="Previous chapter (Alt + ↑)" aria-label="Previous chapter">‹ Prev</button><button class="mini-btn" id="nextFile" title="Next chapter (Alt + ↓)" aria-label="Next chapter">Next ›</button><span class="toolbar-separator"></span><label class="jump-label" for="chapterJump">Go to chapter</label><input type="number" id="chapterJump" placeholder="e.g. 846" min="1" aria-label="Go to chapter number"><button class="mini-btn" id="jumpBtn">Go</button></div><div class="editor-toolbar-group"><button class="mini-btn history-btn" id="undoBtn" title="Undo most recent edit or Book Tool (Ctrl+Z)" aria-label="Undo" disabled>↶ Undo</button><button class="mini-btn history-btn" id="redoBtn" title="Redo most recently undone edit (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" disabled>↷ Redo</button><span class="toolbar-separator"></span><button class="mini-btn preview-toggle" id="previewToggle" aria-pressed="false" title="Show or hide live chapter preview">◧ Preview</button><label class="readable-switch" title="Show syntax highlighting for XHTML, XML, CSS and JS"><input id="syntaxToggle" type="checkbox" checked> Colors</label><label class="readable-switch" title="Wrap long lines and number each visible editor row without changing the source"><input id="wrapToggle" type="checkbox"> Wrap</label><span class="toolbar-separator"></span><span class="toolbar-small">Text</span><button class="mini-btn sq" id="fontMinus" title="Smaller editor text">A−</button><span class="font-num" id="fontSizeLabel">14px</span><button class="mini-btn sq" id="fontPlus" title="Larger editor text">A+</button></div></div><div class="editor-preview-layout" id="editorPreviewLayout"><div class="editorwrap" id="editWrap"><div class="empty" id="emptyState"><div><div class="illustration">📖</div><h2>Make your EPUB your own</h2><p>Open an EPUB to edit chapter XHTML, repair tables of contents, rename files, or clean repeated text. Your book stays on your device.</p><button class="btn primary" id="emptyOpen">Open an EPUB file</button><p class="shortcut" style="margin-top:15px">Works in Edge, Chrome, Firefox and other modern browsers</p></div></div><div class="code-surface hidden" id="codeSurface"><textarea spellcheck="false" wrap="soft" id="editor" class="hidden" aria-label="EPUB file source editor"></textarea></div><div class="progress" id="progress"></div></div><div class="preview-divider" id="previewResize" title="Drag to resize preview" role="separator" aria-label="Resize preview panel" tabindex="0"></div><section class="preview-pane" id="previewPane" aria-label="Chapter preview"><div class="preview-header"><div><strong>Chapter Preview</strong><small>Rendered reading view</small></div><div class="preview-actions"><button class="mini-btn" id="previewRefresh" title="Refresh preview">↻</button><button class="mini-btn" id="previewClose" title="Hide preview">✕</button></div></div><div id="previewEmpty" class="preview-empty">Select an XHTML or HTML chapter to see its reading preview.</div><iframe id="chapterPreview" class="chapter-preview hidden" title="Sandboxed chapter preview" sandbox="" referrerpolicy="no-referrer"></iframe><div class="preview-foot">Local preview · scripts blocked</div></section></div><section id="searchPanel" class="source-search hidden" aria-label="Find and replace source text">
  <div class="source-search-title"><strong>Find / Replace</strong><span id="replaceFeedback" role="status" aria-live="polite"></span><button class="mini-btn" id="closeSearch" aria-label="Close Find / Replace" title="Close Find / Replace">✕</button></div>
  <div class="source-search-grid">
   <label for="findText">Find</label><input id="findText" type="text" placeholder="Text or regex" autocomplete="off" spellcheck="false">
@@ -668,6 +674,15 @@ span.CodeMirror-selectedtext { background: none; }
 <div class="label" style="margin-top:17px">Activity</div><div class="log" id="log" aria-live="polite">Open a book to begin.</div><div class="muted" style="font-size:11px;margin-top:14px">EPUB data is processed locally. No accounts, installs or server uploads.</div></aside></div></div>
 <input type="file" id="fileInput" multiple accept=".epub,application/epub+zip" class="hidden"><input type="file" id="addInput" multiple class="hidden" aria-label="Select multiple files to add to EPUB">
 <dialog id="modal"><h2 id="modalTitle">Find results</h2><p id="modalInfo"></p><div class="results" id="modalResults"></div><div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="btn" id="modalClose">Close</button></div></dialog>
+<dialog id="deleteFilesDialog" aria-labelledby="deleteFilesTitle">
+ <h2 id="deleteFilesTitle">Delete selected files?</h2><p id="deleteFilesMessage"></p>
+ <div id="deleteFilesList"></div>
+ <p>Files will be removed from this EPUB. References in the TOC, OPF and other files are not automatically deleted. You can undo the deletion before exporting.</p>
+ <div style="display:flex;justify-content:flex-end;gap:9px;margin-top:18px">
+  <button type="button" class="btn ghost" id="cancelDeleteFiles">Cancel</button>
+  <button type="button" class="btn danger" id="confirmDeleteFiles">Delete</button>
+ </div>
+</dialog>
 <dialog id="closeBookDialog" aria-labelledby="closeBookTitle">
  <h2 id="closeBookTitle">Close edited EPUB?</h2><p id="closeBookMessage"></p>
  <div style="display:flex;justify-content:flex-end;gap:9px;margin-top:18px">
@@ -12726,7 +12741,7 @@ CodeMirror.defineMIME("application/typescript", { name: "javascript", typescript
 const $ = id => document.getElementById(id);
 const TEXT_EXT = /\.(xhtml|html|htm|xml|ncx|opf|css|txt|svg|js|json|md)$/i;
 const CHAPTER = /\/(\d+)_.*\.xhtml?$/i;
-function newBookState(){return {files:new Map(),original:new Map(),name:'',current:null,dirty:new Set(),busy:false,loaded:false}}
+function newBookState(){return {files:new Map(),original:new Map(),name:'',current:null,dirty:new Set(),selectedFiles:new Set(),selectionAnchor:null,busy:false,loaded:false}}
 let state=newBookState();
 const decode=new TextDecoder('utf-8');const encode=new TextEncoder();
 const escapeXML=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
@@ -12736,7 +12751,7 @@ const resolve=(parent,href)=>{let parts=dir(parent).split('/').filter(Boolean);f
 const relative=(parent,target)=>{let a=dir(parent).split('/').filter(Boolean),b=target.split('/').filter(Boolean);while(a.length&&b.length&&a[0]===b[0]){a.shift();b.shift()}return '../'.repeat(a.length)+b.join('/')};
 function log(x){const t=new Date().toLocaleTimeString();$('log').textContent='['+t+'] '+x+'\n'+$('log').textContent.slice(0,4000)}
 let toastTimer;function toast(x,error=false){const el=$('toast');el.textContent=x;el.className='alert'+(error?' error':'');el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',4500)}
-function busy(v,label='Working…'){state.busy=v;const ed=$('editor');ed.disabled=v||editorLoading||!state.current||!isText(state.current)||ed.classList.contains('hidden');historyButtons();refreshBookTabs();$('saveBtn').disabled=v||!state.loaded;$('openBtn').disabled=v;$('status').textContent=v?label:(state.loaded?`${state.files.size.toLocaleString()} files loaded · ${state.dirty.size} edited`:'Ready · Offline')}
+function busy(v,label='Working…'){state.busy=v;updateSelectionButtons();const ed=$('editor');ed.disabled=v||editorLoading||!state.current||!isText(state.current)||ed.classList.contains('hidden');historyButtons();refreshBookTabs();$('saveBtn').disabled=v||!state.loaded;$('openBtn').disabled=v;$('status').textContent=v?label:(state.loaded?`${state.files.size.toLocaleString()} files loaded · ${state.dirty.size} edited`:'Ready · Offline')}
 // v19: EPUB-wide transactional undo/redo. Retains only changed file objects per step,
 // rather than copying whole EPUBs (including large binary images).
 function newHistoryState(){return {undo:[],redo:[],pending:null,timer:null,applying:false,limit:40}}
@@ -12798,7 +12813,7 @@ async function historyStep(direction){
   }
   state.dirty=new Set(direction==='undo'?entry.beforeDirty:entry.afterDirty);
   const wanted=direction==='undo'?entry.beforeCurrent:entry.afterCurrent;
-  state.current=null;
+  state.selectedFiles.clear();state.selectionAnchor=null;state.current=null;
   const selected=wanted&&state.files.has(wanted)?wanted:(paths().find(p=>CHAPTER.test(p))||paths()[0]);
   if(selected)selectFile(selected);
   else{$('editor').classList.add('hidden');$('emptyState').classList.remove('hidden');$('currentPath').textContent='No file selected';$('renameBtn').disabled=true;$('deleteBtn').disabled=true;renderList()}
@@ -12840,8 +12855,9 @@ function refreshEditorText(path,text){
 let scrollCache=new Map();
 let editorLoading=false;
 let selectionGeneration=0;
-function selectFile(path,afterReady){
+function selectFile(path,afterReady,preserveSelection=false){
  if(!state.files.has(path))return;
+ if(!preserveSelection){state.selectedFiles=new Set([path]);state.selectionAnchor=path;}
  const ed=$('editor');
  if(state.current!==path)commitTypedEdit();
  if(state.current&&isText(state.current)&&!editorLoading&&!ed.classList.contains('hidden')){
@@ -12851,7 +12867,6 @@ function selectFile(path,afterReady){
  const remembered=scrollCache.get(path)||{top:0,left:0,start:0,end:0};
  state.current=path;renderList();
  $('currentPath').textContent=path;
- $('renameBtn').disabled=false;$('deleteBtn').disabled=false;
  $('modifiedPill').classList.toggle('hidden',!state.dirty.has(path));
  if(!isText(path)){
   editorLoading=false;
@@ -12952,7 +12967,7 @@ function activateBookTab(tab){
  $('renameBtn').disabled=true;$('deleteBtn').disabled=true;$('modifiedPill').classList.add('hidden');
  const selected=state.current&&state.files.has(state.current)?state.current:null;
  state.current=null;
- if(selected)selectFile(selected);else renderList();
+ if(selected)selectFile(selected,undefined,true);else renderList();
  $('fileList').scrollTop=tab?.listTop||0;
  busy(false);
  const current=$('bookTabList').querySelector('.book-tab.active');current?.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -12987,6 +13002,7 @@ async function openBooks(files){
     if(!tab.model.files.size)throw Error('The EPUB is empty.');
     const ordered=[...tab.model.files.keys()].sort(filenameCollator.compare);
     tab.model.current=ordered.find(p=>CHAPTER.test(p))||ordered.find(p=>/\.(?:xhtml|html|htm)$/i.test(p))||ordered.find(isText)||null;
+    if(tab.model.current){tab.model.selectedFiles.add(tab.model.current);tab.model.selectionAnchor=tab.model.current;}
     bookTabs.push(tab);activateBookTab(tab);
     log('Loaded '+file.name+': '+state.files.size+' files');
     toast('EPUB opened in a new tab.');
@@ -13069,7 +13085,7 @@ async function cleanPromotions(){let chapters=0,total=0,fragments=0;for(const p 
  if(!isBrand(src)&&!/(?:[.!?][ \t\r\n]+\.?com\.[ \t\r\n]*<\/p\s*>|<p\b[^>]*>[ \t\r\n]*\.?com\.[ \t\r\n]*<\/p\s*>)/i.test(src))continue;
  const r=stripPromos(src);if(r.value!==src){setText(p,r.value);chapters++;total+=r.removed;fragments+=r.fragments}
  }renderList();const msg=`Removed ${total} complete NovelPing inserts and ${fragments} leftover .com fragments in ${chapters} XHTML files.`;log(msg);toast(msg)}
-function renamePath(oldPath,newPath){if(oldPath===newPath)return;if(state.files.has(newPath))throw Error('File already exists: '+newPath);const value=state.files.get(oldPath);state.files.delete(oldPath);state.files.set(newPath,value);state.dirty.delete(oldPath);state.dirty.add(newPath);if(state.current===oldPath)state.current=newPath}
+function renamePath(oldPath,newPath){if(oldPath===newPath)return;if(state.files.has(newPath))throw Error('File already exists: '+newPath);const value=state.files.get(oldPath);state.files.delete(oldPath);state.files.set(newPath,value);state.dirty.delete(oldPath);state.dirty.add(newPath);if(state.selectedFiles.delete(oldPath))state.selectedFiles.add(newPath);if(state.selectionAnchor===oldPath)state.selectionAnchor=newPath;if(state.current===oldPath)state.current=newPath}
 async function replaceReferences(renameMap){let changed=0;const files=paths();for(const p of files){if(!/\.(ncx|opf|xhtml|html|xml|css)$/i.test(p))continue;let s=await getText(p),n=s;for(const [oldP,newP] of renameMap){const oldRel=relative(p,oldP),newRel=relative(p,newP);if(oldRel!==newRel){n=n.split(oldRel).join(newRel);n=n.split(encodeURI(oldRel)).join(encodeURI(newRel))}}if(s!==n){setText(p,n);changed++}}return changed}
 async function renumber(){let start=Number($('prefixStart').value);if(!Number.isInteger(start)||start<0)throw Error('Enter a nonnegative integer prefix.');const chapters=paths().filter(p=>CHAPTER.test(p)).sort((a,b)=>Number(a.match(CHAPTER)[1])-Number(b.match(CHAPTER)[1]));if(!chapters.length)throw Error('No numbered chapter XHTML files found.');const changes=[];for(const [i,p] of chapters.entries()){const newBase=base(p).replace(/^\d+_/,String(start+i).padStart(4,'0')+'_');const np=dir(p)+newBase;if(p!==np)changes.push([p,np])}const originals=new Set(paths());const oldset=new Set(changes.map(pair=>pair[0]));for(const [a,b] of changes)if(originals.has(b)&&!oldset.has(b))throw Error('Rename conflicts with an existing file: '+b); // update references BEFORE moving files
 const refEdits=await replaceReferences(changes);const values=changes.map(([oldP,newP])=>[newP,state.files.get(oldP)]);for(const [oldP] of changes){state.files.delete(oldP);state.dirty.delete(oldP)}for(const [newP,value] of values){state.files.set(newP,value);state.dirty.add(newP)}for(const [a,b] of changes)if(state.current===a)state.current=b;
@@ -13168,7 +13184,39 @@ function requestPath(title,label,defaultValue,confirmLabel){
   });
 }
 async function editRename(){if(!state.current)return;const oldPath=state.current;const target=await requestPath('Rename file','New path inside the EPUB:',oldPath,'Rename');if(!target||target===oldPath)return;if(state.files.has(target))throw Error('That path already exists.');await replaceReferences([[oldPath,target]]);renamePath(oldPath,target);renderList();$('currentPath').textContent=target;log(`Renamed ${oldPath} → ${target}`);toast('File renamed; relative references updated.')}
-async function editDelete(){const p=state.current;if(!p||!confirm(`Delete ${p}?\n\nThis will remove the file from the EPUB. References to it will not be automatically deleted.`))return;state.files.delete(p);state.dirty.add(p);state.current=null;$('editor').classList.add('hidden');$('emptyState').classList.remove('hidden');$('currentPath').textContent='No file selected';$('renameBtn').disabled=true;$('deleteBtn').disabled=true;renderList();log(`Deleted ${p}`);toast('Deleted. Run structure checks before saving.')}
+function confirmFileDeletion(files){
+ const dlg=$('deleteFilesDialog');
+ $('deleteFilesTitle').textContent='Delete '+files.length.toLocaleString()+' file'+(files.length===1?'':'s')+'?';
+ $('deleteFilesMessage').textContent='Selected files from '+state.name+':';
+ $('deleteFilesList').textContent=files.slice(0,20).join('\n')+(files.length>20?'\n… and '+(files.length-20).toLocaleString()+' more':'');
+ $('confirmDeleteFiles').textContent='Delete '+(files.length===1?'file':files.length.toLocaleString()+' files');
+ dlg.returnValue='';
+ return new Promise(resolve=>{
+  $('cancelDeleteFiles').onclick=()=>dlg.close('cancel');
+  $('confirmDeleteFiles').onclick=()=>dlg.close('delete');
+  dlg.addEventListener('close',()=>resolve(dlg.returnValue==='delete'),{once:true});
+  dlg.showModal();$('cancelDeleteFiles').focus();
+ });
+}
+async function editDelete(){
+ const files=Array.from(state.selectedFiles).filter(p=>state.files.has(p));
+ if(!files.length)return;
+ if(!await confirmFileDeletion(files))return;
+ const removed=new Set(files);
+ for(const p of files){state.files.delete(p);state.dirty.add(p);scrollCache.delete(p)}
+ state.selectedFiles.clear();state.selectionAnchor=null;
+ if(removed.has(state.current)){
+  selectionGeneration++;editorLoading=false;invalidateBookPreview();state.current=null;
+  $('editor').disabled=true;$('editor').classList.add('hidden');$('editor').value='';
+  $('emptyState').classList.remove('hidden');
+  $('emptyState').querySelector('h2').textContent='No file selected';
+  $('emptyState').querySelector('p').textContent='Choose another file from the list.';
+  $('currentPath').textContent='No file selected';
+ }
+ clearInlineSearchResults();renderList();
+ log('Deleted '+files.length+' file(s)'+(files.length===1?': '+files[0]:''));
+ toast('Deleted '+files.length+' file'+(files.length===1?'':'s')+'. Run structure checks before saving.');
+}
 function replaceSearchEscapes(text){return text.replace(/\\n/g,'\n').replace(/\\r/g,'\r').replace(/\\t/g,'\t')}
 function makePattern(){
  const raw=$('findText').value;
@@ -13490,14 +13538,56 @@ function currentFilteredPaths(){
  if($('fileSort').value==='desc')ps.reverse();
  return ps;
 }
+function updateSelectionButtons(){
+ const count=state.selectedFiles.size;
+ const del=$('deleteBtn'),rename=$('renameBtn');
+ del.disabled=!state.loaded||state.busy||count===0;del.textContent=count>1?'Delete '+count.toLocaleString()+' files':'Delete';
+ rename.disabled=state.busy||count!==1||!state.selectedFiles.has(state.current);
+}
+function visibleFileRows(){
+ return Array.from($('fileList').querySelectorAll('.file[data-path]')).filter(row=>{const group=row.closest('details');return !group||group.open});
+}
+function updateSelectionUI(){
+ for(const p of state.selectedFiles)if(!state.files.has(p))state.selectedFiles.delete(p);
+ if(state.selectionAnchor&&!state.files.has(state.selectionAnchor))state.selectionAnchor=null;
+ const rows=Array.from($('fileList').querySelectorAll('.file[data-path]'));
+ let hidden=state.selectedFiles.size;
+ for(const row of rows){
+  const selected=state.selectedFiles.has(row.dataset.path);
+  if(row.classList.contains('file-selected')!==selected)row.classList.toggle('file-selected',selected);
+  if(row.getAttribute('aria-pressed')!==String(selected))row.setAttribute('aria-pressed',String(selected));
+  if(selected&&(!row.closest('details')||row.closest('details').open))hidden--;
+ }
+ const count=state.selectedFiles.size;
+ $('fileCount').textContent=state.loaded?rows.length.toLocaleString()+' files'+(count?' · '+count.toLocaleString()+' selected'+(hidden?' ('+hidden+' hidden)':''):''):'No book loaded';
+ $('fileSelectionHelp').classList.toggle('hidden',!state.loaded);
+ updateSelectionButtons();
+}
+function chooseFileRow(path,{shiftKey=false,ctrlKey=false,metaKey=false}={}){
+ if(state.busy||openingBooks||!state.files.has(path))return;
+ const toggle=ctrlKey||metaKey;
+ if(shiftKey){
+  const ordered=visibleFileRows().map(row=>row.dataset.path);
+  let anchor=ordered.indexOf(state.selectionAnchor);
+  const end=ordered.indexOf(path);
+  if(end<0)return;
+  if(anchor<0){anchor=ordered.indexOf(state.current);if(anchor<0)anchor=end;state.selectionAnchor=ordered[anchor]}
+  const range=ordered.slice(Math.min(anchor,end),Math.max(anchor,end)+1);
+  state.selectedFiles=toggle?new Set([...state.selectedFiles,...range]):new Set(range);
+  updateSelectionUI();
+ }else if(toggle){
+  if(state.selectedFiles.has(path))state.selectedFiles.delete(path);else state.selectedFiles.add(path);
+  state.selectionAnchor=path;updateSelectionUI();
+ }else selectFile(path);
+}
 function makeFileItem(p){
  const b=document.createElement('button');b.type='button';b.className='file'+(state.current===p?' active':'');b.title=p;
  const icon=document.createElement('span');icon.className='dot';icon.textContent=/\.ncx$/i.test(p)?'▤':isText(p)?'◇':'▣';
  const name=document.createElement('span');name.className='path';name.textContent=base(p);b.append(icon,name);
  if(state.dirty.has(p)){const d=document.createElement('span');d.className='dirty';d.textContent='●';b.append(d)}
- b.onclick=()=>{if(!state.busy&&!openingBooks)selectFile(p)};return b;
+ b.onclick=e=>{if(!state.busy&&!openingBooks){b.focus({preventScroll:true});chooseFileRow(p,e)}};return b;
 }
-function resetFileList(){fileListEl.scrollTop=0;renderList()}
+function resetFileList(){state.selectedFiles.clear();state.selectionAnchor=null;fileListEl.scrollTop=0;renderList()}
 $('fileTypeFilter').onchange=resetFileList;
 $('fileSort').onchange=resetFileList;
 $('fileSearch').oninput=resetFileList;
@@ -13572,7 +13662,7 @@ setTheme(initialTheme);
   const summary=document.createElement('summary');const label=document.createElement('span');label.textContent=icon+' '+name;
   const count=document.createElement('span');count.className='category-count';count.textContent=items.length.toLocaleString();summary.append(label,count);
   const bucket=document.createElement('div');bucket.className='category-items';d.append(summary,bucket);
-  d.addEventListener('toggle',()=>{if(d.isConnected)groupState.set(name,d.open)});
+  d.addEventListener('toggle',()=>{if(d.isConnected){groupState.set(name,d.open);updateSelectionUI()}});
   groupNodes.set(name,{details:d,bucket:bucket,shown:0,items:items});return d;
  }
  function appendGroup(name){
@@ -13607,23 +13697,43 @@ setTheme(initialTheme);
    for(const path of state.dirty)if(!lastDirty.has(path))updateFileBadge(path);
   }
   lastDirty=new Set(state.dirty);
-  document.getElementById('fileCount').textContent=state.loaded?`${ps.length.toLocaleString()} files · grouped by type`:'No book loaded';
-  setTreeActive();updateNavigation();refreshBookTabs();
+  setTreeActive();updateSelectionUI();updateNavigation();refreshBookTabs();
  };
  // Full-height native scrollbar, plus direct top/bottom buttons.
  function scrollExtent(){return Math.max(0,filePane.scrollHeight-filePane.clientHeight)}
  document.getElementById('filesBottom').onclick=()=>{filePane.scrollTop=scrollExtent()};
  document.getElementById('filesTop').onclick=()=>{filePane.scrollTop=0};
  filePane.addEventListener('keydown',e=>{
-  if(e.key==='Home'||e.key==='End'){
-   e.preventDefault();filePane.scrollTop=e.key==='Home'?0:scrollExtent();
+  if(state.busy||openingBooks||!state.loaded||e.altKey)return;
+  const rows=visibleFileRows(),key=e.key,modifier=e.ctrlKey||e.metaKey;
+  const row=e.target.closest?.('.file[data-path]');
+  if(modifier&&key.toLowerCase()==='a'){
+   e.preventDefault();e.stopPropagation();
+   state.selectedFiles=new Set(rows.map(r=>r.dataset.path));
+   state.selectionAnchor=row?.dataset.path||rows[0]?.dataset.path||null;updateSelectionUI();return;
+  }
+  if(modifier&&(key===' '||key==='Spacebar')&&row){e.preventDefault();e.stopPropagation();chooseFileRow(row.dataset.path,e);return;}
+  if(key==='Delete'||(key==='Backspace'&&modifier)){
+   e.preventDefault();e.stopPropagation();if(state.selectedFiles.size)task(editDelete,'Delete selected files');return;
+  }
+  if(key==='Escape'){
+   e.preventDefault();state.selectedFiles.clear();state.selectionAnchor=null;updateSelectionUI();return;
+  }
+  if(key==='Home'||key==='End'||key==='ArrowUp'||key==='ArrowDown'){
+   if(!rows.length)return;
+   e.preventDefault();
+   let i=rows.indexOf(row);if(i<0)i=rows.findIndex(r=>r.dataset.path===state.current);
+   const next=key==='Home'?0:key==='End'?rows.length-1:key==='ArrowUp'?Math.max(0,i-1):Math.min(rows.length-1,i+1);
+   const target=rows[next];
+   if(!e.shiftKey&&modifier){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});return}
+   chooseFileRow(target.dataset.path,e);target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
   }
  });
  // Preserve the existing selection logic and async editor loading; the hooks below update preview and numbers.
  const oldRefresh=refreshEditorText;
  refreshEditorText=function(path,value){oldRefresh(path,value);schedulePreview()};
  const oldSelect=selectFile;
- selectFile=function(path,afterReady){oldSelect(path,afterReady);schedulePreview()};
+ selectFile=function(path,afterReady,preserveSelection=false){oldSelect(path,afterReady,preserveSelection);schedulePreview()};
  code.addEventListener('input',()=>schedulePreview());
  const previewVisibility=new MutationObserver(()=>schedulePreview());
  previewVisibility.observe(code,{attributes:true,attributeFilter:['class']});

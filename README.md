@@ -27,7 +27,7 @@ EPUB Studio is designed for readers who manage or edit EPUB collections—especi
 - Edit XHTML, HTML, XML, NCX, OPF, CSS and other text files in a syntax-highlighted source editor with line numbers, visual wrapping and adjustable font size.
 - View a live, read-only chapter preview beside the source.
 - Jump directly to a chapter by number, navigate between chapters, and undo or redo edits.
-- Add multiple chapter files, rename or delete files, and preserve existing binary assets.
+- Add multiple chapter files, select multiple files with Ctrl/Cmd-click or Shift-click, delete them together with confirmation and undo, rename individual files, and preserve existing binary assets.
 - Switch among Ocean Blue, Dark and Light themes.
 
 ### Book tools
@@ -71,6 +71,10 @@ The Windows executables are unsigned, and the macOS application is ad-hoc signed
 | --- | --- |
 | Ctrl/Cmd + F | Open Find / Replace |
 | Enter / Shift + Enter (in Find field) | Next / previous match |
+| Ctrl/Cmd + Click | Toggle individual files in the file list |
+| Shift + Click / Shift + Up or Down | Select a file range |
+| Ctrl/Cmd + A (file list) | Select files in expanded, filtered groups |
+| Delete (Windows) / Cmd + Backspace (macOS) | Delete selected files, with confirmation |
 | Ctrl/Cmd + S | Export edited EPUB |
 | Ctrl/Cmd + Z | Undo |
 | Ctrl/Cmd + Y or Ctrl/Cmd + Shift + Z | Redo |
@@ -89,7 +93,7 @@ Build instructions: [Windows](windows/README.md) · [macOS](macOS/README.md)
 
 ### Publishing a release
 
-Update the root [`VERSION`](VERSION) file to the next unused version (for example, `1.0.16`) and push it to `main`. The **Build and release EPUB Studio** workflow builds both platforms from the same commit, stamps their version metadata from `VERSION`, and publishes one GitHub release with the macOS ZIP and both Windows executables only after both build jobs succeed. If a build fails, use GitHub Actions to rerun failed jobs. Existing release tags are never overwritten.
+Update the root [`VERSION`](VERSION) file to the next unused version (for example, `1.0.17`) and push it to `main`. The **Build and release EPUB Studio** workflow builds both platforms from the same commit, stamps their version metadata from `VERSION`, and publishes one GitHub release with the macOS ZIP and both Windows executables only after both build jobs succeed. If a build fails, use GitHub Actions to rerun failed jobs. Existing release tags are never overwritten.
 
 ## Feedback
 

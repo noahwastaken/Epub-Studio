@@ -26,7 +26,19 @@ function installMenu() {
       { label: 'Save EPUB As…', accelerator: 'Ctrl+S', click: click('saveBtn') },
       { type: 'separator' }, { role: 'quit' }
     ] },
-    { label: 'Edit', submenu: [{ role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
+    { label: 'Edit', submenu: [{ role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { label: 'Select All', accelerator: 'Ctrl+A', click: async () => {
+      if (!win || win.isDestroyed()) return;
+      try {
+        const handled = await win.webContents.executeJavaScript(`(() => {
+          const pane = document.getElementById('fileList');
+          const focused = document.activeElement;
+          if (!pane || !focused || !pane.contains(focused)) return false;
+          focused.dispatchEvent(new KeyboardEvent('keydown', {key:'a', ctrlKey:true, bubbles:true, cancelable:true}));
+          return true;
+        })()`, true);
+        if (!handled && !win.isDestroyed()) win.webContents.selectAll();
+      } catch (error) { console.error(error); }
+    } }] },
     { label: 'View', submenu: [
       { label: 'Book Tools', click: click('toolsToggle') },
       { label: 'Toggle Preview', click: click('previewToggle') },
@@ -101,6 +113,24 @@ async function smokeTest(downloaded) {
     confirm.click();
     await until(()=>!state.busy);
     if(state.files.has('OEBPS/Text/0002_Chapter2.xhtml')||!state.files.has('OEBPS/Text/0002_Renamed.xhtml')) throw new Error('Rename dialog failed');
+    // Verify file-list multi-selection, cancel, deletion, and one-step undo.
+    const firstPath = 'OEBPS/Text/0002_Renamed.xhtml', secondPath = 'OEBPS/Text/0003_Chapter3.xhtml';
+    const fileRow = path => Array.from(document.querySelectorAll('#fileList .file')).find(row => row.dataset.path === path);
+    fileRow(firstPath).click();
+    fileRow(secondPath).dispatchEvent(new MouseEvent('click', {ctrlKey:true, bubbles:true, cancelable:true}));
+    if (state.selectedFiles.size !== 2 || !state.selectedFiles.has(firstPath) || !state.selectedFiles.has(secondPath)) throw new Error('Multi-file selection failed');
+    document.getElementById('deleteBtn').click();
+    await until(()=>document.getElementById('deleteFilesDialog').open);
+    document.getElementById('cancelDeleteFiles').click();
+    await until(()=>!state.busy);
+    if (!state.files.has(firstPath) || !state.files.has(secondPath)) throw new Error('Cancel deleted files');
+    document.getElementById('deleteBtn').click();
+    await until(()=>document.getElementById('deleteFilesDialog').open);
+    document.getElementById('confirmDeleteFiles').click();
+    await until(()=>!state.busy);
+    if (state.files.has(firstPath) || state.files.has(secondPath)) throw new Error('Bulk deletion failed');
+    await historyStep('undo');
+    if (!state.files.has(firstPath) || !state.files.has(secondPath)) throw new Error('Bulk undo failed');
     await saveBook();
   })()`, true);
   const exported = await downloaded;
