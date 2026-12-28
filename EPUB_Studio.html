@@ -650,14 +650,14 @@ span.CodeMirror-selectedtext { background: none; }
  <div class="source-search-title"><strong>Find / Replace</strong><span id="replaceFeedback" role="status" aria-live="polite"></span><button class="mini-btn" id="closeSearch" aria-label="Close Find / Replace" title="Close Find / Replace">✕</button></div>
  <div class="source-search-grid">
   <label for="findText">Find</label><input id="findText" type="text" placeholder="Text or regex" autocomplete="off" spellcheck="false">
-  <div class="source-search-actions"><button class="btn" id="findPrev" title="Previous match">↑ Previous</button><button class="btn primary" id="findNext" title="Next match (Enter)">↓ Next</button></div>
+  <div class="source-search-actions"><button class="btn" id="findPrev" title="Previous match (Shift+Enter)">↑ Previous</button><button class="btn primary" id="findNext" title="Find next match (Enter)">↓ Find Next</button></div>
   <label for="replaceText">Replace</label><input id="replaceText" type="text" placeholder="Replacement" autocomplete="off" spellcheck="false">
-  <div class="source-search-actions"><button class="btn" id="findAll">Find matches</button><button class="btn" id="replaceAll">Replace all</button></div>
+  <div class="source-search-actions"><button class="btn" id="findAll" title="List all matching files without navigating">Find matches</button><button class="btn" id="replaceAll">Replace all</button></div>
  </div>
  <div class="source-search-options">
   <label><input type="checkbox" id="isRegex"> Regex</label>
   <label><input type="checkbox" id="caseSensitive"> Case sensitive</label>
-  <label title="Uncheck to search all editable text files in this EPUB"><input type="checkbox" id="replaceCurrentOnly" checked> Current file only</label>
+  <label title="Uncheck to find or replace across all editable text files in this EPUB"><input type="checkbox" id="replaceCurrentOnly" checked> Current file only</label>
   <label title="Search again from the opposite end after reaching the end"><input type="checkbox" id="wrapSearch" checked> Wrap search</label>
   <label title="Text spaces can match real newlines; adjacent tags can span lines"><input type="checkbox" id="searchAcrossLines" checked> Match across line breaks</label>
  </div>
@@ -12879,19 +12879,23 @@ function selectFile(path,afterReady,preserveSelection=false){
  }
  $('emptyState').classList.add('hidden');ed.classList.remove('hidden');
  editorLoading=true;ed.disabled=true;ed.value='Loading…';
- getText(path).then(text=>{
-  if(generation!==selectionGeneration||state.current!==path)return;
+ return getText(path).then(text=>{
+  if(generation!==selectionGeneration||state.current!==path)return false;
   refreshEditorText(path,text);
-  requestAnimationFrame(()=>{
-   if(generation!==selectionGeneration||state.current!==path)return;
-   window.epubStudioCodeEditor?.refresh();
-   ed.setSelectionRange(Math.min(remembered.start,text.length),Math.min(remembered.end,text.length));
-   ed.scrollTop=remembered.top;ed.scrollLeft=remembered.left;
-   editorLoading=false;ed.disabled=state.busy;
-   if(afterReady)afterReady();
-  });
+  return new Promise((resolve,reject)=>requestAnimationFrame(()=>{
+   if(generation!==selectionGeneration||state.current!==path){resolve(false);return}
+   try{
+    window.epubStudioCodeEditor?.refresh();
+    ed.setSelectionRange(Math.min(remembered.start,text.length),Math.min(remembered.end,text.length));
+    ed.scrollTop=remembered.top;ed.scrollLeft=remembered.left;
+    editorLoading=false;ed.disabled=state.busy;
+    if(afterReady)afterReady();
+    resolve(true);
+   }catch(error){reject(error)}
+  }));
  }).catch(error=>{
   if(generation===selectionGeneration){editorLoading=false;ed.value='';ed.disabled=true;toast(error.message,true)}
+  return false;
  });
 }
 // One editor surface; each book owns its own file map, undo stack and UI state.
@@ -13319,33 +13323,45 @@ function setSearchVisible(visible,focus=true){
  requestAnimationFrame(()=>window.epubStudioCodeEditor?.refresh());
  if(!visible&&state.current&&!editorLoading&&!state.busy)window.epubStudioCodeEditor?.focus();
 }
-function selectSourceMatch(path,range,expression){
+async function selectSourceMatch(path,range,expression){
  const book=state;
  setSearchVisible(true,false);
- selectFile(path,()=>{
-  if(state!==book||state.current!==path)return;
-  const cm=window.epubStudioCodeEditor;if(!cm)return;
-  cm.refresh();
-  const from=cm.posFromIndex(range.start),to=cm.posFromIndex(range.end);
-  // A normal editor selection, not a markup or persistent highlight.
-  cm.setSelection(from,to);
-  cm.scrollIntoView({from,to},70);
-  cm.focus();
-  lastSourceMatch={book,path,start:range.start,end:range.end,pattern:expression.source,flags:expression.flags};
-  $('replaceFeedback').textContent='Match selected in '+base(path);
-  revealSelectedFile();
+ // Do not reload a chapter for each successive occurrence. When crossing a
+ // chapter boundary, wait until its source and scroll positions are ready.
+ if(state.current!==path||editorLoading){
+  const ready=await selectFile(path);
+  if(!ready)return false;
+ }
+ if(state!==book||state.current!==path)return false;
+ const cm=window.epubStudioCodeEditor;if(!cm)return false;
+ cm.refresh();
+ const from=cm.posFromIndex(range.start),to=cm.posFromIndex(range.end);
+ cm.setSelection(from,to);
+ cm.scrollIntoView({from,to},70);
+ const match={book,path,start:range.start,end:range.end,pattern:expression.source,flags:expression.flags};
+ lastSourceMatch=match;
+ $('replaceFeedback').textContent='Match selected in '+base(path);
+ revealSelectedFile();
+ // task() restores editability before this frame.
+ requestAnimationFrame(()=>{
+  if(state===book&&state.current===path&&lastSourceMatch===match){
+   cm.refresh();cm.scrollIntoView({from,to},70);cm.focus();
+  }
  });
+ return true;
 }
-async function findSourceMatch(direction){
+async function findSourceMatch(direction,restart=false){
  const expression=makePattern();
  const current=state.current;
  const targets=$('replaceCurrentOnly').checked?(current&&isText(current)?[current]:[]):paths().filter(isText);
  if(!targets.length)throw Error('Select an editable file or uncheck Current file only.');
+ if(restart)clearInlineSearchResults();
+ else $('inlineSearchResults').open=false;
  const cm=window.epubStudioCodeEditor;
  const hasCurrent=targets.includes(current);
  const a=cm&&hasCurrent?cm.indexFromPos(cm.getCursor('from')):0;
  const b=cm&&hasCurrent?cm.indexFromPos(cm.getCursor('to')):0;
- const sameZero=lastSourceMatch?.book===state&&lastSourceMatch.path===current&&lastSourceMatch.pattern===expression.source&&lastSourceMatch.flags===expression.flags&&a===b&&lastSourceMatch.start===a&&lastSourceMatch.end===b;
+ const sameZero=!restart&&lastSourceMatch?.book===state&&lastSourceMatch.path===current&&lastSourceMatch.pattern===expression.source&&lastSourceMatch.flags===expression.flags&&a===b&&lastSourceMatch.start===a&&lastSourceMatch.end===b;
  async function matchIn(path,boundary,skipZero=false){
   const source=await getText(path);let candidate=null;
   for(const m of sourceSearchMatches(source,expression)){
@@ -13359,16 +13375,16 @@ async function findSourceMatch(direction){
  const ordered=direction>0?targets:targets.slice().reverse();
  const index=ordered.indexOf(current);
  if(hasCurrent){
-  const hit=await matchIn(current,direction>0?b:a,sameZero);
-  if(hit){selectSourceMatch(current,hit,expression);return}
+  const hit=await matchIn(current,direction>0?(restart?a:b):a,sameZero);
+  if(hit){await selectSourceMatch(current,hit,expression);return}
  }
  const remaining=index<0?ordered:ordered.slice(index+1);
  const scan=$('wrapSearch').checked&&index>=0?remaining.concat(ordered.slice(0,index+1)):remaining;
  for(const path of scan){
   const hit=await matchIn(path,direction>0?0:Infinity);
-  if(hit){selectSourceMatch(path,hit,expression);return}
+  if(hit){await selectSourceMatch(path,hit,expression);return}
  }
- $('replaceFeedback').textContent='No '+(direction>0?'next':'previous')+' match found.';
+ $('replaceFeedback').textContent='No '+(restart?'':direction>0?'next ':'previous ')+'match found.';
 }
 function showInlineSearchResults(hits,affected,items,expression){
  setSearchVisible(true,false);
@@ -13381,7 +13397,7 @@ function showInlineSearchResults(hits,affected,items,expression){
    const match=sourceSearchMatches(source,expression).next().value;
    if(!match){toast('This file no longer contains the search text. Run Find matches again.');return}
    $('inlineSearchResults').open=false;
-   selectSourceMatch(item.p,match,expression);
+   await selectSourceMatch(item.p,match,expression);
   },'Go to search match');
   list.append(button);
  }
@@ -13389,9 +13405,9 @@ function showInlineSearchResults(hits,affected,items,expression){
 }
 $('toggleSearch').onclick=()=>setSearchVisible($('searchPanel').classList.contains('hidden'));
 $('closeSearch').onclick=()=>setSearchVisible(false);
-$('findNext').onclick=()=>task(()=>findSourceMatch(1),'Find next match');
+$('findNext').onclick=()=>task(()=>findSourceMatch(1,lastSourceMatch===null),'Find next match');
 $('findPrev').onclick=()=>task(()=>findSourceMatch(-1),'Find previous match');
-$('findText').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();task(()=>findSourceMatch(e.shiftKey?-1:1),'Find match')}});
+$('findText').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();task(()=>findSourceMatch(e.shiftKey?-1:1,!e.shiftKey&&lastSourceMatch===null),'Find match')}});
 for(const id of ['findText','isRegex','caseSensitive','replaceCurrentOnly','searchAcrossLines'])$(id).addEventListener('input',()=>{clearInlineSearchResults();$('replaceFeedback').textContent='';});
 
 async function trimParagraphEdgeSpaces(){
@@ -13915,7 +13931,7 @@ setTheme(initialTheme);
  const oldRefresh=refreshEditorText;
  refreshEditorText=function(path,value){oldRefresh(path,value);schedulePreview()};
  const oldSelect=selectFile;
- selectFile=function(path,afterReady,preserveSelection=false){oldSelect(path,afterReady,preserveSelection);schedulePreview()};
+ selectFile=function(path,afterReady,preserveSelection=false){const ready=oldSelect(path,afterReady,preserveSelection);schedulePreview();return ready};
  code.addEventListener('input',()=>schedulePreview());
  const previewVisibility=new MutationObserver(()=>schedulePreview());
  previewVisibility.observe(code,{attributes:true,attributeFilter:['class']});

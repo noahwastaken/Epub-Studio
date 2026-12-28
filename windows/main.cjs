@@ -152,6 +152,36 @@ async function smokeTest(downloaded) {
     if (state.files.has(firstPath) || state.files.has(secondPath)) throw new Error('Bulk deletion failed');
     await historyStep('undo');
     if (!state.files.has(firstPath) || !state.files.has(secondPath)) throw new Error('Bulk undo failed');
+    // Search the source directly: repeated Find Next selects the next occurrence
+    // and crosses chapters, Previous navigates back to the first file.
+    if (!await selectFile('Chapter1.xhtml')) throw new Error('Could not load search fixture chapter');
+    const cm = window.epubStudioCodeEditor;
+    const query = document.getElementById('findText');
+    document.getElementById('replaceCurrentOnly').checked = false;
+    document.getElementById('wrapSearch').checked = false;
+    document.getElementById('caseSensitive').checked = true;
+    query.value = 'Chapter';
+    query.dispatchEvent(new Event('input', {bubbles:true}));
+    cm.setCursor({line:0,ch:0});
+    document.getElementById('findNext').click();
+    await until(()=>!state.busy);
+    if (state.current !== 'Chapter1.xhtml' || cm.getSelection() !== 'Chapter') throw new Error('Find Next did not select first source match');
+    const firstIndex = cm.indexFromPos(cm.getCursor('from'));
+    document.getElementById('findNext').click();
+    await until(()=>!state.busy);
+    if (state.current !== 'Chapter1.xhtml' || cm.getSelection() !== 'Chapter' || cm.indexFromPos(cm.getCursor('from')) <= firstIndex) throw new Error('Find Next did not advance within source');
+    query.value = 'text';
+    query.dispatchEvent(new Event('input', {bubbles:true}));
+    cm.setCursor({line:0,ch:0});
+    document.getElementById('findNext').click();
+    await until(()=>!state.busy);
+    if (state.current !== 'Chapter1.xhtml' || cm.getSelection() !== 'text') throw new Error('First search hit not selected');
+    document.getElementById('findNext').click();
+    await until(()=>!state.busy);
+    if (state.current !== firstPath || cm.getSelection() !== 'text') throw new Error('Find Next did not cross chapter boundary');
+    document.getElementById('findPrev').click();
+    await until(()=>!state.busy);
+    if (state.current !== 'Chapter1.xhtml' || cm.getSelection() !== 'text') throw new Error('Previous did not return to earlier chapter');
     await saveBook();
     return {ok:true};
     } catch (error) { return {error:String(error.stack || error)}; }

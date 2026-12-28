@@ -34,7 +34,7 @@ EPUB Studio is designed for readers who manage or edit EPUB collections—especi
 - **Restore chapter titles:** synchronize `<title>` and `<h1>` with matching `toc.ncx` labels.
 - **Clean promotional text:** remove NovelPing promotions while retaining surrounding narrative text.
 - **Renumber filenames:** change chapter filename prefixes in order and update links throughout the EPUB.
-- **Docked find and replace:** search below the editor, navigate to the actual selected source text across chapters, display clickable chapter matches, or replace all matches. Supports regular expressions, case sensitivity, search wrapping and matching across line breaks.
+- **Docked find and replace:** search below the editor. Use **Find Next** and **Previous** to select actual source matches and automatically navigate across chapters (uncheck Current file only). Optionally list matching files or replace all matches. Supports regular expressions, case sensitivity, search wrapping and matching across line breaks.
 - **Clean paragraph whitespace:** trim extra spaces immediately inside paragraph tags.
 - **Add missing chapters:** preview and insert missing entries into the NCX table of contents and update the OPF manifest and spine.
 - **Format NCX:** normalize indentation and line breaks in navigation entries.
@@ -71,7 +71,7 @@ The Windows executables are unsigned, and the macOS application is ad-hoc signed
 | --- | --- |
 | Ctrl/Cmd + C / V / X | Copy / paste / cut text |
 | Ctrl/Cmd + F | Open Find / Replace |
-| Enter / Shift + Enter (in Find field) | Next / previous match |
+| Enter / Shift + Enter (in Find field) | Find Next / Previous match |
 | Ctrl/Cmd + Click | Toggle individual files in the file list |
 | Shift + Click / Shift + Up or Down | Select a file range |
 | Ctrl/Cmd + A (file list) | Select files in expanded, filtered groups |
