@@ -139,6 +139,15 @@ jobs:
       - name: Install build dependencies
         working-directory: windows
         run: npm install --no-audit --no-fund
+      - name: Smoke-test editor before packaging
+        working-directory: windows
+        run: |
+          $env:EPUB_SMOKE_LOG = Join-Path $env:RUNNER_TEMP 'epub-smoke-early.log'
+          $exe = Resolve-Path 'node_modules/electron/dist/electron.exe'
+          $p = Start-Process -FilePath $exe.Path -ArgumentList '.', '--smoke-test' -PassThru
+          if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id -Force; throw 'Smoke test timed out' }
+          if (Test-Path $env:EPUB_SMOKE_LOG) { Get-Content $env:EPUB_SMOKE_LOG }
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed ($($p.ExitCode))" }
       - name: Build 64-bit installer and portable executable
         working-directory: windows
         env:
@@ -150,9 +159,11 @@ jobs:
       - name: Smoke-test packaged EPUB import, edit and export
         working-directory: windows
         run: |
+          $env:EPUB_SMOKE_LOG = Join-Path $env:RUNNER_TEMP 'epub-smoke-packaged.log'
           $exe = Resolve-Path 'dist/win-unpacked/EPUB Studio.exe'
           $p = Start-Process -FilePath $exe.Path -ArgumentList '--smoke-test' -PassThru
           if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id -Force; throw 'Smoke test timed out' }
+          if (Test-Path $env:EPUB_SMOKE_LOG) { Get-Content $env:EPUB_SMOKE_LOG }
           if ($p.ExitCode -ne 0) { throw "Smoke test failed ($($p.ExitCode))" }
           foreach ($file in @('EPUB-Studio-Windows-x64-Setup.exe', 'EPUB-Studio-Windows-x64-Portable.exe')) {
             if ((Get-Item "dist/$file").Length -lt 1MB) { throw "Invalid executable: $file" }
