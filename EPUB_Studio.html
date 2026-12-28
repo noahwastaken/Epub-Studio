@@ -670,14 +670,15 @@ span.CodeMirror-selectedtext { background: none; }
 <details class="tool"><summary>Trim spaces next to &lt;p&gt; and &lt;/p&gt;</summary><div class="inside"><button class="btn" type="button" id="trimParagraphSpaces" style="width:100%;margin-top:10px">Trim spaces next to &lt;p&gt; and &lt;/p&gt;</button><p class="replace-help">Removes whitespace immediately after opening &lt;p&gt; and before closing &lt;/p&gt;. Uses the Current file only setting in Find / Replace.</p></div></details>
 <details class="tool"><summary>Add missing chapters to toc.ncx</summary><div class="inside"><p>After using <strong>Add files</strong>, automatically find chapter XHTML files not yet in the table of contents. Add numbered <code>&lt;navPoint&gt;</code> entries in chapter order, using each chapter’s <code>&lt;h1&gt;</code> (or <code>&lt;title&gt;</code>) and actual filename. Continue from the highest existing playOrder and update the OPF manifest and spine too.</p><button class="btn" id="previewMissingToc">Preview missing chapters</button><button class="btn" id="appendMissingToc">Add chapters to TOC + OPF</button><p class="muted" style="font-size:11px;margin-top:8px">Existing TOC entries are left alone. New entries use the standard multiline formatting.</p></div></details>
 <details class="tool"><summary>Format toc.ncx</summary><div class="inside"><p>Put every <code>&lt;navPoint&gt;</code>, <code>&lt;navLabel&gt;</code>, <code>&lt;text&gt;</code>, and <code>&lt;content&gt;</code> on properly indented lines.</p><button class="btn" id="formatToc">Format NCX entries</button></div></details>
-<details class="tool"><summary>Check EPUB structure</summary><div class="inside"><p>Check XML files, package manifest references, NCX links, and required EPUB entries.</p><button class="btn" id="validate">Run checks</button></div></details>
+<details class="tool"><summary>Check EPUB structure</summary><div class="inside"><p>Check XML files, package manifest references, NCX links, and required EPUB entries.</p><button class="btn" id="validate">Run checks</button><button class="btn" id="fixStructure">Fix structure</button><p class="muted" style="font-size:11px;margin-top:8px">Remove broken package and NCX references to missing files. Review the changes first; chapter text is never deleted.</p></div></details>
 <div class="label" style="margin-top:17px">Activity</div><div class="log" id="log" aria-live="polite">Open a book to begin.</div><div class="muted" style="font-size:11px;margin-top:14px">EPUB data is processed locally. No accounts, installs or server uploads.</div></aside></div></div>
 <input type="file" id="fileInput" multiple accept=".epub,application/epub+zip" class="hidden"><input type="file" id="addInput" multiple class="hidden" aria-label="Select multiple files to add to EPUB">
-<dialog id="modal"><h2 id="modalTitle">Find results</h2><p id="modalInfo"></p><div class="results" id="modalResults"></div><div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="btn" id="modalClose">Close</button></div></dialog>
+<dialog id="modal"><h2 id="modalTitle">Find results</h2><p id="modalInfo"></p><div class="results" id="modalResults"></div><div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="btn hidden" id="modalFixStructure" style="margin-right:9px">Fix structure</button><button class="btn" id="modalClose">Close</button></div></dialog>
+<dialog id="structureRepairDialog" aria-labelledby="structureRepairTitle"><h2 id="structureRepairTitle">Fix EPUB structure?</h2><p>These references point to files that are missing from the EPUB.</p><div id="structureRepairSummary" style="white-space:pre-wrap;line-height:1.7;margin:12px 0"></div><p>Only structural metadata will be changed. Missing chapter files cannot be recovered by this tool. You can undo the repair in one step.</p><div style="display:flex;justify-content:flex-end;gap:9px;margin-top:18px"><button class="btn ghost" id="cancelStructureRepair">Cancel</button><button class="btn" id="confirmStructureRepair">Fix structure</button></div></dialog>
 <dialog id="deleteFilesDialog" aria-labelledby="deleteFilesTitle">
  <h2 id="deleteFilesTitle">Delete selected files?</h2><p id="deleteFilesMessage"></p>
  <div id="deleteFilesList"></div>
- <p>Files will be removed from this EPUB. References in the TOC, OPF and other files are not automatically deleted. You can undo the deletion before exporting.</p>
+ <p>Files will be removed from this EPUB. References in the TOC and OPF remain until you run Tools → Check EPUB structure → Fix structure. You can undo the deletion before exporting.</p>
  <div style="display:flex;justify-content:flex-end;gap:9px;margin-top:18px">
   <button type="button" class="btn ghost" id="cancelDeleteFiles">Cancel</button>
   <button type="button" class="btn danger" id="confirmDeleteFiles">Delete</button>
@@ -13215,7 +13216,7 @@ async function editDelete(){
  }
  clearInlineSearchResults();renderList();
  log('Deleted '+files.length+' file(s)'+(files.length===1?': '+files[0]:''));
- toast('Deleted '+files.length+' file'+(files.length===1?'':'s')+'. Run structure checks before saving.');
+ toast('Deleted '+files.length+' file'+(files.length===1?'':'s')+'. Run Fix structure before saving.');
 }
 function replaceSearchEscapes(text){return text.replace(/\\n/g,'\n').replace(/\\r/g,'\r').replace(/\\t/g,'\t')}
 function makePattern(){
@@ -13412,8 +13413,189 @@ async function trimParagraphEdgeSpaces(){
  const msg=edges?`Removed ${edges.toLocaleString()} paragraph-edge whitespace run${edges===1?'':'s'} in ${files} file${files===1?'':'s'}.`:'No extra whitespace was found immediately inside paragraph tags.';
  $('replaceFeedback').textContent=msg;log(msg);toast(msg,!edges);
 }
-function showResults(info,items){$('modalTitle').textContent='Search results';$('modalInfo').textContent=info;$('modalResults').textContent='';for(const x of items){const b=document.createElement('button');b.className='result';b.textContent=`${x.count}×  ${x.p}`;b.onclick=()=>{$('modal').close();selectFile(x.p)};$('modalResults').append(b)}$('modal').showModal()}
-async function validate(){const issues=[],files=state.files;const opf=opfPath();if(!files.has('mimetype'))issues.push('Missing mimetype at ZIP root.');if(!files.has('META-INF/container.xml'))issues.push('Missing META-INF/container.xml.');if(opf){let doc;try{doc=parseXML(await getText(opf))}catch(e){issues.push('Invalid OPF XML: '+e.message)}if(doc){let ids=new Set();for(const el of descendants(doc,'item')){if(el.getAttribute('id'))ids.add(el.getAttribute('id'));const href=el.getAttribute('href');if(href&&!files.has(resolve(opf,href)))issues.push('Missing manifest file: '+href)}for(const el of descendants(doc,'itemref')){if(!ids.has(el.getAttribute('idref')))issues.push('Broken spine idref: '+el.getAttribute('idref'))}}}else issues.push('No OPF package file found.');const n=ncxPath();if(n){try{const {entries}=await getNcxEntries();for(const e of entries)if(!files.has(e.full))issues.push('Broken TOC link: '+e.href)}catch(e){issues.push('Invalid NCX: '+e.message)}}for(const p of paths()){if(!/\.(xhtml|ncx|opf)$/i.test(p))continue;try{parseXML(await getText(p))}catch(e){if(issues.length<60)issues.push(`${p}: ${e.message}`)}}const info=issues.length?`Found ${issues.length} potential issue(s):`:'No broken XML, TOC, spine or manifest references detected.';log(info);if(issues.length)showResults(info,issues.map(e=>({p:e,count:'!'})));else toast('Structural checks passed.');return !issues.length}
+function showResults(info,items){$('modalFixStructure').classList.add('hidden');$('modalTitle').textContent='Search results';$('modalInfo').textContent=info;$('modalResults').textContent='';for(const x of items){const b=document.createElement('button');b.className='result';b.textContent=`${x.count}×  ${x.p}`;b.onclick=()=>{$('modal').close();selectFile(x.p)};$('modalResults').append(b)}$('modal').showModal()}
+// Inspect/repair only package and navigation metadata; never delete book files.
+function structureTarget(parent,href){
+ if(!href||/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href.trim()))return null;
+ try{return resolve(parent,href.split('?')[0].split('#')[0]||base(parent))}catch{return null}
+}
+function structureChildren(node,tag){return Array.from(node?.children||[]).filter(el=>el.localName===tag)}
+function structureRemove(node){
+ const prev=node.previousSibling;
+ if(prev?.nodeType===3&&/^\s+$/.test(prev.nodeValue)&&prev.nodeValue.includes('\n'))prev.remove();
+ node.remove();
+}
+function structureSerialize(doc,source){
+ let xml=new XMLSerializer().serializeToString(doc);
+ const declaration=source.match(/^\s*<\?xml\s[^?]*\?>/i)?.[0];
+ if(declaration&&!/^\s*<\?xml\s/i.test(xml))xml=declaration+'\n'+xml;
+ parseXML(xml);return xml;
+}
+async function inspectStructure(repair=false,scanXML=true){
+ const files=state.files,issues=[],edits=new Map(),counts={manifest:0,spine:0,toc:0,guide:0,metadata:0,mimetype:0};
+ const add=(message)=>issues.push(message);
+ const missing=(parent,href)=>{const target=structureTarget(parent,href);return target!==null&&!files.has(target)};
+ const visited=new Set();
+ async function readXML(path,label){
+  visited.add(path);
+  try{const source=await getText(path);return {source,doc:parseXML(source)}}catch(e){add('Invalid '+label+': '+e.message);return null}
+ }
+ // The container chooses the actual OPF. Do not guess if the container exists but is ambiguous.
+ let opath=null;
+ if(!files.has('META-INF/container.xml'))add('Missing META-INF/container.xml.');
+ else{
+  const c=await readXML('META-INF/container.xml','container XML');
+  if(c){
+   const roots=descendants(c.doc,'rootfile').map(el=>el.getAttribute('full-path')).filter(Boolean);
+   if(roots.length===1){
+    opath=structureTarget('container-root',roots[0]);
+    if(!opath||!files.has(opath)){add('Missing package listed in container: '+roots[0]);opath=null}
+   }else add('Container does not identify a single package; manual review required.');
+  }
+ }
+ if(!files.has('mimetype')||(await getText('mimetype'))!=='application/epub+zip'){
+  add('Missing or incorrect mimetype at ZIP root.');
+  if(repair){edits.set('mimetype','application/epub+zip');counts.mimetype++}
+ }
+ if(!opath&&!files.has('META-INF/container.xml')){
+  const packages=paths().filter(p=>/\.opf$/i.test(p));
+  if(packages.length===1){opath=packages[0];if(repair){const href=escapeXML(opath);edits.set('META-INF/container.xml','<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="'+href+'" media-type="application/oebps-package+xml"/></rootfiles></container>')}}
+ }
+ if(!opath)add('No unambiguous OPF package file found.');
+ let npaths=new Set(),navPaths=new Set();
+ if(opath){
+  const parsed=await readXML(opath,'OPF XML');
+  if(parsed){
+   const {source,doc}=parsed;
+   const manifest=first(doc,'manifest'),spine=first(doc,'spine');
+   if(!manifest||!spine)add('OPF manifest or spine missing; manual repair required.');
+   else{
+    const items=structureChildren(manifest,'item'),refs=structureChildren(spine,'itemref');
+    const ids=new Set(),duplicate=new Set(),removed=new Set(),dead=[];
+    for(const item of items){
+     const id=item.getAttribute('id'),href=item.getAttribute('href'),type=item.getAttribute('media-type'),properties=(item.getAttribute('properties')||'').split(/\s+/);
+     if(id){if(ids.has(id))duplicate.add(id);ids.add(id)}
+     else add('Manifest item without an ID: '+(href||'(no href)'));
+     if(!href){add('Manifest item without an href: '+(id||'(no ID)'));continue}
+     const target=structureTarget(opath,href);
+     const ncx=type==='application/x-dtbncx+xml'||id===spine.getAttribute('toc');
+     const nav=properties.includes('nav');
+     if(ncx&&target&&files.has(target))npaths.add(target);
+     if(nav&&target&&files.has(target))navPaths.add(target);
+     if(missing(opath,href)){
+      add('Missing manifest file: '+href);
+      // Never remove required navigation resources, or entries with ambiguous IDs.
+      if(id&&!ncx&&!nav){dead.push(item);removed.add(id)}
+     }
+    }
+    for(const id of duplicate)add('Duplicate manifest ID: '+id);
+    const broken=refs.filter(ref=>!ids.has(ref.getAttribute('idref')));
+    const dangling=refs.filter(ref=>removed.has(ref.getAttribute('idref')));
+    for(const ref of broken)add('Broken spine idref: '+ref.getAttribute('idref'));
+    if(!refs.length)add('OPF spine is empty.');
+    const guide=descendants(doc,'reference').filter(el=>missing(opath,el.getAttribute('href')));
+    for(const el of guide)add('Broken guide link: '+el.getAttribute('href'));
+    if(repair&&!duplicate.size){
+     // Refuse to strip the entire reading order: missing text must be restored manually.
+     const badRefs=new Set([...broken,...dangling]);
+     if(refs.length>badRefs.size){
+      for(const item of dead){structureRemove(item);counts.manifest++}
+      for(const ref of badRefs){structureRemove(ref);counts.spine++}
+      for(const el of guide){structureRemove(el);counts.guide++}
+      const metadata=first(doc,'metadata');
+      for(const el of structureChildren(metadata,'source')){
+       const id=el.getAttribute('id')||'';
+       if(el.namespaceURI==='http://purl.org/dc/elements/1.1/'&&id.startsWith('id.')&&removed.has(id.slice(3))){structureRemove(el);counts.metadata++}
+      }
+      for(const el of structureChildren(metadata,'meta')){
+       if(el.getAttribute('name')==='cover'&&removed.has(el.getAttribute('content'))){structureRemove(el);counts.metadata++}
+      }
+      if(counts.manifest||counts.spine||counts.guide||counts.metadata)edits.set(opath,structureSerialize(doc,source));
+     }
+    }
+   }
+  }
+ }
+ if(!npaths.size){const fallback=ncxPath();if(fallback)npaths.add(fallback)}
+ for(const path of npaths){
+  const parsed=await readXML(path,'NCX XML');if(!parsed)continue;
+  const {source,doc}=parsed;
+  const navMap=first(doc,'navMap');
+  if(!navMap){add('NCX navMap missing: '+path);continue}
+  const points=descendants(navMap,'navPoint');
+  const bad=points.filter(p=>{const c=structureChildren(p,'content')[0];return c&&missing(path,c.getAttribute('src'))});
+  for(const p of bad)add('Broken TOC link: '+structureChildren(p,'content')[0].getAttribute('src'));
+  if(repair&&bad.length&&bad.length<points.length){
+   // Move surviving nested entries up before removing their missing parent.
+   for(const p of bad.slice().reverse()){
+    for(const child of structureChildren(p,'navPoint'))p.parentNode.insertBefore(child,p);
+    structureRemove(p);counts.toc++;
+   }
+   // Do not change existing playOrder relationships with pageList/navList targets.
+   if(!descendants(doc,'pageTarget').length&&!descendants(doc,'navTarget').length)
+    descendants(navMap,'navPoint').forEach((p,i)=>p.setAttribute('playOrder',String(i+1)));
+   const depth=descendants(navMap,'navPoint').reduce((max,p)=>{
+    let d=1;for(let parent=p.parentElement;parent&&parent!==navMap;parent=parent.parentElement)if(parent.localName==='navPoint')d++;
+    return Math.max(max,d);
+   },1);
+   const depthMeta=descendants(doc,'meta').find(el=>el.getAttribute('name')==='dtb:depth');
+   if(depthMeta)depthMeta.setAttribute('content',String(depth));
+   edits.set(path,structureSerialize(doc,source));
+  }
+ }
+ // EPUB 3 navigation documents may contain nested headings, landmarks and page lists.
+ // Report broken anchors but do not rewrite their XHTML automatically.
+ for(const path of navPaths){
+  const parsed=await readXML(path,'EPUB 3 navigation XML');if(!parsed)continue;
+  for(const a of descendants(parsed.doc,'a'))if(missing(path,a.getAttribute('href')))add('Broken EPUB 3 navigation link (manual fix): '+a.getAttribute('href'));
+ }
+ if(scanXML){
+  for(const p of paths()){
+   if(visited.has(p)||!/\.(?:xhtml|html|ncx|opf|xml)$/i.test(p))continue;
+   try{parseXML(await getText(p))}catch(e){add(p+': '+e.message)}
+  }
+ }
+ return {issues,edits,counts};
+}
+function showStructureResults(issues){
+ const info=issues.length?'Found '+issues.length.toLocaleString()+' potential issue(s):':'No broken XML, TOC, spine or manifest references detected.';
+ log(info);
+ if(issues.length){
+  showResults(info,issues.map(p=>({p,count:'!'})));
+  $('modalTitle').textContent='EPUB structure results';
+  $('modalFixStructure').classList.remove('hidden');
+ }else toast('Structural checks passed.');
+}
+async function validate(){const plan=await inspectStructure();showStructureResults(plan.issues);return !plan.issues.length}
+function confirmStructureRepair(plan){
+ const c=plan.counts,lines=[];
+ for(const [key,label] of [['manifest','Missing manifest entries'],['spine','Broken reading-order entries'],['toc','Broken NCX links'],['guide','Broken guide links'],['metadata','Obsolete metadata entries'],['mimetype','Mimetype entry']])if(c[key])lines.push(label+': '+c[key].toLocaleString());
+ if(plan.edits.has('META-INF/container.xml'))lines.push('Missing container.xml: recreate for the only OPF');
+ $('structureRepairSummary').textContent=lines.join('\n');
+ const dlg=$('structureRepairDialog');dlg.returnValue='';
+ return new Promise(resolve=>{
+  $('cancelStructureRepair').onclick=()=>dlg.close('cancel');
+  $('confirmStructureRepair').onclick=()=>dlg.close('repair');
+  dlg.addEventListener('close',()=>resolve(dlg.returnValue==='repair'),{once:true});
+  dlg.showModal();$('cancelStructureRepair').focus();
+ });
+}
+async function fixStructure(){
+ const plan=await inspectStructure(true,false);
+ if(!plan.edits.size){
+  const result=await inspectStructure();if(result.issues.length)showStructureResults(result.issues);
+  else toast('No structural repairs needed.');
+  return;
+ }
+ if(!await confirmStructureRepair(plan))return;
+ for(const [p,value] of plan.edits)setText(p,value);
+ if(plan.edits.has(state.current))selectFile(state.current);
+ const result=await inspectStructure();
+ const c=plan.counts;
+ log('Fixed structure: '+c.manifest+' manifest, '+c.spine+' spine, '+c.toc+' NCX and '+c.guide+' guide references. '+result.issues.length+' remaining issue(s).');
+ if(result.issues.length)showStructureResults(result.issues);
+ else toast('Structure repaired. All structural checks passed. Save EPUB to export.');
+}
 async function saveBook(){if(!state.loaded)return;busy(true,'Preparing EPUB for download…');$('progress').style.transform='scaleX(.05)';try{const zip=new JSZip();zip.file('mimetype','application/epub+zip',{compression:'STORE'});const ps=paths().filter(p=>p!=='mimetype');let i=0;for(const p of ps){const f=state.files.get(p);const bytes=f.type==='text'?encode.encode(f.value):f.type==='binary'?f.value:await f.value.async('uint8array');zip.file(p,bytes,{binary:true,date:new Date('2020-01-01T00:00:00Z')});i++;if(i%100===0){$('progress').style.transform=`scaleX(${.05+.52*i/ps.length})`;await new Promise(r=>setTimeout(r,0))}}const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/epub+zip'},metadata=>{$('progress').style.transform=`scaleX(${.57+.43*metadata.percent/100})`});const name=state.name.replace(/\.epub$/i,'')+'_edited.epub';const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);log(`Exported ${name} (${(blob.size/1024/1024).toFixed(2)} MB)`);if(activeBook)activeBook.exported=new Map(state.files);refreshBookTabs();toast(`Saved ${name}`)}catch(e){toast('Export failed: '+e.message,true);log('Export failed: '+e.message)}finally{$('progress').style.transform='scaleX(0)';busy(false)}}
 async function task(fn,label){
  if(state.busy)return;
@@ -13436,7 +13618,7 @@ $('editor').addEventListener('input',()=>{if(state.current&&!state.busy&&!editor
 $('undoBtn').onclick=()=>historyStep('undo');$('redoBtn').onclick=()=>historyStep('redo');
 $('openBtn').onclick=$('emptyOpen').onclick=()=>$('fileInput').click();$('bookTabAdd').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{const files=Array.from(e.target.files||[]);e.target.value='';openBooks(files)};$('saveBtn').onclick=()=>task(saveBook);
 $('renameBtn').onclick=()=>task(editRename);$('deleteBtn').onclick=()=>task(editDelete);
-$('restoreTitles').onclick=()=>task(restoreTitles);$('cleanPromo').onclick=()=>task(cleanPromotions);$('renumber').onclick=()=>task(renumber);$('findAll').onclick=()=>task(()=>findAll(false),'Find matches');$('replaceAll').onclick=()=>task(()=>findAll(true),'Find and Replace');$('trimParagraphSpaces').onclick=()=>task(trimParagraphEdgeSpaces);$('previewMissingToc').onclick=()=>task(previewMissingToc);$('appendMissingToc').onclick=()=>task(appendMissingToc);$('formatToc').onclick=()=>task(formatToc);$('validate').onclick=()=>task(validate);
+$('restoreTitles').onclick=()=>task(restoreTitles);$('cleanPromo').onclick=()=>task(cleanPromotions);$('renumber').onclick=()=>task(renumber);$('findAll').onclick=()=>task(()=>findAll(false),'Find matches');$('replaceAll').onclick=()=>task(()=>findAll(true),'Find and Replace');$('trimParagraphSpaces').onclick=()=>task(trimParagraphEdgeSpaces);$('previewMissingToc').onclick=()=>task(previewMissingToc);$('appendMissingToc').onclick=()=>task(appendMissingToc);$('formatToc').onclick=()=>task(formatToc);$('validate').onclick=()=>task(validate);$('fixStructure').onclick=()=>task(fixStructure,'Fix EPUB structure');$('modalFixStructure').onclick=()=>{$('modal').close();task(fixStructure,'Fix EPUB structure')};
 $('modalClose').onclick=()=>$('modal').close();$('newBtn').onclick=()=>{if(!state.loaded){toast('Open an EPUB before adding files.',true);return}$('addInput').click()};
 $('addInput').onchange=async e=>{
   const selected=Array.from(e.target.files||[]);e.target.value='';if(!selected.length)return;

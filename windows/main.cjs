@@ -59,6 +59,9 @@ async function smokeTest(downloaded) {
     const zip = new JSZip();
     zip.file('mimetype', 'application/epub+zip', {compression:'STORE'});
     zip.file('Chapter1.xhtml', '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1</title></head><body><h1>Chapter 1</h1><p>Original text</p></body></html>');
+    zip.file('META-INF/container.xml', '<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0"><rootfiles><rootfile full-path="book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
+    zip.file('book.opf', '<package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata/><manifest><item id="one" href="Chapter1.xhtml" media-type="application/xhtml+xml"/><item id="missing" href="Missing.xhtml" media-type="application/xhtml+xml"/><item id="toc" href="toc.ncx" media-type="application/x-dtbncx+xml"/></manifest><spine toc="toc"><itemref idref="missing"/><itemref idref="one"/></spine></package>');
+    zip.file('toc.ncx', '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/"><navMap><navPoint id="missing" playOrder="1"><navLabel><text>Missing</text></navLabel><content src="Missing.xhtml"/></navPoint><navPoint id="one" playOrder="2"><navLabel><text>Chapter 1</text></navLabel><content src="Chapter1.xhtml"/></navPoint></navMap></ncx>');
     const bytes = await zip.generateAsync({type:'uint8array'});
     await openBook(new File([bytes], 'smoke.epub', {type:'application/epub+zip'}));
     if (!state.loaded || !state.files.has('Chapter1.xhtml')) throw new Error('Import failed');
@@ -68,6 +71,24 @@ async function smokeTest(downloaded) {
       for (let i=0;i<240;i++) { if (predicate()) return; await new Promise(r=>setTimeout(r,50)); }
       throw new Error('Dialog operation timed out');
     };
+    // Repair the intentionally dangling package and NCX references through the UI.
+    const initialIssues = (await inspectStructure()).issues.length;
+    if (initialIssues !== 2) throw new Error('Unexpected structure fixture issue count: '+initialIssues);
+    document.getElementById('fixStructure').click();
+    await until(()=>document.getElementById('structureRepairDialog').open);
+    document.getElementById('cancelStructureRepair').click();
+    await until(()=>!state.busy);
+    if ((await inspectStructure()).issues.length !== 2) throw new Error('Canceled structure repair changed files');
+    document.getElementById('fixStructure').click();
+    await until(()=>document.getElementById('structureRepairDialog').open);
+    document.getElementById('confirmStructureRepair').click();
+    await until(()=>!state.busy);
+    if ((await inspectStructure()).issues.length !== 0) throw new Error('Structure repair did not clear dangling references');
+    if ((await getText('book.opf')).includes('Missing.xhtml') || (await getText('toc.ncx')).includes('Missing.xhtml')) throw new Error('Broken reference remained');
+    await historyStep('undo');
+    if ((await inspectStructure()).issues.length !== 2) throw new Error('Structure repair undo failed');
+    await historyStep('redo');
+    if ((await inspectStructure()).issues.length !== 0) throw new Error('Structure repair redo failed');
     const showImport = (files) => {
       const input = document.getElementById('addInput');
       const dt = new DataTransfer();
@@ -139,6 +160,7 @@ async function smokeTest(downloaded) {
     const zip = await JSZip.loadAsync(${JSON.stringify(encoded)}, {base64:true});
     if ((await zip.file('mimetype').async('string')) !== 'application/epub+zip') throw new Error('Invalid EPUB MIME type');
     if (!(await zip.file('Chapter1.xhtml').async('string')).includes('Edited text')) throw new Error('Edited text not exported');
+    if ((await zip.file('book.opf').async('string')).includes('Missing.xhtml') || (await zip.file('toc.ncx').async('string')).includes('Missing.xhtml')) throw new Error('Structural repair not exported');
     if (!(await zip.file('OEBPS/Text/0002_Renamed.xhtml').async('string')).includes('Imported text')) throw new Error('Renamed import not exported');
     if (!(await zip.file('OEBPS/Text/0003_Chapter3.xhtml').async('string')).includes('Another chapter')) throw new Error('Second import not exported');
   })()`);

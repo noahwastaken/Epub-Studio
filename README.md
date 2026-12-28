@@ -38,7 +38,7 @@ EPUB Studio is designed for readers who manage or edit EPUB collections—especi
 - **Clean paragraph whitespace:** trim extra spaces immediately inside paragraph tags.
 - **Add missing chapters:** preview and insert missing entries into the NCX table of contents and update the OPF manifest and spine.
 - **Format NCX:** normalize indentation and line breaks in navigation entries.
-- **Check EPUB structure:** detect malformed XML, missing required files, and broken manifest, spine or NCX references.
+- **Check EPUB structure:** detect malformed XML, missing required files, and broken manifest, spine or NCX references. **Fix structure** previews and removes stale package, reading-order and NCX references to missing files, with confirmation and one-step undo. Missing chapter text cannot be recovered by this tool; issues requiring manual repair remain listed.
 
 ### Offline and cross-platform
 - All editing takes place locally; no account, server upload or internet connection is required.
@@ -62,13 +62,14 @@ The Windows executables are unsigned, and the macOS application is ad-hoc signed
 1. Launch EPUB Studio and select **Open EPUB**, or drag one or more EPUBs into the editor. Use **＋** in the book tab bar to open additional EPUBs.
 2. Choose a chapter or other text file in the file tree. Make changes in the editor and use **Preview** to see the chapter.
 3. To add chapters exported by WebToEpub, select **Add files**, then use **Tools → Add missing chapters to toc.ncx** to preview and update the NCX and OPF.
-4. Use **Tools → Check EPUB structure** to check for common structural problems.
+4. Use **Tools → Check EPUB structure → Run checks** to check for common structural problems. After deleting chapters, select **Fix structure**, review the proposed changes, then save the EPUB.
 5. Select **Save EPUB** to export an edited copy. Keep your original book as a backup.
 
 ## Keyboard shortcuts
 
 | Shortcut | Action |
 | --- | --- |
+| Ctrl/Cmd + C / V / X | Copy / paste / cut text |
 | Ctrl/Cmd + F | Open Find / Replace |
 | Enter / Shift + Enter (in Find field) | Next / previous match |
 | Ctrl/Cmd + Click | Toggle individual files in the file list |

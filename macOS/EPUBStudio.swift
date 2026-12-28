@@ -65,7 +65,18 @@ final class EPUBStudioApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WK
         let editMenu = NSMenu(title: "Edit")
         editItem.submenu = editMenu
         addMenuItem("Undo", to: editMenu, action: #selector(undoEdit), key: "z")
-        addMenuItem("Redo", to: editMenu, action: #selector(redoEdit), key: "Z")
+        let redoItem = editMenu.addItem(withTitle: "Redo", action: #selector(redoEdit), keyEquivalent: "z")
+        redoItem.keyEquivalentModifierMask = [.command, .shift]
+        redoItem.target = self
+        editMenu.addItem(.separator())
+        // WebKit expects the standard AppKit edit actions in the main menu.
+        // Leave their targets nil so the focused native/WebKit responder handles them.
+        editMenu.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        addMenuItem("Select All", to: editMenu, action: #selector(selectAll), key: "a")
+        editMenu.addItem(.separator())
+        addMenuItem("Find…", to: editMenu, action: #selector(findText), key: "f")
 
         let viewItem = NSMenuItem()
         menu.addItem(viewItem)
@@ -88,8 +99,57 @@ final class EPUBStudioApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WK
     @objc private func openBook() { click("openBtn") }
     @objc private func addFiles() { click("addInput") }
     @objc private func saveBook() { click("saveBtn") }
-    @objc private func undoEdit() { click("undoBtn") }
-    @objc private func redoEdit() { click("redoBtn") }
+    // Use the book's history for source edits and file operations, but leave
+    // the native undo/redo behavior intact for search and other input fields.
+    private func editHistory(_ redo: Bool) {
+        let action = Selector(redo ? "redo:" : "undo:")
+        webView.evaluateJavaScript("""
+            (() => {
+                const field = document.activeElement;
+                const editor = window.epubStudioCodeEditor;
+                if (field && !editor?.getWrapperElement().contains(field) &&
+                    (field.matches('input, textarea') || field.isContentEditable)) return false;
+                document.getElementById('\(redo ? "redoBtn" : "undoBtn")')?.click();
+                return true;
+            })()
+            """) { result, error in
+            if error == nil, (result as? Bool) == false {
+                NSApp.sendAction(action, to: nil, from: self)
+            }
+        }
+    }
+
+    @objc private func undoEdit() { editHistory(false) }
+    @objc private func redoEdit() { editHistory(true) }
+
+    @objc private func selectAll() {
+        // Command+A selects files only while the file list has focus.
+        // Everywhere else, let AppKit/WebKit select the focused text normally.
+        webView.evaluateJavaScript("""
+            (() => {
+                const pane = document.getElementById('fileList');
+                const focused = document.activeElement;
+                if (pane && focused && pane.contains(focused)) {
+                    focused.dispatchEvent(new KeyboardEvent('keydown', {
+                        key: 'a', metaKey: true, bubbles: true, cancelable: true
+                    }));
+                    return true;
+                }
+                const editor = window.epubStudioCodeEditor;
+                if (editor && editor.hasFocus()) {
+                    editor.execCommand('selectAll');
+                    return true;
+                }
+                return false;
+            })()
+            """) { result, error in
+            if error == nil, (result as? Bool) == false {
+                NSApp.sendAction(#selector(NSText.selectAll(_:)), to: nil, from: self)
+            }
+        }
+    }
+
+    @objc private func findText() { webView.evaluateJavaScript("setSearchVisible(true)") }
     @objc private func showTools() { click("toolsToggle") }
     @objc private func togglePreview() { click("previewToggle") }
 
