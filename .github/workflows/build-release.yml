@@ -143,8 +143,11 @@ jobs:
         working-directory: windows
         run: |
           $env:EPUB_SMOKE_LOG = Join-Path $env:RUNNER_TEMP 'epub-smoke-early.log'
-          $exe = Resolve-Path 'node_modules/electron/dist/electron.exe'
-          $p = Start-Process -FilePath $exe.Path -ArgumentList '.', '--smoke-test' -PassThru
+          # electron-builder downloads the Electron binary itself on these runners.
+          npm exec electron-builder -- --win --x64 --dir --publish never
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = Resolve-Path 'dist/win-unpacked/EPUB Studio.exe'
+          $p = Start-Process -FilePath $exe.Path -ArgumentList '--smoke-test' -PassThru
           if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id -Force; throw 'Smoke test timed out' }
           if (Test-Path $env:EPUB_SMOKE_LOG) { Get-Content $env:EPUB_SMOKE_LOG }
           if ($p.ExitCode -ne 0) { throw "Smoke test failed ($($p.ExitCode))" }
